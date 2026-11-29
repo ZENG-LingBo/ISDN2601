@@ -196,6 +196,6 @@ Read from the top down, in this order. Same words as the slides, shorter.
 5. **How the AI works:** the flow from slide 8, with “What it doesn’t do.”
 6. **Redesign:** the “We change ___ to ___” table from slide 7.
 7. **Storyboard:** the 8 panels from slide 10, as a strip of 4 × 2.
-8. **What failed, and what changed:** the 6 rows from slide 11, one line each.
-9. **Good and bad effects:** from slide 12.
+8. **What failed, and what changed:** the 6 rows from slide 11, shortened to one cell each.
+9. **Risks:** one line under block 8, with the first two rows of slide 12 (a camera in a shared room, and shy players). The good effects and the other two rows are left out for space.
 10. **Footer:** Play it now: isdn1001.lbzeng.com/freeze · Chrome or Edge, on a laptop with a camera.
