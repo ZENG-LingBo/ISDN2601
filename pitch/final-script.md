@@ -99,7 +99,7 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
   - Check that the name tags appear when you stand 2 to 4 metres back.
   - Check that the sound is on, so the room can hear the voice.
 - [ ] **Have a backup demo.** If the camera, the light or the room doesn't work, choose "Play with practice players". The game runs the same way, with pretend players.
-- [ ] **Check the 53.8% figure.** It comes from the LCSD press release of 16 June 2023, but no one has opened that page yet. Open it and check the number. If it's wrong, change slide 3 and the poster.
+- [x] **The 53.8% figure is checked.** The LCSD press release of 16 June 2023 says "53.8 per cent of adults did not meet the level of physical activity recommended by the WHO" and that adults named "lack of time" as their main obstacle (checked 29 Nov): https://www.info.gov.hk/gia/general/202306/16/P2023061600260.htm
 - [ ] **Bring the PDF on a USB drive**, in case the room computer is offline: https://isdn1001.lbzeng.com/files/freeze-final.pdf
 - [ ] **If more friends answer the survey,** update slide 3, slide 7 and the poster.
 
