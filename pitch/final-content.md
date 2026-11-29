@@ -43,7 +43,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   3. **Equipment and a court.** Equipment costs money, you have to book a court, and bots take public court bookings (LCSD, 2025).
   4. **Getting hurt.** Running and contact sports can cause injuries.
 - **Pilot survey (1 answer so far, 29 Nov):**
-  - Was with 3 or more friends with 10 free minutes: 1 or 2 times last week.
+  - Had 10 free minutes with 3 or more friends: 1 or 2 times last week.
   - Mostly talked and ate.
   - What stopped a game: “No equipment or space”, “Feels awkward”, “Nobody suggests it”.
 - **Punch line:** Meanwhile, the phone needs none of these.
@@ -92,10 +92,10 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 
 - **Title:** An adaptive redesign of two ideas that already work
 - **Starts from:** the playground game red light, green light, and motion games like the Wii and Kinect (Week 8 and Week 9).
-- **Table, “We change ___ to ___”:**
+- **Table, “I change ___ to ___”:**
   - **The caller:** one child watches and doesn’t play → the laptop calls, so everyone plays.
   - **The judge:** players argue about who moved → the camera measures it the same way for everyone.
-  - **The hardware:** a console with a hand-held remote or a depth camera → a laptop webcam, in a browser, with nothing to install.
+  - **The hardware:** a console with a handheld remote or a depth camera → a laptop webcam, in a browser, with nothing to install.
   - **Losing:** caught players are out → the team loses points, and nobody sits out.
   - **The place:** a playground or a living room → any room with 2 to 4 metres of floor.
 - **Next test:** time a real hall group from “One round?” to the first freeze. Goal: under 30 seconds. (Slide only.)
@@ -110,7 +110,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   1. **In:** the camera picture, 480 × 270 pixels, many times a second. It stays on the laptop.
   2. **AI model:** MediaPipe Pose Landmarker (lite), running in the browser.
   3. **AI out:** up to 6 people, each as 33 body points, plus a body outline in Shapes rounds.
-  4. **Rules (normal code, not AI):** Is the outline filled? Are hands above heads? Does each pose match? Who moved during the freeze? Is anyone rushing?
+  4. **Rules (normal code, not AI):** Is the outline filled? Are hands above heads? Does each pose match? Who moved during the freeze? Is anyone moving too fast?
   5. **Players see and hear:** name tags, the team score, and a voice tip, such as “Someone moved.” (This is what the game says. It never names who moved.)
 - **What it doesn’t do:** It doesn’t record. It doesn’t recognise faces or names. It doesn’t send the picture anywhere.
 - **Numbers:** moved = more than 0.15 of your body size during the freeze · rushing = faster than 3.5 body sizes a second · points = 100 × how well the team did × the share who stayed still.
@@ -165,7 +165,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   5. **Close-up.** “Freeze!” Mandy wobbles on one foot. She laughs hardest.
   6. **Screen.** Team score 82. The voice says “Someone moved.” Nobody is named. *Mandy: “Again!”* (Poster: “Someone moved.” *Mandy: “Again!”*, for space.)
   7. **Wide shot.** Neighbours join halfway. Phones lie on the sofa.
-  8. **Montage.** Next Tuesday, Mandy asks first. Freeze could run in halls, libraries and canteens. (Poster: “Next Tuesday, Mandy asks first. Play could start anywhere.”)
+  8. **Montage.** Next Tuesday, Mandy asks first: *“One round?”* Freeze could run in halls, libraries and canteens. (Poster: “Next Tuesday, Mandy asks first. Play could start anywhere.”)
 
 **Notes (4:30–5:00):** So, a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the common-room screen and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody cares. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 

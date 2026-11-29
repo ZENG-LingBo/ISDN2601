@@ -93,11 +93,17 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
 
 ## Before 10:30
 
+- [ ] **Merge the pull request into the deck branch,** so the newest slides, poster and script are the ones you use.
+- [ ] **Get the newest PDF.** The live site still has an older copy until it is redeployed (`site/deploy.sh`). The newest one is `pitch/final-deck/freeze-final.pdf` in the repo. Open it once and check slide 1 says "Low point" next to "Mandy at 20".
+- [ ] **Your name on the cover (optional).** Set `AUTHOR` in `site/build.mjs` and rebuild. Without it, the cover shows only "ISDN 1001 · Final presentation".
+- [ ] **Fill in the [brackets] in the answers below** with what you really did. Don't read the brackets out.
+- [ ] **Say these slowly:** "singled out", "everyone freezes for three seconds", "33 points", "Kinect".
 - [ ] **Practise three times with a timer.** Stop at the "Stand up" line. Each run should take about 5 minutes. If you go over, cut the notes on slides 3 and 11 first.
 - [ ] **Test Freeze in the room, or in a room like it.**
   - Open https://isdn1001.lbzeng.com/freeze/ in Chrome on your laptop before the class starts, and allow the camera.
   - Check that the name tags appear when you stand 2 to 4 metres back.
   - Check that the sound is on, so the room can hear the voice.
+- [ ] **Check the room has internet.** Freeze downloads the pose model when it opens, so it won't start offline. Open it once before class so it's loaded.
 - [ ] **Have a backup demo.** If the camera, the light or the room doesn't work, choose "Play with practice players". The game runs the same way, with pretend players.
 - [x] **The 53.8% figure is checked.** The LCSD press release of 16 June 2023 says "53.8 per cent of adults did not meet the level of physical activity recommended by the WHO" and that adults named "lack of time" as their main obstacle (checked 29 Nov): https://www.info.gov.hk/gia/general/202306/16/P2023061600260.htm
 - [ ] **Bring the PDF on a USB drive**, in case the room computer is offline: https://isdn1001.lbzeng.com/files/freeze-final.pdf
@@ -120,7 +126,7 @@ It's in the same family, and that's on purpose. The Wii and Kinect showed that g
 It's the biggest risk. The picture stays on the laptop, nothing is recorded, and the AI doesn't recognise faces. It only finds body points. The name tags are numbers, not names.
 
 **"Did you test it with real people?"**
-Answer honestly. Say what you did, for example "I tested it on my own laptop" or "with X friends". Then say what's next: timing a real hall group from "One round?" to the first freeze.
+Not yet, honestly. So far it's me on my own laptop, plus the practice players mode, which runs the same rules with pretend players. [Say exactly what you did, for example "I stood in front of the camera myself to check the freeze and the hands" or "I tried it with X friends".] So I can't claim it works for a real hall group yet. My next test is timing one from "One round?" to the first freeze, with a goal of under 30 seconds.
 
 **"What happens with more than 6 people?"**
 The pose model follows up to 6 people at a time. A bigger group can take turns, with a team per round.
@@ -161,3 +167,23 @@ There is a screen. But nobody holds it or looks down at it. The voice calls each
 
 **"Why did your problem statement and HMW change from your problem pitch?"** (15 seconds)
 My problem pitch said "university friend groups". That was too broad, and it had no insight. So I narrowed it to Year 2 friends in hall, like Mandy. I added "sporty or not", because the real fear is looking bad. The core stayed: as easy as the phone.
+
+## Hardest questions
+
+**"Your stat says lack of time is the top barrier, but you say Mandy has time. Which is it?"**
+That 53.8% is all Hong Kong adults, not students, so I'm using it to show the problem is big, not to describe Mandy. For students in hall, my guess is the time is there, it just goes to phones next to each other. My one survey answer fits that: they had free time with friends and mostly talked and ate. But that's one answer, not proof. [Say how many answers you have now.]
+
+**"You chose the criteria and scored it yourself. Isn't that biased?"**
+Yes, a bit. I took the columns from the four barriers before I picked, but I did the scoring. The closest call is equipment. I counted a laptop as "no equipment" because almost everyone in hall already has one, and that's a judgement call. A fairer test would be letting a real group try Freeze and one other idea, and seeing which one they'd start again.
+
+**"What if the laptop says someone moved when they didn't?"**
+It can happen. "Moved" means moving more than 0.15 of your body size during the freeze. I set that number while testing on my own, and I haven't counted wrong calls with a real group. Bad light, or people standing close together, could make it worse. What limits the damage is that a wrong call only costs team points, and in Shapes and Hands up it never says who moved. [If you saw wrong calls when you tried it, say so.]
+
+**"Why would they play it again next week?"**
+I don't know yet. That's the honest answer. There are three games and a mix, and the shapes and poses change, but the novelty could wear off. I'm aiming for a two-minute break, not a nightly hobby. The real test is whether a group plays again a week later without me there.
+
+**"How is this meaningful downtime and not just another screen?"**
+There is a screen, but nobody holds it or looks down at it. You're looking at your friends and moving. What I can't claim yet is that it's more meaningful than scrolling, because I haven't measured it. To check, I'd watch a real session: do people talk, laugh, and stay off their phones afterwards, compared with a normal evening?
+
+**"What about people in the room who didn't agree to the camera?"**
+That's a fair gap. The camera sees anyone in front of it, and a name tag can appear over someone walking past. Nothing is recorded, and the picture doesn't leave the laptop. The browser downloads the pose model once, but the camera picture is never sent. In a hall I'd point the laptop at the play area and put up a notice, or only run it on Freeze nights so people know.

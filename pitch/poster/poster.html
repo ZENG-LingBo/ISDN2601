@@ -106,7 +106,7 @@ h1 {
 .survey-head { font-size: 24pt; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: 1.5mm; }
 .survey li { font-size: 24pt; line-height: 1.22; padding: 0.6mm 0 0.6mm 6mm; position: relative; }
 .survey li::before { content: ''; position: absolute; left: 0; top: 3.2mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--accent); }
-.survey q { quotes: '“' '”'; font-weight: 700; color: var(--accent); }
+.survey q { quotes: '“' '”'; font-weight: 700; color: var(--accent); white-space: nowrap; }
 
 /* ---------- body rows ---------- */
 .main { flex: 1; padding: 2mm var(--m) 4mm; display: flex; flex-direction: column; justify-content: space-between; }
@@ -211,7 +211,8 @@ h1 {
 .fail-grid li:nth-child(n+4) { border-bottom: 0.4mm solid var(--line); }
 .fail-grid .n { color: var(--accent); font-weight: 700; }
 .fail-grid .new { font-weight: 700; color: var(--ink); }
-.fail-grid li > span:last-child, .cap, .change li, .step p, .then, .survey li { text-wrap: balance; }
+.fail-grid li > span:last-child, .cap, .change li, .then, .survey li, .reframe, .hmw { text-wrap: balance; }
+.step p { text-wrap: pretty; }
 .risks { margin-top: 2.5mm; display: flex; gap: 4mm; align-items: baseline; font-size: 20pt; line-height: 1.22; }
 .risks .label { font-size: 20pt; margin: 0; white-space: nowrap; }
 .risks .new { font-weight: 700; }
@@ -247,7 +248,7 @@ h1 {
           <p class="age-text"><span class="age-label">Mandy at 8</span> Plays red light, green light in the playground every break.</p>
         </div>
         <div class="age">
-          <p class="age-text"><span class="age-label">Mandy at 15</span> Plays basketball 3 times a week. School sets the time, the team, the court and the coach.</p>
+          <p class="age-text"><span class="age-label">Mandy at 15</span> Plays basketball 3 times a week. School sets the time, team, court and coach.</p>
         </div>
         <div class="age">
           <p class="age-text"><span class="age-label">Mandy at 20</span><span class="low-tag">Low point</span> Sits with her friends most evenings. Everyone is on their phone.</p>
@@ -267,7 +268,7 @@ h1 {
       <div class="survey">
         <p class="survey-head">Pilot survey (1 answer so far, 29 Nov)</p>
         <ul>
-          <li>Was with 3 or more friends with 10 free minutes: 1 or 2 times last week.</li>
+          <li>Had 10 free minutes with 3 or more friends: 1 or 2 times last week.</li>
           <li>Mostly talked and ate.</li>
           <li>What stopped a game: <q>No equipment or space</q>, <q>Feels awkward</q>, <q>Nobody suggests it</q>.</li>
         </ul>
@@ -338,13 +339,13 @@ h1 {
           </div>
           <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#16202A"/></svg></div>
           <div class="step s-code">
-            <p class="step-k">Rules (normal code, not AI)</p>
+            <p class="step-k">Rules</p>
             <ul>
               <li>Is the outline filled?</li>
               <li>Are hands above heads?</li>
               <li>Does each pose match?</li>
               <li>Who moved during the freeze?</li>
-              <li>Is anyone rushing?</li>
+              <li>Is anyone moving too fast?</li>
             </ul>
           </div>
           <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#16202A"/></svg></div>
@@ -364,11 +365,11 @@ h1 {
     <section class="row rs">
       <div class="redesign">
         <h2 class="h">Adaptive redesign</h2>
-        <p class="change-head">Two ideas that already work. What we change:</p>
+        <p class="change-head">From red light, green light and console games:</p>
         <ul class="change">
           <li><b>The caller</b>one child watches and doesn’t play <span class="to"></span><span class="new">the laptop calls, so everyone plays.</span></li>
           <li><b>The judge</b>players argue about who moved <span class="to"></span><span class="new">the camera measures it the same way for everyone.</span></li>
-          <li><b>The hardware</b>a console with a hand-held remote or a depth camera <span class="to"></span><span class="new">a laptop webcam, in a browser, with nothing to install.</span></li>
+          <li><b>The hardware</b>a console with a handheld remote or a depth camera <span class="to"></span><span class="new">a laptop webcam, in a browser, with nothing to install.</span></li>
           <li><b>Losing</b>caught players are out <span class="to"></span><span class="new">the team loses points, and nobody sits out.</span></li>
           <li><b>The place</b>a playground or a living room <span class="to"></span><span class="new">any room with 2 to 4 metres of floor.</span></li>
         </ul>
@@ -376,7 +377,7 @@ h1 {
       <div class="story">
         <h2 class="h">Hong Kong, 2030: how a Tuesday night in hall could look</h2>
         <div class="board">
-          <figure class="panel"><img src="assets/storyboard-1.svg" alt="Four friends sit on a sofa in the common room at 9 pm, each looking at a phone."><figcaption class="cap"><span class="num">1</span><span class="sh">Wide shot, common room, 9 pm.</span> Nobody talks.</figcaption></figure>
+          <figure class="panel"><img src="assets/storyboard-1.svg" alt="Four friends sit on a sofa in the common room at 9 pm, each looking at a phone."><figcaption class="cap"><span class="num">1</span><span class="sh">Wide shot, common room, 9&nbsp;pm.</span> Nobody talks.</figcaption></figure>
           <figure class="panel"><img src="assets/storyboard-2.svg" alt="Kai starts Freeze on the common-room screen."><figcaption class="cap"><span class="num">2</span><span class="sh">Close-up.</span> <em>“One round?”</em></figcaption></figure>
           <figure class="panel"><img src="assets/storyboard-3.svg" alt="Name tags appear over every head, Mandy’s too."><figcaption class="cap"><span class="num">3</span><span class="sh">Medium shot.</span> <em>“It sees me.”</em></figcaption></figure>
           <figure class="panel"><img src="assets/storyboard-4.svg" alt="A wall shape appears on the screen, and everyone steps in to fill it."><figcaption class="cap"><span class="num">4</span><span class="sh">Wide shot.</span> <em>“Fill the shape!”</em></figcaption></figure>
@@ -394,7 +395,7 @@ h1 {
       <div class="failed">
         <h2 class="h">What failed, and what changed</h2>
         <ol class="fail-grid">
-          <li><span class="n">1</span><span>Topic 1, Minibus, planned games but didn’t start them <span class="to"></span><span class="new">a new topic</span></span></li>
+          <li><span class="n">1</span><span>My first topic, Minibus, planned games but didn’t start them <span class="to"></span><span class="new">a new topic</span></span></li>
           <li><span class="n">2</span><span>Version 1 compared each picture with an empty-room photo and kept pausing <span class="to"></span><span class="new">an AI pose model</span></span></li>
           <li><span class="n">3</span><span>Version 1 had only one game <span class="to"></span><span class="new">three games and a mix</span></span></li>
           <li><span class="n">4</span><span>Name tags swapped when players passed each other <span class="to"></span><span class="new">Freeze predicts where each player goes</span></span></li>
