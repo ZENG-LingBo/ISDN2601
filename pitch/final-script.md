@@ -11,79 +11,79 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *0:00–0:30.*
 
-> Hands up if you’ve said “we should play sometime” this term. Keep it up if you actually played. (Pause.) Meet Mandy. At 8, she played red light, green light every break. At 15, she played basketball three times a week. School gave her the time, the team, the court and the coach. At 20, nobody gives her any of that. She sees her friends most evenings, but everyone is on their phone.
+> Hands up if you’ve said “we should play sometime” this term. Now keep it up if you actually played. (Pause.) So, this is Mandy. At 8, she played red light, green light every break. At 15, she played basketball three times a week. School sorted out the time, the team, the court and the coach. Now she’s 20, and nobody does that. She sees her friends most evenings, but everyone’s on their phone.
 
 ## Slide 2: Target user: Mandy, Year 2, lives in hall
 
 *0:30–0:50.*
 
-> Mandy is a persona made from published research, and a survey is checking her words. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone.
+> Mandy’s a persona I made from published research, and I’m using a survey to check her words. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is basically what stops her. So she says, “We should play sometime,” and opens her phone.
 
 ## Slide 3: What stops a game today
 
 *0:50–1:15.*
 
-> And Mandy isn’t alone. More than half of Hong Kong adults don’t get enough activity, and lack of time is the top reason. But Mandy has the time. She spends it next to her friends, on her phone. A game today has four barriers: getting people together, learning the rules, equipment and a court, and getting hurt. My first survey answer agrees, and adds one more: nobody suggests it.
+> And it’s not only Mandy. More than half of Hong Kong adults don’t get enough activity, and the top reason is lack of time. But Mandy has time. She spends it next to her friends, on her phone. Starting a game today has four barriers. Getting people together, learning the rules, finding equipment and a court, and maybe getting hurt. My first survey answer agreed, and added one more. Nobody suggests it.
 
 ## Slide 4: Reframe, problem statement and how might we
 
 *1:15–1:40.*
 
-> So I stopped asking for more time. Mandy’s friends are already in the room. What’s missing is a game that starts easily, where nobody gets singled out. So: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
+> So I stopped trying to find her more time. Her friends are already in the room. They don’t lack time together. They lack a game that starts easily, where nobody is singled out. So my question: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
 
 ## Slide 5: 6 ideas, scored on the 4 barriers and on whether everyone plays
 
 *1:40–2:00.*
 
-> I scored six ideas on the four barriers, and on whether everyone plays. A beach-ball game needs open space. A floor court needs a projector. A relay puts everyone back on their own phone. My pick, Freeze, still needs friends in the room. But it starts in seconds, with whoever is there.
+> I scored six ideas on the four barriers, plus whether everyone plays. The beach-ball game needs open space, and the floor court needs a projector. The relay puts everyone back on their own phone. So I picked Freeze. It still needs friends in the room, but it starts in seconds with whoever’s there.
 
 ## Slide 6: Freeze: everyone in front of the laptop is on the team
 
 *2:00–2:30.*
 
-> This is Freeze. Three games, one rule each: fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. For Mandy, that means nothing to buy or book, nothing to learn, no running, and nobody singled out. So saying “One round?” is easy.
+> This is Freeze. Three games, and each one has one rule. You fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. Mandy doesn’t have to buy, book or learn anything. Nobody runs, and nobody gets singled out. So “One round?” is easy to say.
 
 ## Slide 7: An adaptive redesign of two ideas that already work
 
 *2:30–3:00.*
 
-> None of this is new. Mandy played red light, green light at 8. Freeze keeps its rule: move, then freeze. From the Wii and Kinect, it keeps playing with your whole body. My biggest change: the laptop calls the rounds and spots who moved. Nobody has to watch, and nobody is ever out. The team just loses points.
+> I didn’t invent most of this. Mandy played red light, green light at 8, right? Freeze uses the same rule. You move, then you freeze. From the Wii and Kinect, I kept playing with your whole body. My main change is that the laptop calls the rounds and spots who moved. So nobody has to watch, and nobody is ever out. The team just loses points.
 
 ## Slide 8: The AI: what goes in and what comes out
 
 *3:00–3:25.*
 
-> So how does the laptop spot who moved? The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns each person into a stick figure of 33 points. Everything after that is normal code that I wrote. Freeze doesn’t record, and it doesn’t recognise faces.
+> So how does the laptop know who moved? The AI only does one thing. The camera picture goes in, and it stays on the laptop. A pose model in the browser turns each person into a stick figure with 33 points. After that, it’s all normal code I wrote. Freeze doesn’t record anything, and it doesn’t recognise faces.
 
 ## Slide 9: Interaction: once the camera is on, nobody touches the laptop
 
 *3:25–3:45.*
 
-> After one person opens Freeze, nobody has to touch the laptop. A name tag over your head tells you the laptop can see you. Everyone raises both hands to start. Rings show which hands count, and the outline shows where to stand. Hands up works sitting down, and everything the voice says is also on screen.
+> Once someone opens Freeze, nobody has to touch the laptop. If you see a name tag over your head, the laptop can see you. To start, everyone raises both hands. Rings show which hands count, and an outline shows where to stand. Hands up works sitting down, and anything the voice says is on screen too.
 
 ## Slide 10: What failed, and what changed
 
 *3:45–4:05.*
 
-> Getting here took a lot of failing. The professor turned down my first topic, because that idea planned games but didn’t start them. My first version compared each picture with an empty-room photo. It was too slow on a real laptop, so I switched to an AI pose model. Each failure changed the design.
+> Honestly, I failed a lot to get here. The professor rejected my first topic, because that idea planned games but didn’t start them. My first version compared each picture with a photo of the empty room. It was way too slow on a real laptop, so I switched to an AI pose model.
 
 ## Slide 11: Good and bad effects, and who runs it
 
 *4:05–4:30.*
 
-> Everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. Shy players get a team score, never a ranking. Next, halls and societies could run Freeze nights. So what could this look like for Mandy?
+> The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. Shy players only get a team score, no ranking. Next, halls and societies could run Freeze nights. So what could that look like for Mandy?
 
 ## Slide 12: Hong Kong, 2030: how a Tuesday night in hall could look
 
 *4:30–5:00.*
 
-> Here’s a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Kai starts Freeze on the common-room screen: “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs hardest, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, play could start wherever friends already are.
+> So, a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Kai starts Freeze on the common-room screen: “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody cares. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. I think by 2030, that could happen wherever friends hang out.
 
 ## Slide 13: Stand up. Let’s play one round.
 
 *5:00–6:00.*
 
-> At 8, the playground gave Mandy a game. At 15, school gave her a team. At 20, nobody did, so she said, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
+> At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
 
 ## Slide 14: References
 
