@@ -2,7 +2,22 @@
 
 Read this before changing the pitch, the game or the website, so the project stays on brief.
 
-## The brief
+## The final project brief
+
+From the course, pasted on 29 Nov 2026.
+
+- **Topic:** Leisure, Entertainment and Culture in 2030. Redefine leisure, entertainment and culture for 2030, moving the focus from killing time to choosing leisure of real quality and meaningful downtime.
+- **The task:** conceptualise, design and prototype a new product, service or integrative system that changes how people experience rest, entertainment and cultural life in 2030. You choose the direction.
+- **Assessment criteria:**
+  - what you learned in ISDN 1001: design thinking, creativity, storytelling, engineering design, interaction design, service or product redesign, and emerging technologies
+  - creative mindsets
+  - **AI policy:** don't treat AI as a "magic box". If the product or service uses AI, say clearly what goes into it and what comes out. Projects that don't may get a lower score.
+- **Deliverables:**
+  - a system design proposal (a product, service or integrative system), with an in-class presentation
+  - a simple prototype, shown in the presentation. It doesn't have to work.
+- **Submission:** the presentation files: slides, links, or anything else the presentation needs.
+
+## The problem pitch brief (earlier)
 
 From the original request. The end of the pasted brief was cut off, so anything after the first research task is missing. If the course has a separate score sheet, add it here.
 
@@ -48,7 +63,21 @@ Invent a new activity, sport or game that reduces these problems with today's ac
 - having to buy expensive equipment
 - the risk of getting hurt
 
-## Checklist
+## Checklist for the final presentation
+
+| Criterion | Where it's covered |
+|---|---|
+| Design thinking | The problem pitch, the research plan and its results, the persona, empathy map, problem statement and How Might We |
+| Creativity and creative mindsets | The ideas considered and why Freeze was chosen; a new kind of game rather than a new app for an old one |
+| Storytelling | Mandy's story, from playing at 15 to her phone at 20, carried through to Freeze |
+| Engineering design | How the system works: camera, model, rules, screen and voice; privacy, speed and what happens when tracking fails |
+| Interaction design | The flow: start the camera, name tags, raise both hands to start, Get in place, do it, freeze, points |
+| Service or product redesign | Party games redesigned around what stops students playing: gathering, learning, equipment and injury |
+| Emerging technologies | On-device AI body tracking in the browser |
+| AI inputs and outputs | Its own slide: what goes in, what comes out, what the AI doesn't do |
+| Prototype | Freeze, live at https://isdn1001.lbzeng.com/freeze/, with practice players if the camera can't be used |
+
+## Checklist for the problem pitch
 
 | Check | Where it stands |
 |---|---|
