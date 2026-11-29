@@ -182,7 +182,12 @@ section h1, section h2, section h3, section p, section ul, section ol, section f
 .reframe-slide { justify-content: center; }
 .reframe { font-size: 40px; line-height: 1.3; color: var(--cream); }
 .reframe b { color: var(--accent-light); }
-.reframe-slide .rule { margin-top: 48px; margin-bottom: 48px; width: 1696px; }
+.reframe-slide .rule { margin-top: 30px; margin-bottom: 30px; width: 1696px; }
+.ps.insight { margin-top: 20px; }
+.hmw-from { font-size: 28px; color: var(--mist); margin-top: 20px; }
+.reframe-slide .hmw { font-size: 56px; }
+.reframe-slide .hmw-label { margin-bottom: 12px; }
+.close-tag { font-size: 48px; font-weight: 700; color: var(--cream); margin-bottom: 16px; letter-spacing: -0.5px; }
 
 /* ---------- ideas score table ---------- */
 .score { width: 100%; border-collapse: separate; border-spacing: 0; }

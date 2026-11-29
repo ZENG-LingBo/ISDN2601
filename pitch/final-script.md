@@ -9,81 +9,81 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 ## Slide 1: “We should play sometime.”
 
-*0:00–0:20.*
+*0:00–0:30.*
 
-> At 8, Mandy played red light, green light every break. At 15, she played basketball three times a week, because school gave her the time, the team, the court and the coach. At 20, she still sees her friends most evenings. But everyone is on their phone.
+> Hands up if you’ve said “we should play sometime” this term. Keep it up if you actually played. (Pause.) Meet Mandy. At 8, she played red light, green light every break. At 15, she played basketball three times a week, because school gave her the time, the team, the court and the coach. At 20, nobody gives her any of that. She sees her friends most evenings, but everyone is on their phone.
 
 ## Slide 2: Target user: Mandy, Year 2, lives in hall
 
-*0:20–0:40.*
+*0:30–0:50.*
 
-> Mandy is my target user. She misses playing, but she worries about playing badly in front of friends. So she says, “We should play sometime,” and opens her phone. The persona comes from published research, and I’ve started a survey of my friend group.
+> Mandy misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is her low point. So she says, “We should play sometime,” and opens her phone. Mandy is a persona from published research. The quotes are my assumptions, and I’ve started a survey to check them.
 
 ## Slide 3: What stops a game today
 
-*0:40–1:05.*
+*0:50–1:15.*
 
-> More than half of Hong Kong adults don’t get enough activity. A game today has four barriers: getting people together, learning the rules, equipment and a court, and getting hurt. The first answer to my survey says the same: no equipment or space, it feels awkward, and nobody suggests it.
+> And Mandy isn’t alone. More than half of Hong Kong adults don’t get enough activity, and lack of time is the top reason. A game today has four barriers: getting people together, learning the rules, equipment and a court, and getting hurt. My first survey answer agrees, and adds one more: nobody suggests it.
 
 ## Slide 4: Reframe, problem statement and how might we
 
-*1:05–1:25.*
+*1:15–1:40.*
 
-> So I changed the question. Finding a time when everyone’s free is hard. But friends already share time, in hall, after a meeting, waiting for food. How might we turn shared free minutes into play for university friend groups in order to help them laugh and move together more often?
+> So I stopped asking for more time. Mandy’s friends are already in the room. What’s missing is a game that starts easily, where nobody can look bad. So: how might we make starting an in-person game as easy as reaching for a phone, for university friends in hall, in order to help everyone laugh and move together, however sporty they are?
 
 ## Slide 5: 6 ideas, scored on the 4 barriers and on whether everyone plays
 
-*1:25–1:45.*
+*1:40–2:05.*
 
-> I scored six ideas on the four barriers. Every Hand needs open space. A floor court needs a projector. A relay puts everyone back on their own phone. Minibus planned games but never started one. Only Freeze starts in seconds, with whoever is there.
+> I scored six ideas on the four barriers, and on whether everyone plays. Every Hand needs open space. A floor court needs a projector. A relay puts everyone back on their own phone. Only Freeze starts in seconds, with whoever is in the room. Its cost: a laptop and some floor.
 
 ## Slide 6: Freeze: everyone in front of the laptop is on the team
 
-*1:45–2:15.*
+*2:05–2:30.*
 
-> This is Freeze. Everyone in front of one laptop is on the team. There are three games, each with one rule: fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. There’s nothing to buy, nothing to book and no running.
+> This is Freeze. Everyone in front of one laptop is on the team. Three games, one rule each: fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. For Mandy, that means nothing to book, nothing to learn, and no team to hold back.
 
 ## Slide 7: An adaptive redesign of two ideas that already work
 
-*2:15–2:45.*
+*2:30–2:55.*
 
-> Freeze redesigns two ideas that already work. From red light, green light, it keeps the move-then-freeze rule. From the Wii and Kinect, it keeps playing with your body in front of a screen. Then I changed five things. The laptop calls, so everyone plays. The camera judges everyone the same way. A laptop replaces the console. Nobody is out. The team loses points. Any room with enough floor becomes the playground.
+> None of this is new. Mandy played it at 8. Freeze keeps the move-then-freeze rule from red light, green light, and playing with your body from the Wii and Kinect. Then I changed five things, listed here. The biggest: the laptop calls, so nobody has to watch, and nobody is ever out. The team just loses points.
 
 ## Slide 8: The AI: what goes in and what comes out
 
-*2:45–3:15.*
+*2:55–3:20.*
 
-> The AI has one job. The input is the camera picture, which never leaves the laptop. A pose model running in the browser turns it into 33 body points for each person, up to six people. Everything after that is normal code that I wrote: is the shape filled, are the hands above heads, who moved during the freeze. The AI doesn’t record, doesn’t recognise faces, and doesn’t send the picture anywhere.
+> The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns it into 33 body points for each person. Everything after that is normal code: is the shape filled, are the hands up, who moved during the freeze. The AI doesn’t record, doesn’t recognise faces, and doesn’t send the picture anywhere.
 
 ## Slide 9: Interaction: once the camera is on, nobody touches the laptop
 
-*3:15–3:40.*
+*3:20–3:40.*
 
-> After one person opens it, nobody has to touch the laptop. A name tag over your head tells you the laptop can see you. Everyone raises both hands to start. Rings show which hands count, and the outline shows where to stand. Hands up works sitting down, and everything the voice says is also on screen.
+> Once one person opens it, nobody has to touch the laptop. A name tag over your head tells you the laptop can see you. Everyone raises both hands to start. Hands up works sitting down, and everything the voice says is also on screen.
 
-## Slide 10: Hong Kong, 2030: how a Tuesday night in hall could look
+## Slide 10: What failed, and what changed
 
-*3:40–4:15.*
+*3:40–4:00.*
 
-> Here’s how a Tuesday night in 2030 could look. Four friends sit in the common room, all on their phones. Kai opens Freeze on the screen. Name tags appear over everyone, Mandy too. They fill a shape, freeze, and Mandy wobbles. Everyone laughs. Two friends from next door join halfway. By 2030, Freeze could run on screens in halls, libraries and canteens, wherever friends already are.
+> Getting here took a lot of failing. The professor turned down my first topic, because it planned games but didn’t start them. My first version compared each picture with an empty-room photo. It kept pausing, so I switched to a pose model. Each failure changed the design.
 
-## Slide 11: What failed, and what changed
+## Slide 11: Good and bad effects, and who runs it
 
-*4:15–4:40.*
+*4:00–4:25.*
 
-> A lot failed. The professor turned down my first topic, because it planned games but didn’t start them. My first version compared each picture with an empty-room photo. It kept pausing, so I switched to a pose model. It had one game. Now it has three. Name tags swapped, and two poses didn’t work. Each failure changed the design.
+> Freeze has good effects: everyone plays, it’s free, and an old game comes back. It also has risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. Shy players get a team score, never a ranking. Next, halls and societies could run Freeze nights. So what could this look like for Mandy?
 
-## Slide 12: Good and bad effects, and who runs it
+## Slide 12: Hong Kong, 2030: how a Tuesday night in hall could look
 
-*4:40–5:05.*
+*4:25–5:00.*
 
-> Freeze has good effects: everyone plays, it’s free, and an old game comes back. It also has risks. The biggest is a camera in a shared room. So the picture never leaves the laptop. Shy players get a team score, not a ranking. Today anyone can open the link. Next, halls and societies could run Freeze nights.
+> Here’s a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Kai starts Freeze on the common-room screen: “One round?” Name tags appear over everyone, Mandy too. They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs hardest, and she’s the one who says, “Again!” By 2030, play could start wherever friends already are.
 
 ## Slide 13: Stand up. Let’s play one round.
 
-*5:05–6:00.*
+*5:00–6:00.*
 
-> With Freeze, Mandy can play one round with the friends who are already there. So, can I ask four of you to stand up? Let’s play one round. (If there’s no time, say: try it yourself at the link on screen.)
+> At 8, the playground gave Mandy a game. At 15, school gave her a team. At 20, nobody did, so she said, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can four of you stand up and raise both hands? Let’s play one round. (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
 
 ## Slide 14: References
 
@@ -93,7 +93,7 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
 
 ## Before 10:30
 
-- [ ] **Practise three times with a timer.** Stop at the "Stand up" line. Each run should take about 5 minutes. If you go over, cut the notes on slides 3 and 12 first.
+- [ ] **Practise three times with a timer.** Stop at the "Stand up" line. Each run should take about 5 minutes. If you go over, cut the notes on slides 3 and 11 first.
 - [ ] **Test Freeze in the room, or in a room like it.**
   - Open https://isdn1001.lbzeng.com/freeze/ in Chrome on your laptop before the class starts, and allow the camera.
   - Check that the name tags appear when you stand 2 to 4 metres back.
