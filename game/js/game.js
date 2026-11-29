@@ -502,12 +502,11 @@
     }
     beep(990, 160);
     setTimeout(() => beep(1320, 220), 170);
-    // The host says what went wrong, by name tag, so the group knows what to fix. The same
+    // The host says what went wrong, without naming anyone, so nobody is singled out. The same
     // note shows on the result card and goes to screen readers.
     let note = '';
     if (r.type === 'pose' && misses && misses.length) {
-      const names = misses.map((id) => 'P' + id);
-      note = ` ${names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]} didn't have the pose.`;
+      note = ` ${misses.length === 1 ? 'One pose' : misses.length + ' poses'} missing.`;
     } else if (r.type === 'hands' && r.hands !== r.target) {
       const d = r.hands - r.target;
       note = ` ${Math.abs(d)} ${Math.abs(d) === 1 ? 'hand' : 'hands'} too ${d > 0 ? 'many' : 'few'}.`;

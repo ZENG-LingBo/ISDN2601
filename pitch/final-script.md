@@ -156,8 +156,8 @@ That part isn't fully solved. Freeze can't make someone ask. It makes asking che
 **"'As easy as reaching for a phone.' Have you timed that?"**
 Not with a real group yet. [Say what you timed, for example: "On my own, from opening the link to the first round took about X seconds."] The question is the goal, not a claim. Timing a real friend group from "One round?" to the first freeze is my next test.
 
-**"In Copy the pose, the voice says 'P2 didn't have the pose.' Doesn't that single someone out?"**
-It's a fair point. The tag is a number, but everyone can see whose it is. It's there so the group can fix the pose together. It never names who moved. If players find it harsh, I'd change it to "One pose missing."
+**"Does the voice ever single someone out?"**
+No. It only says what the team got wrong, like "Someone moved.", "1 hand too many" or "One pose missing." An earlier version named the player with the wrong pose, like "P2 didn't have the pose", and I changed it because that's exactly the feeling I'm trying to remove.
 
 **"Your problem statement lists injury. Can't people bump into each other when they fill a shape?"**
 Yes, some bump risk is left. Freeze cuts the big causes: no running, no tackles, no ball. Shapes are sized to the group, and a slow-down warning plays if someone rushes. So it's lower risk, not zero. [Say if anyone bumped when you tried it.]
@@ -177,7 +177,7 @@ That 53.8% is all Hong Kong adults, not students, so I'm using it to show the pr
 Yes, a bit. I took the columns from the four barriers before I picked, but I did the scoring. The closest call is equipment. I counted a laptop as "no equipment" because almost everyone in hall already has one, and that's a judgement call. A fairer test would be letting a real group try Freeze and one other idea, and seeing which one they'd start again.
 
 **"What if the laptop says someone moved when they didn't?"**
-It can happen. "Moved" means moving more than 0.15 of your body size during the freeze. I set that number while testing on my own, and I haven't counted wrong calls with a real group. Bad light, or people standing close together, could make it worse. What limits the damage is that a wrong call only costs team points, and in Shapes and Hands up it never says who moved. [If you saw wrong calls when you tried it, say so.]
+It can happen. "Moved" means moving more than 0.15 of your body size during the freeze. I set that number while testing on my own, and I haven't counted wrong calls with a real group. Bad light, or people standing close together, could make it worse. What limits the damage is that a wrong call only costs team points, and the voice never says who moved. [If you saw wrong calls when you tried it, say so.]
 
 **"Why would they play it again next week?"**
 I don't know yet. That's the honest answer. There are three games and a mix, and the shapes and poses change, but the novelty could wear off. I'm aiming for a two-minute break, not a nightly hobby. The real test is whether a group plays again a week later without me there.
