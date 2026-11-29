@@ -31,7 +31,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Does:** Looks for a court and finds none free. / Scrolls her phone next to her friends.
 - **Feels:** Misses the team and the fun. / Nervous about playing badly in front of friends.
 
-**Notes (0:30–0:50):** Mandy misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is her low point. So she says, “We should play sometime,” and opens her phone. Mandy is a persona from published research. The quotes are my assumptions, and I’ve started a survey to check them.
+**Notes (0:30–0:50):** Mandy misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone. Mandy comes from published research. I’m still checking her words with a survey.
 
 ## Slide 3: What stops a game
 
@@ -53,12 +53,12 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 4: Reframe, problem statement and how might we
 
 - **Reframe:** From “find a time when everyone’s free” to “start a game in the time friends already share.”
-- **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now every game needs a plan, rules, equipment or a court, and some cause injuries. So nobody suggests one, and they reach for their phones.
+- **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, equipment or a court, some cause injuries, and nobody wants to look bad. So nobody suggests one, and they reach for their phones.
 - **Insight:** They don’t lack time together. They lack a game that starts easily, where nobody can look bad.
-- **How might we** make starting an in-person game as easy as reaching for a phone, for university friends in hall, in order to help everyone laugh and move together, however sporty they are?
+- **How might we** make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
 - **Small line:** Chosen from 6 How Might We drafts. (The drafts and the rule check are in `research/sport-background.md`, section 6.)
 
-**Notes (1:15–1:40):** So I stopped asking for more time. Mandy’s friends are already in the room. What’s missing is a game that starts easily, where nobody can look bad. So: how might we make starting an in-person game as easy as reaching for a phone, for university friends in hall, in order to help everyone laugh and move together, however sporty they are?
+**Notes (1:15–1:40):** So I stopped asking for more time. Mandy’s friends are already in the room. What’s missing is a game that starts easily, where nobody can look bad. So: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
 
 ## Slide 5: Ideas and the choice
 
@@ -72,7 +72,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **Freeze:** a group game in front of one laptop. ✓ / ✓ / ✓ / ✓ / ✓. Needs a laptop and 2 to 4 metres of floor.
 - **Choice:** Freeze, the only idea that passes every column. It starts with the people already in the room.
 
-**Notes (1:40–2:05):** I scored six ideas on the four barriers, and on whether everyone plays. Every Hand needs open space. A floor court needs a projector. A relay puts everyone back on their own phone. Only Freeze starts in seconds, with whoever is in the room. Its cost: a laptop and some floor.
+**Notes (1:40–2:00):** I scored six ideas on the four barriers, and on whether everyone plays. A beach-ball game needs open space. A floor court needs a projector. A relay puts everyone back on their own phone. Freeze still needs friends in the room. But it starts in seconds, with whoever is there.
 
 ## Slide 6: Freeze
 
@@ -85,7 +85,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Then everyone freezes for 3 seconds.** The laptop checks who moved.
 - **Facts:** Nothing to buy or book · One rule per game · No running, no contact · A game takes under 2 minutes · Up to 6 players
 
-**Notes (2:05–2:30):** This is Freeze. Everyone in front of one laptop is on the team. Three games, one rule each: fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. For Mandy, that means nothing to book, nothing to learn, and no team to hold back.
+**Notes (2:00–2:30):** This is Freeze. Everyone in front of one laptop is on the team. Three games, one rule each: fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. For Mandy, that means nothing to book, nothing to learn, and no way to let the team down. So saying “One round?” is easy.
 
 ## Slide 7: Redesign
 
@@ -100,7 +100,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **First survey answer (1 friend, not a test yet):** played red light, green light as a child, and would play a 2-minute laptop game with friends in hall. (Slide only. The poster leaves it out for space.)
 - **Trade-offs:** A normal webcam has no depth sensor. The pose model tracks up to 6 players, 2 to 4 metres away. And there is still a screen, so a voice host calls each round and players can look at each other.
 
-**Notes (2:30–2:55):** None of this is new. Mandy played it at 8. Freeze keeps the move-then-freeze rule from red light, green light, and playing with your body from the Wii and Kinect. Then I changed five things, listed here. The biggest: the laptop calls, so nobody has to watch, and nobody is ever out. The team just loses points.
+**Notes (2:30–3:00):** None of this is new. Mandy played red light, green light at 8. Freeze keeps its rule: move, then freeze. From the Wii and Kinect, it keeps playing with your whole body. Then I changed five things, listed here. The biggest: the laptop calls the rounds and spots who moved, so nobody has to watch, and nobody is ever out. The team just loses points.
 
 ## Slide 8: How the AI works
 
@@ -114,7 +114,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **What it doesn’t do:** It doesn’t record. It doesn’t recognise faces or names. It doesn’t send the picture anywhere.
 - **Numbers:** moved = more than 0.15 of your body size during the freeze · rushing = faster than 3.5 body sizes a second · points = 100 × how well the team did × the share who stayed still.
 
-**Notes (2:55–3:20):** The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns it into 33 body points for each person. Everything after that is normal code: is the shape filled, are the hands up, who moved during the freeze. The AI doesn’t record, doesn’t recognise faces, and doesn’t send the picture anywhere.
+**Notes (3:00–3:25):** The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns it into 33 body points for each person. Everything after that is normal code: is the shape filled, are the hands up, who moved during the freeze. It doesn’t record, and it doesn’t recognise faces.
 
 ## Slide 9: Interaction design
 
@@ -124,7 +124,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Signifiers:** a name tag shows the laptop can see you · a ring on each raised hand · the outline shows where to stand · the number counts down
 - **Accessibility:** Hands up works sitting down · every spoken line is also on screen · large, high-contrast text · practice players if there’s no camera
 
-**Notes (3:20–3:40):** Once one person opens it, nobody has to touch the laptop. A name tag over your head tells you the laptop can see you. Everyone raises both hands to start. Hands up works sitting down, and everything the voice says is also on screen.
+**Notes (3:25–3:45):** Once one person opens it, nobody has to touch the laptop. A name tag over your head tells you the laptop can see you. Everyone raises both hands to start. Hands up works sitting down, and everything the voice says is also on screen.
 
 ## Slide 10: What failed and what changed
 
@@ -137,7 +137,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   5. **Two poses failed.** With “arms out”, the group didn’t fit in the picture, and the camera misread “arms crossed”. → 5 poses the camera reads well.
   6. **Raised hands at the end restarted the game by accident.** → Players lower their hands, then raise them and hold for 2 seconds.
 
-**Notes (3:40–4:00):** Getting here took a lot of failing. The professor turned down my first topic, because it planned games but didn’t start them. My first version compared each picture with an empty-room photo. It kept pausing, so I switched to a pose model. Each failure changed the design.
+**Notes (3:45–4:05):** Getting here took a lot of failing. The professor turned down my first topic, because it planned games but didn’t start them. My first version compared each picture with an empty-room photo. It kept pausing, so I switched to a pose model. Each failure changed the design.
 
 ## Slide 11: Good and bad effects, and who runs it
 
@@ -151,7 +151,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Who runs it:** Today, anyone can open a free link. Next, halls and student societies could run Freeze nights. By 2030, it could be on common-room screens as a campus service.
 - **Cost:** no hardware to buy. The AI runs on each laptop, so the website costs almost nothing to host.
 
-**Notes (4:00–4:25):** Freeze has good effects: everyone plays, it’s free, and an old game comes back. It also has risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. Shy players get a team score, never a ranking. Next, halls and societies could run Freeze nights. So what could this look like for Mandy?
+**Notes (4:05–4:30):** Freeze has good effects: everyone plays, it’s free, and an old game comes back. It also has risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. Shy players get a team score, never a ranking. Next, halls and societies could run Freeze nights. So what could this look like for Mandy?
 
 ## Slide 12: Storyboard, 2030
 
@@ -161,12 +161,12 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   2. **Close-up.** Kai starts Freeze on the common-room screen. *“One round?”*
   3. **Medium shot.** Name tags appear over every head, Mandy’s too. *“It sees me.”*
   4. **Wide shot.** A wall shape appears. Everyone steps in to fill it. *“Fill the shape!”*
-  5. **Close-up.** “Freeze!” Mandy wobbles on one foot. Everyone laughs.
-  6. **Screen.** Team score 82. The voice says “Someone moved.” Nobody is named. *Mandy: “Again!”* (Poster: *Mandy: “Again!”* only, for space.)
+  5. **Close-up.** “Freeze!” Mandy wobbles on one foot. She laughs hardest.
+  6. **Screen.** Team score 82. The voice says “Someone moved.” Nobody is named. *Mandy: “Again!”* (Poster: “Someone moved.” *Mandy: “Again!”*, for space.)
   7. **Wide shot.** Two friends from next door join halfway. Phones lie on the sofa.
   8. **Montage.** Freeze could run on screens in halls, libraries and canteens. *Play could start wherever friends already are.*
 
-**Notes (4:25–5:00):** Here’s a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Kai starts Freeze on the common-room screen: “One round?” Name tags appear over everyone, Mandy too. They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs hardest, and she’s the one who says, “Again!” By 2030, play could start wherever friends already are.
+**Notes (4:30–5:00):** Here’s a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Kai starts Freeze on the common-room screen: “One round?” Name tags appear over everyone, Mandy too. They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs hardest, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, play could start wherever friends already are.
 
 ## Slide 13: Close
 
@@ -175,7 +175,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Link:** isdn1001.lbzeng.com/freeze
 - **Small:** Works in Chrome or Edge on a laptop with a camera. No camera? Play with practice players.
 
-**Notes (5:00–6:00):** At 8, the playground gave Mandy a game. At 15, school gave her a team. At 20, nobody did, so she said, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can four of you stand up and raise both hands? Let’s play one round. (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
+**Notes (5:00–6:00):** At 8, the playground gave Mandy a game. At 15, school gave her a team. At 20, nobody did, so she said, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Don’t plan the game. Start it. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
 
 ## Slide 14: References (not presented)
 

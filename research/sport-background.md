@@ -70,6 +70,8 @@ A persona built from the research, not a real person.
 - Played on her school basketball team 3 times a week until she was 17.
 - Has 7 friends from her hall. They all have different timetables, part-time jobs and long commutes.
 - Hasn't played in a year. Most nights she plays games on her phone.
+
+*Final presentation update (29 Nov):* the final deck narrows Mandy to the version on slide 2. She and 5 friends from her hall are often in the common room at the same time, and they sit there on their phones. This fits the reframe (the time is already shared) and Freeze's limit of 6 players. The problem pitch above kept the earlier version.
 - Quote: "I miss playing. It's just hard to get a game going."
 
 ## 4. Pain points
@@ -142,11 +144,11 @@ Narrower questions for the ideas stage (not in the pitch):
 
 The final deck and poster (`pitch/final-content.md`, slide 4) use a sharper version. Reviews against the Week 11 and 12 briefings found that the problem statement listed barriers but had no specific user, no tension and no insight, which the briefing asks for ("a specific user, their need, and the insights").
 
-> **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now every game needs a plan, rules, equipment or a court, and some cause injuries. So nobody suggests one, and they reach for their phones.
+> **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, equipment or a court, some cause injuries, and nobody wants to look bad. So nobody suggests one, and they reach for their phones.
 >
 > **Insight:** They don't lack time together. They lack a game that starts easily, where nobody can look bad.
 >
-> **How might we** make starting an in-person game as easy as reaching for a phone, for university friends in hall, in order to help everyone laugh and move together, however sporty they are?
+> **How might we** make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
 
 The 6 drafts it was chosen from:
 
@@ -161,10 +163,10 @@ What the final version keeps from each:
 
 - From 1, the task and the rival: starting a game has to be as easy as the phone.
 - From 6, the reframe: the time is already shared, so the question is starting, not scheduling.
-- From 4 and 5, the fear of being the weakest player, now in the outcome: "however sporty they are".
-- The user is narrowed from "university friend groups" to "university friends in hall", to match Mandy and the storyboard.
+- From 4 and 5, the fear of being the weakest player, now in the outcome: "sporty or not".
+- The user is narrowed from "university friend groups" to "Year 2 friends in hall", to match the problem statement, Mandy and the storyboard.
 
-Rule check: specific user (friends in hall) and problem (starting a game is harder than the phone); no solution named (no laptop, camera or app); broad enough for games, places, habits or apps; the outcome is a behaviour (laughing and moving together), worded positively; and it follows the template.
+Rule check: specific user (Year 2 friends in hall) and problem (starting a game is harder than the phone); no solution named (no laptop, camera or app); broad enough for games, places, habits or apps; the outcome is a behaviour (laughing and moving together), worded positively; and it follows the template.
 
 ### Link to the course theme
 
