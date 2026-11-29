@@ -27,7 +27,7 @@
 
   --m: 24mm;      /* side margin */
   --g: 11mm;      /* gutter */
-  --sec: 4.5mm;    /* space between rows */
+  --sec: 4mm;    /* space between rows */
 
   --arrow-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 8h18M13 2l7 6-7 6' fill='none' stroke='%23B3470E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
@@ -61,7 +61,7 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- 1 + 2. header and the problem ---------- */
-.top { background: var(--night); color: var(--cream); padding: 11mm var(--m) 10mm; }
+.top { background: var(--night); color: var(--cream); padding: 10mm var(--m) 9mm; }
 .top-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: center; }
 .title-col { grid-column: 1 / 8; }
 .brand { font-size: 50pt; font-weight: 700; line-height: 1; letter-spacing: -0.5pt; color: var(--accent-light); }
@@ -73,9 +73,9 @@ h1 {
   line-height: 1;
   letter-spacing: -3pt;
   color: var(--cream);
-  margin: 4mm 0 0 -2mm;
+  margin: 3mm 0 0 -2mm;
 }
-.sub { font-size: 32pt; line-height: 1.2; color: var(--cream); margin-top: 4mm; }
+.sub { font-size: 32pt; line-height: 1.2; color: var(--cream); margin-top: 3mm; }
 
 .age-card {
   grid-column: 8 / 13;
@@ -83,9 +83,9 @@ h1 {
   border-radius: 6mm;
   padding: 0.6mm 8mm;
 }
-.age { padding: 2.2mm 0; }
+.age { padding: 3.2mm 0; }
 .age + .age { border-top: 0.6mm solid #3A4856; }
-.age-label { font-size: 24pt; font-weight: 700; line-height: 1.1; color: var(--accent-light); margin-bottom: 1mm; }
+.age-label { font-weight: 700; color: var(--accent-light); margin-right: 1mm; }
 .age-text { font-size: 24pt; line-height: 1.22; color: var(--cream); }
 /* 2. stat and survey */
 .row.pb { grid-template-columns: 158mm 1fr; }
@@ -100,7 +100,7 @@ h1 {
   border: 0.5mm solid var(--line);
   border-left: 2.6mm solid var(--ink);
   border-radius: 1.5mm;
-  padding: 3.5mm 6mm 3.5mm;
+  padding: 3mm 6mm 3mm;
 }
 .survey-head { font-size: 24pt; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: 1.5mm; }
 .survey li { font-size: 22pt; line-height: 1.22; padding: 0.6mm 0 0.6mm 6mm; position: relative; }
@@ -108,7 +108,7 @@ h1 {
 .survey q { quotes: '“' '”'; font-weight: 700; color: var(--accent); }
 
 /* ---------- body rows ---------- */
-.main { flex: 1; padding: 0 var(--m) 3mm; display: flex; flex-direction: column; }
+.main { flex: 1; padding: 2mm var(--m) 1mm; display: flex; flex-direction: column; }
 .row { margin-top: var(--sec); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: start; }
 .h {
   font-size: 32pt;
@@ -118,7 +118,7 @@ h1 {
   color: var(--ink);
   border-top: 1mm solid var(--ink);
   padding-top: 3mm;
-  margin-bottom: 4mm;
+  margin-bottom: 3.5mm;
 }
 .label { font-size: 24pt; font-weight: 700; color: var(--accent); line-height: 1.2; margin-bottom: 1.5mm; }
 
@@ -130,7 +130,7 @@ h1 {
 .ps { color: var(--body); }
 .hmw-box {
   grid-column: 1 / 13;
-  margin-top: 6mm;
+  margin-top: 4.5mm;
   border-left: 2.6mm solid var(--accent);
   padding: 0.5mm 0 1mm 8mm;
 }
@@ -151,7 +151,7 @@ h1 {
 /* 5. how the AI works */
 .ai { grid-column: 1 / 13; }
 .ai-cols { grid-template-columns: 1.05fr 9mm 0.85fr 9mm 1fr 9mm 1.3fr 9mm 0.95fr; }
-.brackets { display: grid; margin-bottom: 2.5mm; }
+.brackets { display: grid; margin-bottom: 2mm; }
 .br { font-size: 20pt; font-weight: 700; line-height: 1.1; padding-bottom: 1.5mm; border-bottom: 1mm solid; }
 .br-ai { grid-column: 3 / 6; color: var(--accent); border-color: var(--accent); }
 .br-code { grid-column: 7 / 8; color: var(--ink); border-color: var(--ink); }
@@ -164,7 +164,7 @@ h1 {
 .s-code .step-k { color: var(--accent-light); }
 .arrow { display: flex; align-items: center; justify-content: center; }
 .arrow svg { width: 7mm; height: 7mm; }
-.not { margin-top: 4mm; display: flex; gap: 5mm; align-items: baseline; }
+.not { margin-top: 3mm; display: flex; gap: 5mm; align-items: baseline; }
 .not .label { margin: 0; white-space: nowrap; }
 
 /* 6. redesign */
@@ -175,11 +175,11 @@ h1 {
 .change-head { font-size: 20pt; font-weight: 700; color: var(--ink); margin-bottom: 2mm; }
 
 /* 7. storyboard */
-.rs { grid-template-columns: 174mm 1fr; }
-.fz { grid-template-columns: 226mm 1fr; }
+.rs { grid-template-columns: 192mm 1fr; }
+.fz { grid-template-columns: 220mm 1fr; }
 .redesign { grid-column: 1; }
 .story { grid-column: 2; }
-.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm 7mm; }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm 7mm; }
 .panel img, .panel .ph { width: 100%; aspect-ratio: 480 / 300; display: block; border-radius: 2.5mm; background: var(--cream); }
 .panel img { border: 0.4mm solid var(--line); }
 .panel .ph { border: 0.8mm dashed var(--accent); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 20pt; font-weight: 700; color: var(--accent); padding: 3mm; }
@@ -218,7 +218,7 @@ h1 {
 .foot {
   background: var(--night);
   color: var(--cream);
-  padding: 5.5mm var(--m) 6.5mm;
+  padding: 5mm var(--m) 5.5mm;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -241,16 +241,13 @@ h1 {
       </div>
       <div class="age-card">
         <div class="age">
-          <p class="age-label">Mandy at 8</p>
-          <p class="age-text">Plays red light, green light in the playground every break.</p>
+          <p class="age-text"><span class="age-label">Mandy at 8</span> Plays red light, green light in the playground every break.</p>
         </div>
         <div class="age">
-          <p class="age-label">Mandy at 15</p>
-          <p class="age-text">Plays basketball 3 times a week. School sets the time, the team, the court and the coach.</p>
+          <p class="age-text"><span class="age-label">Mandy at 15</span> Plays basketball 3 times a week. School sets the time, the team, the court and the coach.</p>
         </div>
         <div class="age">
-          <p class="age-label">Mandy at 20</p>
-          <p class="age-text">Sits with her friends most evenings. Everyone is on their phone.</p>
+          <p class="age-text"><span class="age-label">Mandy at 20</span> Sits with her friends most evenings. Everyone is on their phone.</p>
         </div>
       </div>
     </div>
