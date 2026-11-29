@@ -97,6 +97,7 @@ section h1, section h2, section h3, section p, section ul, section ol, section f
   gap: 14px;
 }
 .tn-age { font-size: 40px; font-weight: 700; color: var(--accent-light); }
+.tn-low { display: inline-block; margin-left: 14px; padding: 4px 16px; border-radius: 999px; background: var(--accent); color: var(--cream); font-size: 24px; vertical-align: 6px; letter-spacing: 0.3px; }
 .tn-text { font-size: 30px; line-height: 1.35; color: var(--cream); }
 .tn-rule { border: none; border-top: 2px solid #3A4856; margin-top: 18px; margin-bottom: 18px; width: 492px; }
 
@@ -184,6 +185,7 @@ section h1, section h2, section h3, section p, section ul, section ol, section f
 .reframe b { color: var(--accent-light); }
 .reframe-slide .rule { margin-top: 20px; margin-bottom: 20px; width: 1696px; }
 .ps.insight { margin-top: 20px; }
+.dd-kicker { font-size: 26px; font-weight: 700; color: var(--accent); margin: 0 0 6px; letter-spacing: 0.3px; }
 .hmw-from { font-size: 28px; color: var(--mist); margin-top: 20px; }
 .reframe-slide .hmw { font-size: 60px; }
 .reframe-slide .hmw-label { margin-bottom: 12px; }
