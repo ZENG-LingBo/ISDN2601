@@ -312,9 +312,10 @@ section h1, section h2, section h3, section p, section ul, section ol, section f
 .close-line { font-size: 120px; font-weight: 700; line-height: 1.02; letter-spacing: -3px; color: var(--cream); }
 .close-link { font-size: 64px; font-weight: 700; color: var(--accent-light); margin-top: 72px; letter-spacing: -1px; }
 .close-small { font-size: 30px; line-height: 1.35; color: var(--mist); margin-top: 24px; }
-.close-grid { display: flex; flex-direction: row; align-items: center; gap: 72px; }
+.close-grid { display: flex; flex-direction: row; align-items: flex-end; gap: 72px; margin-top: 40px; }
+.close-grid .close-link { margin-top: 0; }
 .close-text { flex: 1; }
-.close-art { width: 620px; height: auto; flex: none; border-radius: 24px; display: block; }
+.close-art { width: 560px; height: auto; flex: none; border-radius: 24px; display: block; }
 .close-slide .close-line { font-size: 120px; }
 .refs-final { gap: 28px 64px; margin-top: 48px; }
 .refs-final .ref { font-size: 30px; line-height: 1.3; }
