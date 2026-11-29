@@ -144,9 +144,9 @@ Narrower questions for the ideas stage (not in the pitch):
 
 The final deck and poster (`pitch/final-content.md`, slide 4) use a sharper version. Reviews against the Week 11 and 12 briefings found that the problem statement listed barriers but had no specific user, no tension and no insight, which the briefing asks for ("a specific user, their need, and the insights").
 
-> **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, equipment or a court, some cause injuries, and nobody wants to look bad. So nobody suggests one, and they reach for their phones.
+> **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, and equipment or a court. Some games cause injuries. And nobody wants to look bad. So nobody suggests one, and they reach for their phones.
 >
-> **Insight:** They don't lack time together. They lack a game that starts easily, where nobody can look bad.
+> **Insight:** They don't lack time together. They lack a game that starts easily, where nobody is singled out.
 >
 > **How might we** make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
 
