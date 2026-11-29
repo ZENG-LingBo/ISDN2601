@@ -86,10 +86,11 @@ h1 {
 .age { padding: 3.2mm 0; }
 .age + .age { border-top: 0.6mm solid #3A4856; }
 .age-label { font-weight: 700; color: var(--accent-light); margin-right: 1mm; }
-.low-tag { display: inline-block; font-size: 15pt; font-weight: 700; background: var(--accent); color: #F1EDE4; padding: 0.3mm 2mm; border-radius: 3mm; margin-right: 1.5mm; vertical-align: 2pt; }
+.persona-note { font-size: 17pt; line-height: 1.25; color: #C4CDD5; margin-top: 1.5mm; }
+.low-tag { display: inline-block; font-size: 15pt; font-weight: 700; background: var(--accent); color: #F1EDE4; padding: 0.3mm 2mm; border-radius: 3mm; margin: 0 1.5mm 0 1.5mm; vertical-align: 2pt; }
 .age-text { font-size: 24pt; line-height: 1.22; color: var(--cream); }
 /* 2. stat and survey */
-.row.pb { grid-template-columns: 158mm 1fr; }
+.row.pb { grid-template-columns: 192mm 1fr; }
 .stat { grid-column: 1; align-self: center; }
 .stat-kind, .survey-kind { font-size: 20pt; font-weight: 700; line-height: 1.2; color: var(--body); margin-bottom: 2mm; }
 .stat-num { font-size: 84pt; font-weight: 700; line-height: 0.95; letter-spacing: -2.5pt; color: var(--accent); }
@@ -178,7 +179,7 @@ h1 {
 
 /* 7. storyboard */
 .rs { grid-template-columns: 192mm 1fr; }
-.fz { grid-template-columns: 220mm 1fr; }
+.fz { grid-template-columns: 192mm 1fr; }
 .redesign { grid-column: 1; }
 .story { grid-column: 2; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm 7mm; }
@@ -211,10 +212,10 @@ h1 {
 .fail-grid li:nth-child(n+4) { border-bottom: 0.4mm solid var(--line); }
 .fail-grid .n { color: var(--accent); font-weight: 700; }
 .fail-grid .new { font-weight: 700; color: var(--ink); }
-.fail-grid li > span:last-child, .cap, .change li, .then, .survey li, .reframe, .hmw { text-wrap: balance; }
+.fail-grid li > span:last-child, .stat-text, .cap, .change li, .then, .survey li, .reframe, .hmw { text-wrap: balance; }
 .step p { text-wrap: pretty; }
-.risks { margin-top: 2.5mm; display: flex; gap: 4mm; align-items: baseline; font-size: 20pt; line-height: 1.22; }
-.risks .label { font-size: 20pt; margin: 0; white-space: nowrap; }
+.risks { margin-top: 2.5mm; display: flex; gap: 5mm; align-items: baseline; font-size: 20pt; line-height: 1.22; }
+.risks .label { margin: 0; white-space: nowrap; }
 .risks .new { font-weight: 700; }
 .risks .sep { color: var(--accent); font-weight: 700; margin: 0 1.5mm; }
 
@@ -253,6 +254,7 @@ h1 {
         <div class="age">
           <p class="age-text"><span class="age-label">Mandy at 20</span><span class="low-tag">Low point</span> Sits with her friends most evenings. Everyone is on their phone.</p>
         </div>
+        <p class="persona-note">Mandy is a persona built from published research.</p>
       </div>
     </div>
   </header>
@@ -263,7 +265,7 @@ h1 {
     <section class="row pb">
       <div class="stat">
         <p class="stat-num">53.8%</p>
-        <p class="stat-text">of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason (LCSD, 2023).</p>
+        <p class="stat-text">of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason for adults (LCSD, 2023). My pilot answer had the time, but no game.</p>
       </div>
       <div class="survey">
         <p class="survey-head">Pilot survey (1 answer so far, 29 Nov)</p>

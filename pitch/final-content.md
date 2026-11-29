@@ -36,7 +36,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 3: What stops a game
 
 - **Title:** What stops a game today
-- **Lead stat:** 53.8% of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason (LCSD, 2023).
+- **Lead stat:** 53.8% of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason for adults (LCSD, 2023). My pilot answer had the time, but no game.
 - **Four barriers, the professor’s list:**
   1. **Gathering people.** 6 friends have 6 timetables.
   2. **Learning the game.** Rules and skill take time, and nobody wants to be the weakest player.
@@ -128,6 +128,8 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 **Notes (3:25–3:45):** Once someone opens Freeze, nobody has to touch the laptop. If you see a name tag over your head, the laptop can see you. To start, everyone raises both hands. Rings and outlines show what to do. The Hands up game works sitting down, and every spoken line is on screen too.
 
 ## Slide 10: What failed and what changed
+
+- **Subtitle:** Found while building and testing it myself, with practice players. Not yet tested with a real hall group.
 
 - **Title:** What failed, and what changed
 - **Rows:**

@@ -185,6 +185,7 @@ section h1, section h2, section h3, section p, section ul, section ol, section f
 .reframe b { color: var(--accent-light); }
 .reframe-slide .rule { margin-top: 20px; margin-bottom: 20px; width: 1696px; }
 .ps.insight { margin-top: 20px; }
+.slide-sub { font-size: 30px; line-height: 1.3; color: var(--body); margin: 12px 0 0; }
 .dd-kicker { font-size: 26px; font-weight: 700; color: var(--accent); margin: 0 0 6px; letter-spacing: 0.3px; }
 .hmw-from { font-size: 30px; color: var(--mist); margin-top: 20px; }
 .reframe-slide .hmw { font-size: 60px; }
