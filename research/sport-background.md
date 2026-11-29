@@ -94,6 +94,8 @@ Slide 5 adds the alternative: her phone gives fun in seconds, alone, with no one
 | **Does** | **Feels** |
 | Looks for a court and finds none free · Plays games on her phone alone | Misses the team and the fun · Nervous about playing badly in front of friends |
 
+*Final presentation version (slide 2):* Thinks "If I suggest a game and nobody wants to, it's awkward." in place of "Who's even free on Friday?", and Does "Waits for someone else to suggest a game." in place of "Looks for a court and finds none free". The first survey answer ("Feels awkward", "Nobody suggests it") pointed there, and the insight says time isn't what's missing.
+
 ## 6. Problem statement and How Might We
 
 ### Problem statement

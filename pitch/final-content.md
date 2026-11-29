@@ -56,7 +56,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, and equipment or a court. Some games cause injuries. And nobody wants to look bad. So nobody suggests one, and they reach for their phones.
 - **Insight:** They don’t lack time together. They lack a game that starts easily, where nobody is singled out.
 - **How might we** make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
-- **Small line:** Chosen from 6 drafts. Dropped: “help friends find a time when everyone’s free” (my first topic). (The drafts and the rule check are in `research/sport-background.md`, section 6.)
+- **Small line:** Chosen from 6 drafts. Dropped my first topic: “help friends find a time when everyone’s free”. (The drafts and the rule check are in `research/sport-background.md`, section 6.)
 
 **Notes (1:15–1:40):** So I stopped asking for more time. Mandy’s friends are already in the room. What’s missing is a game that starts easily, where nobody gets singled out. So: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
 
@@ -198,7 +198,7 @@ Read from the top down, in this order. Same words as the slides, shorter.
 4. **Freeze:** the Shapes screenshot, the three games, and the facts row.
 5. **How the AI works:** the flow from slide 8, with “What it doesn’t do.”
 6. **Redesign:** the “We change ___ to ___” table from slide 7.
-7. **Storyboard:** the 8 panels from slide 12, as a strip of 4 × 2.
+7. **Storyboard:** the 8 panels from slide 12, as a strip of 4 × 2. Panels 1 to 4 show the shot and the line only, for space.
 8. **What failed, and what changed:** the 6 rows from slide 10, shortened to one cell each.
 9. **Risks:** one line under block 8, with the first two rows of slide 11 (a camera in a shared room, and shy players). The good effects and the other two rows are left out for space.
 10. **Footer:** Play it now: isdn1001.lbzeng.com/freeze · Chrome or Edge, on a laptop with a camera.
