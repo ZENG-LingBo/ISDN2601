@@ -56,7 +56,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Problem statement:** University friends already spend short breaks together, in hall, after a group meeting or waiting for food. In those moments, they often reach for their phones. Most games they know need people to organise, rules to learn or equipment to buy. Many also risk injury.
 - **How might we** turn shared free minutes into play for university friend groups in order to help them laugh and move together more often?
 
-**Notes (1:00–1:25):** So I changed the question. Finding a time when everyone’s free is hard. But friends already share time, in hall, after a meeting, waiting for food. How might we turn shared free minutes into play for university friend groups in order to help them laugh and move together more often?
+**Notes (1:05–1:25):** So I changed the question. Finding a time when everyone’s free is hard. But friends already share time, in hall, after a meeting, waiting for food. How might we turn shared free minutes into play for university friend groups in order to help them laugh and move together more often?
 
 ## Slide 5: Ideas and the choice
 

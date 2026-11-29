@@ -27,7 +27,7 @@
 
   --m: 24mm;      /* side margin */
   --g: 11mm;      /* gutter */
-  --sec: 6mm;    /* space between rows */
+  --sec: 4.5mm;    /* space between rows */
 
   --arrow-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 8h18M13 2l7 6-7 6' fill='none' stroke='%23B3470E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
@@ -61,53 +61,54 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- 1 + 2. header and the problem ---------- */
-.top { background: var(--night); color: var(--cream); padding: 13mm var(--m) 12mm; }
+.top { background: var(--night); color: var(--cream); padding: 11mm var(--m) 10mm; }
 .top-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: center; }
 .title-col { grid-column: 1 / 8; }
-.brand { font-size: 54pt; font-weight: 700; line-height: 1; letter-spacing: -0.5pt; color: var(--accent-light); }
+.brand { font-size: 50pt; font-weight: 700; line-height: 1; letter-spacing: -0.5pt; color: var(--accent-light); }
 .brand-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; }
 .course { font-size: 22pt; color: var(--mist); text-align: right; }
 h1 {
-  font-size: 98pt;
+  font-size: 90pt;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -3pt;
   color: var(--cream);
   margin: 4mm 0 0 -2mm;
 }
-.sub { font-size: 32pt; line-height: 1.2; color: var(--cream); margin-top: 5mm; }
+.sub { font-size: 32pt; line-height: 1.2; color: var(--cream); margin-top: 4mm; }
 
 .age-card {
   grid-column: 8 / 13;
   background: var(--night-2);
   border-radius: 6mm;
-  padding: 1mm 8mm;
+  padding: 0.6mm 8mm;
 }
-.age { padding: 4mm 0; }
+.age { padding: 2.2mm 0; }
 .age + .age { border-top: 0.6mm solid #3A4856; }
-.age-label { font-size: 25pt; font-weight: 700; line-height: 1.1; color: var(--accent-light); margin-bottom: 1.5mm; }
-.age-text { font-size: 24pt; line-height: 1.26; color: var(--cream); }
+.age-label { font-size: 24pt; font-weight: 700; line-height: 1.1; color: var(--accent-light); margin-bottom: 1mm; }
+.age-text { font-size: 24pt; line-height: 1.22; color: var(--cream); }
 /* 2. stat and survey */
-.stat { grid-column: 1 / 5; align-self: center; }
+.row.pb { grid-template-columns: 158mm 1fr; }
+.stat { grid-column: 1; align-self: center; }
 .stat-kind, .survey-kind { font-size: 20pt; font-weight: 700; line-height: 1.2; color: var(--body); margin-bottom: 2mm; }
 .stat-num { font-size: 84pt; font-weight: 700; line-height: 0.95; letter-spacing: -2.5pt; color: var(--accent); }
 .stat-text { font-size: 24pt; line-height: 1.26; color: var(--ink); margin-top: 3mm; }
 .survey {
-  grid-column: 5 / 13;
+  grid-column: 2;
   align-self: stretch;
   background: #FFFFFF;
   border: 0.5mm solid var(--line);
   border-left: 2.6mm solid var(--ink);
   border-radius: 1.5mm;
-  padding: 4.5mm 7mm 4.5mm;
+  padding: 3.5mm 6mm 3.5mm;
 }
 .survey-head { font-size: 24pt; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: 1.5mm; }
-.survey li { font-size: 22pt; line-height: 1.22; padding: 1mm 0 1mm 7mm; position: relative; }
-.survey li::before { content: ''; position: absolute; left: 0; top: 3.6mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--accent); }
+.survey li { font-size: 22pt; line-height: 1.22; padding: 0.6mm 0 0.6mm 6mm; position: relative; }
+.survey li::before { content: ''; position: absolute; left: 0; top: 3.2mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--accent); }
 .survey q { quotes: '“' '”'; font-weight: 700; color: var(--accent); }
 
 /* ---------- body rows ---------- */
-.main { flex: 1; padding: 0 var(--m) 6mm; display: flex; flex-direction: column; }
+.main { flex: 1; padding: 0 var(--m) 3mm; display: flex; flex-direction: column; }
 .row { margin-top: var(--sec); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: start; }
 .h {
   font-size: 32pt;
@@ -116,8 +117,8 @@ h1 {
   letter-spacing: -0.4pt;
   color: var(--ink);
   border-top: 1mm solid var(--ink);
-  padding-top: 3.5mm;
-  margin-bottom: 4.5mm;
+  padding-top: 3mm;
+  margin-bottom: 4mm;
 }
 .label { font-size: 24pt; font-weight: 700; color: var(--accent); line-height: 1.2; margin-bottom: 1.5mm; }
 
@@ -167,22 +168,22 @@ h1 {
 .not .label { margin: 0; white-space: nowrap; }
 
 /* 6. redesign */
-.change li { padding: 2mm 0; border-bottom: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
+.change li { padding: 1.8mm 0; border-bottom: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
 .change li:first-child { border-top: 0.4mm solid var(--line); }
-.change b { display: block; color: var(--accent); }
+.change b { color: var(--accent); margin-right: 1.5mm; }
 .change .new { font-weight: 500; color: var(--ink); }
 .change-head { font-size: 20pt; font-weight: 700; color: var(--ink); margin-bottom: 2mm; }
 
 /* 7. storyboard */
-.rs { grid-template-columns: 226mm 1fr; }
+.rs { grid-template-columns: 174mm 1fr; }
 .fz { grid-template-columns: 226mm 1fr; }
 .redesign { grid-column: 1; }
 .story { grid-column: 2; }
-.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm 7mm; }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm 7mm; }
 .panel img, .panel .ph { width: 100%; aspect-ratio: 480 / 300; display: block; border-radius: 2.5mm; background: var(--cream); }
 .panel img { border: 0.4mm solid var(--line); }
 .panel .ph { border: 0.8mm dashed var(--accent); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 20pt; font-weight: 700; color: var(--accent); padding: 3mm; }
-.cap { margin-top: 2mm; font-size: 20pt; line-height: 1.22; }
+.cap { margin-top: 1.5mm; font-size: 20pt; line-height: 1.18; }
 .cap .num { color: var(--accent); font-weight: 700; margin-right: 1.5mm; }
 .cap .sh { font-weight: 700; }
 .cap em { color: var(--body); }
@@ -201,16 +202,28 @@ h1 {
 .bad li:first-child { border-top: 0.4mm solid var(--line); }
 .bad b { font-weight: 700; }
 
+/* 8. what failed, 9. risks */
+.failed { grid-column: 1 / 13; }
+.fail-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--g); }
+.fail-grid li { display: grid; grid-template-columns: 7mm 1fr; padding: 1.6mm 0 1.8mm; border-top: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
+.fail-grid li:nth-child(n+4) { border-bottom: 0.4mm solid var(--line); }
+.fail-grid .n { color: var(--accent); font-weight: 700; }
+.fail-grid .new { font-weight: 700; color: var(--ink); }
+.risks { margin-top: 2.5mm; display: flex; gap: 4mm; align-items: baseline; font-size: 20pt; line-height: 1.22; }
+.risks .label { font-size: 20pt; margin: 0; white-space: nowrap; }
+.risks .new { font-weight: 700; }
+.risks .sep { color: var(--accent); font-weight: 700; margin: 0 1.5mm; }
+
 /* ---------- 10. footer ---------- */
 .foot {
   background: var(--night);
   color: var(--cream);
-  padding: 7.5mm var(--m) 8.5mm;
+  padding: 5.5mm var(--m) 6.5mm;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
 }
-.play { font-size: 38pt; font-weight: 700; line-height: 1.1; }
+.play { font-size: 36pt; font-weight: 700; line-height: 1.1; }
 .play span { color: var(--accent-light); }
 .req { font-size: 24pt; color: var(--mist); }
 </style>
@@ -246,7 +259,7 @@ h1 {
   <main class="main">
 
     <!-- 2. The problem: published stat and first survey answer -->
-    <section class="row">
+    <section class="row pb">
       <div class="stat">
         <p class="stat-num">53.8%</p>
         <p class="stat-text">of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason (LCSD, 2023).</p>
@@ -376,6 +389,22 @@ h1 {
       </div>
     </section>
 
+
+    <!-- 8. What failed, and what changed, and 9. risks -->
+    <section class="row">
+      <div class="failed">
+        <h2 class="h">What failed, and what changed</h2>
+        <ol class="fail-grid">
+          <li><span class="n">1</span><span>Topic 1, Minibus, planned games but didn’t start them <span class="to"></span><span class="new">a new topic</span></span></li>
+          <li><span class="n">2</span><span>Version 1 compared each picture with an empty room and kept pausing <span class="to"></span><span class="new">an AI pose model</span></span></li>
+          <li><span class="n">3</span><span>Version 1 had only one game <span class="to"></span><span class="new">three games and a mix</span></span></li>
+          <li><span class="n">4</span><span>Name tags swapped when players passed each other <span class="to"></span><span class="new">Freeze predicts where each player goes</span></span></li>
+          <li><span class="n">5</span><span>Two poses failed <span class="to"></span><span class="new">5 poses the camera reads well</span></span></li>
+          <li><span class="n">6</span><span>Raised hands restarted the game by accident <span class="to"></span><span class="new">lower hands, then hold for 2 seconds</span></span></li>
+        </ol>
+        <p class="risks"><span class="label">Risks</span><span>a camera in a shared room <span class="to"></span><span class="new">nothing is recorded, and the picture stays on the laptop</span><span class="sep">·</span>shy players <span class="to"></span><span class="new">one team score, and nobody is ranked.</span></span></p>
+      </div>
+    </section>
 
   </main>
 

@@ -8,6 +8,7 @@
 // which sends the headers from site/_headers (including noindex) with every file.
 // Usage: node site/build.mjs
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { markdown } from './md.mjs';
@@ -22,6 +23,12 @@ const AUTHOR = '';
 
 // The decks, in the order they're listed. Titles are in sentence case, like the rest of the site.
 const DECKS = [
+  {
+    slug: 'final',
+    dir: 'pitch/final-deck',
+    title: 'Freeze: final presentation',
+    intro: 'The 14-slide final presentation for Freeze, a camera game that a group of friends plays together in front of one laptop.',
+  },
   {
     slug: 'pitch',
     dir: 'pitch/sport-deck',
@@ -187,9 +194,20 @@ for (const deck of DECKS) {
   const target = path.join(out, 'slides', deck.slug);
   await mkdir(target, { recursive: true });
   await cp(path.join(dir, 'deck.css'), path.join(target, 'deck.css'));
+  // Pictures the slides use, such as screenshots and the storyboard, are referenced as assets/<file>.
+  if (existsSync(path.join(dir, 'assets'))) await cp(path.join(dir, 'assets'), path.join(target, 'assets'), { recursive: true });
   await writeFile(path.join(target, 'index.html'), addNoindex(deckPage(deck, slides, DECKS.filter((d) => d !== deck))));
 }
 await writeFile(path.join(out, 'slides', 'index.html'), addNoindex(slidesIndex(DECKS)));
+
+// Files to download: the final slides as a PDF, and the A1 poster.
+await mkdir(path.join(out, 'files'), { recursive: true });
+for (const [from, to] of [
+  ['pitch/final-deck/freeze-final.pdf', 'freeze-final.pdf'],
+  ['pitch/poster/poster.pdf', 'freeze-poster.pdf'],
+]) {
+  if (existsSync(path.join(root, from))) await cp(path.join(root, from), path.join(out, 'files', to));
+}
 
 // The research plan: where the project is, questions for the TA, then the plan itself.
 const intro = await readFile(path.join(here, 'research-intro.md'), 'utf8');
