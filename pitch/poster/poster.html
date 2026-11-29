@@ -27,7 +27,7 @@
 
   --m: 24mm;      /* side margin */
   --g: 11mm;      /* gutter */
-  --sec: 9mm;    /* space between rows */
+  --sec: 6mm;    /* space between rows */
 
   --arrow-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 8h18M13 2l7 6-7 6' fill='none' stroke='%23B3470E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
@@ -61,39 +61,53 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- 1 + 2. header and the problem ---------- */
-.top { background: var(--night); color: var(--cream); padding: 14mm var(--m) 13mm; }
-.top-row { display: flex; justify-content: space-between; align-items: baseline; }
+.top { background: var(--night); color: var(--cream); padding: 13mm var(--m) 12mm; }
+.top-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: center; }
+.title-col { grid-column: 1 / 8; }
 .brand { font-size: 54pt; font-weight: 700; line-height: 1; letter-spacing: -0.5pt; color: var(--accent-light); }
-.course { font-size: 24pt; color: var(--mist); }
+.brand-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; }
+.course { font-size: 22pt; color: var(--mist); text-align: right; }
 h1 {
   font-size: 98pt;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -3pt;
   color: var(--cream);
-  margin: 5mm 0 0 -2.5mm;
+  margin: 4mm 0 0 -2mm;
 }
-.sub { font-size: 32pt; line-height: 1.2; color: var(--mist); margin-top: 3mm; }
+.sub { font-size: 32pt; line-height: 1.2; color: var(--cream); margin-top: 5mm; }
 
-.problem { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); margin-top: 9mm; align-items: center; }
 .age-card {
-  grid-column: 1 / 10;
-  display: grid;
-  grid-template-columns: 1fr 1.25fr 1fr;
+  grid-column: 8 / 13;
   background: var(--night-2);
   border-radius: 6mm;
-  padding: 6mm 0;
+  padding: 1mm 8mm;
 }
-.age { padding: 0 7mm; }
-.age + .age { border-left: 0.6mm solid #3A4856; }
-.age-label { font-size: 26pt; font-weight: 700; line-height: 1.1; color: var(--accent-light); margin-bottom: 2.5mm; }
+.age { padding: 4mm 0; }
+.age + .age { border-top: 0.6mm solid #3A4856; }
+.age-label { font-size: 25pt; font-weight: 700; line-height: 1.1; color: var(--accent-light); margin-bottom: 1.5mm; }
 .age-text { font-size: 24pt; line-height: 1.26; color: var(--cream); }
-.stat { grid-column: 10 / 13; }
-.stat-num { font-size: 84pt; font-weight: 700; line-height: 0.95; letter-spacing: -2.5pt; color: var(--accent-light); }
-.stat-text { font-size: 24pt; line-height: 1.26; color: var(--cream); margin-top: 3mm; }
+/* 2. stat and survey */
+.stat { grid-column: 1 / 5; align-self: center; }
+.stat-kind, .survey-kind { font-size: 20pt; font-weight: 700; line-height: 1.2; color: var(--body); margin-bottom: 2mm; }
+.stat-num { font-size: 84pt; font-weight: 700; line-height: 0.95; letter-spacing: -2.5pt; color: var(--accent); }
+.stat-text { font-size: 24pt; line-height: 1.26; color: var(--ink); margin-top: 3mm; }
+.survey {
+  grid-column: 5 / 13;
+  align-self: stretch;
+  background: #FFFFFF;
+  border: 0.5mm solid var(--line);
+  border-left: 2.6mm solid var(--ink);
+  border-radius: 1.5mm;
+  padding: 4.5mm 7mm 4.5mm;
+}
+.survey-head { font-size: 24pt; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: 1.5mm; }
+.survey li { font-size: 22pt; line-height: 1.22; padding: 1mm 0 1mm 7mm; position: relative; }
+.survey li::before { content: ''; position: absolute; left: 0; top: 3.6mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--accent); }
+.survey q { quotes: '“' '”'; font-weight: 700; color: var(--accent); }
 
 /* ---------- body rows ---------- */
-.main { flex: 1; padding: 0 var(--m); display: flex; flex-direction: column; }
+.main { flex: 1; padding: 0 var(--m) 6mm; display: flex; flex-direction: column; }
 .row { margin-top: var(--sec); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: start; }
 .h {
   font-size: 32pt;
@@ -111,7 +125,7 @@ h1 {
 /* 3. reframe, problem statement, how might we */
 .reframe-col { grid-column: 1 / 5; }
 .ps-col { grid-column: 5 / 13; }
-.reframe { font-size: 28pt; font-weight: 500; line-height: 1.22; color: var(--ink); }
+.reframe { font-size: 26pt; font-weight: 500; line-height: 1.22; color: var(--ink); }
 .ps { color: var(--body); }
 .hmw-box {
   grid-column: 1 / 13;
@@ -123,9 +137,9 @@ h1 {
 .hmw { font-size: 46pt; font-weight: 700; line-height: 1.1; letter-spacing: -1pt; color: var(--ink); }
 
 /* 4. Freeze */
-.shot { grid-column: 1 / 7; border-radius: 3mm; overflow: hidden; line-height: 0; background: var(--night); }
+.shot { grid-column: 1; border-radius: 3mm; overflow: hidden; line-height: 0; background: var(--night); }
 .shot img { width: 100%; height: auto; display: block; }
-.freeze-text { grid-column: 7 / 13; }
+.freeze-text { grid-column: 2; }
 .games li { padding: 2.6mm 0; border-bottom: 0.4mm solid var(--line); }
 .games li:first-child { padding-top: 0; }
 .games b { color: var(--accent); }
@@ -153,7 +167,6 @@ h1 {
 .not .label { margin: 0; white-space: nowrap; }
 
 /* 6. redesign */
-.redesign { grid-column: 1 / 6; }
 .change li { padding: 2mm 0; border-bottom: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
 .change li:first-child { border-top: 0.4mm solid var(--line); }
 .change b { display: block; color: var(--accent); }
@@ -161,7 +174,10 @@ h1 {
 .change-head { font-size: 20pt; font-weight: 700; color: var(--ink); margin-bottom: 2mm; }
 
 /* 7. storyboard */
-.story { grid-column: 6 / 13; }
+.rs { grid-template-columns: 226mm 1fr; }
+.fz { grid-template-columns: 226mm 1fr; }
+.redesign { grid-column: 1; }
+.story { grid-column: 2; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm 7mm; }
 .panel img, .panel .ph { width: 100%; aspect-ratio: 480 / 300; display: block; border-radius: 2.5mm; background: var(--cream); }
 .panel img { border: 0.4mm solid var(--line); }
@@ -172,13 +188,15 @@ h1 {
 .cap em { color: var(--body); }
 
 /* 8. failed, 9. effects */
-.failed { grid-column: 1 / 7; }
-.effects { grid-column: 7 / 13; }
+.effects { grid-column: 1 / 13; }
+.eff-good { grid-column: 1 / 5; }
+.eff-bad { grid-column: 5 / 13; }
+.eff-row { margin-top: 0; }
 .fails li { display: grid; grid-template-columns: 6mm 1fr; padding: 1.8mm 0; border-bottom: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
 .fails li:first-child { border-top: 0.4mm solid var(--line); }
 .fails .n { color: var(--accent); font-weight: 700; }
 .fix { color: var(--body); }
-.good { display: flex; flex-wrap: wrap; gap: 2mm; margin-bottom: 3.5mm; }
+.good { display: flex; flex-wrap: wrap; gap: 2mm; }
 .bad li { padding: 1.8mm 0; border-bottom: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
 .bad li:first-child { border-top: 0.4mm solid var(--line); }
 .bad b { font-weight: 700; }
@@ -187,7 +205,7 @@ h1 {
 .foot {
   background: var(--night);
   color: var(--cream);
-  padding: 8mm var(--m) 9mm;
+  padding: 7.5mm var(--m) 8.5mm;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -202,14 +220,12 @@ h1 {
 
   <!-- 1. Header and 2. The problem -->
   <header class="top">
-    <div class="top-row">
-      <p class="brand">Freeze</p>
-      <p class="course">ISDN 1001 · Leisure, Entertainment and Culture in 2030</p>
-    </div>
-    <h1>“We should play sometime.”</h1>
-    <p class="sub">A playground game, rebuilt for friends who stopped playing.</p>
-
-    <div class="problem">
+    <div class="top-grid">
+      <div class="title-col">
+        <div class="brand-row"><p class="brand">Freeze</p><p class="course">ISDN 1001 · Leisure, Entertainment and Culture in 2030</p></div>
+        <h1>“We should play<br>sometime.”</h1>
+        <p class="sub">A playground game, rebuilt for friends who stopped playing.</p>
+      </div>
       <div class="age-card">
         <div class="age">
           <p class="age-label">Mandy at 8</p>
@@ -224,14 +240,27 @@ h1 {
           <p class="age-text">Sits with her friends most evenings. Everyone is on their phone.</p>
         </div>
       </div>
-      <div class="stat">
-        <p class="stat-num">53.8%</p>
-        <p class="stat-text">of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason (LCSD, 2023).</p>
-      </div>
     </div>
   </header>
 
   <main class="main">
+
+    <!-- 2. The problem: published stat and first survey answer -->
+    <section class="row">
+      <div class="stat">
+        <p class="stat-num">53.8%</p>
+        <p class="stat-text">of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason (LCSD, 2023).</p>
+      </div>
+      <div class="survey">
+        <p class="survey-head">First survey answer (friend group, 29 Nov)</p>
+        <ul>
+          <li>Was with 3 or more friends with 10 free minutes: 1 or 2 times last week.</li>
+          <li>Mostly talked and ate.</li>
+          <li>What stopped a game: <q>No equipment or space</q>, <q>Feels awkward</q>, <q>Nobody suggests it</q>.</li>
+          <li>Played red light, green light as a child, and would play a 2-minute laptop game with friends in hall.</li>
+        </ul>
+      </div>
+    </section>
 
     <!-- 3. Reframe, problem statement and how might we -->
     <section class="row">
@@ -241,7 +270,7 @@ h1 {
       </div>
       <div class="ps-col">
         <p class="label">Problem statement</p>
-        <p class="ps">University friends already spend short breaks together, in hall, after a group meeting or waiting for food. In those moments, they often reach for their phones. Most games they know need people to organise, rules to learn, equipment to buy, or a risk of getting hurt.</p>
+        <p class="ps">University friends already spend short breaks together, in hall, after a group meeting or waiting for food. In those moments, they often reach for their phones. Most games they know need people to organise, rules to learn or equipment to buy. Many also risk injury.</p>
       </div>
       <div class="hmw-box">
         <p class="hmw-label">How might we</p>
@@ -250,7 +279,7 @@ h1 {
     </section>
 
     <!-- 4. Freeze -->
-    <section class="row">
+    <section class="row fz">
       <figure class="shot">
         <img src="assets/03-shapes-fill.png" alt="The Shapes game on a laptop screen. Four practice players stand in a line inside a yellow outline. The screen says Fill the shape, and the bar shows the outline is 75% filled.">
       </figure>
@@ -320,7 +349,7 @@ h1 {
     </section>
 
     <!-- 6. Redesign and 7. Storyboard -->
-    <section class="row">
+    <section class="row rs">
       <div class="redesign">
         <h2 class="h">An adaptive redesign of two ideas that already work</h2>
         <p class="change-head">We change ___ to ___</p>
@@ -333,7 +362,7 @@ h1 {
         </ul>
       </div>
       <div class="story">
-        <h2 class="h">Hong Kong, 2030: a Tuesday night in hall</h2>
+        <h2 class="h">Hong Kong, 2030: how a Tuesday night in hall could look</h2>
         <div class="board">
           <figure class="panel"><img src="assets/storyboard-1.svg" alt="Four friends sit on a sofa in the common room at 9 pm, each looking at a phone."><figcaption class="cap"><span class="num">1</span><span class="sh">Wide shot, common room, 9 pm.</span> <em>Nobody talks.</em></figcaption></figure>
           <figure class="panel"><img src="assets/storyboard-2.svg" alt="Kai opens Freeze on the common-room screen."><figcaption class="cap"><span class="num">2</span><span class="sh">Close-up.</span> <em>“One round?”</em></figcaption></figure>
@@ -342,42 +371,11 @@ h1 {
           <figure class="panel"><img src="assets/storyboard-5.svg" alt="Mandy wobbles on one foot during the freeze, and her friends laugh."><figcaption class="cap"><span class="num">5</span><span class="sh">Close-up.</span> “Freeze!” Mandy wobbles on one foot. Everyone laughs.</figcaption></figure>
           <figure class="panel"><img src="assets/storyboard-6.svg" alt="The screen shows a team score of 82, and the voice says P3 moved."><figcaption class="cap"><span class="num">6</span><span class="sh">Screen.</span> <em>“Again!”</em></figcaption></figure>
           <figure class="panel"><img src="assets/storyboard-7.svg" alt="Two friends from next door join halfway, and the phones lie on the sofa."><figcaption class="cap"><span class="num">7</span><span class="sh">Wide shot.</span> Two friends from next door join halfway. Phones lie on the sofa.</figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-8.svg" alt="Friends play Freeze on screens in a hall, a library and a canteen."><figcaption class="cap"><span class="num">8</span><span class="sh">Montage.</span> <em>Play starts wherever friends already are.</em></figcaption></figure>
+          <figure class="panel"><img src="assets/storyboard-8.svg" alt="Friends play Freeze on screens in a hall, a library and a canteen."><figcaption class="cap"><span class="num">8</span><span class="sh">Montage.</span> <em>Play could start wherever friends already are.</em></figcaption></figure>
         </div>
       </div>
     </section>
 
-    <!-- 8. What failed and 9. Good and bad effects -->
-    <section class="row">
-      <div class="failed">
-        <h2 class="h">What failed, and what changed</h2>
-        <ol class="fails">
-          <li><span class="n">1</span><span>The professor turned down Topic 1, Minibus. <span class="to"></span><span class="fix">New topic: start a game with whoever is there.</span></span></li>
-          <li><span class="n">2</span><span>Version 1 compared each picture with a photo of the empty room. <span class="to"></span><span class="fix">An AI pose model finds each body.</span></span></li>
-          <li><span class="n">3</span><span>Version 1 had only one game. <span class="to"></span><span class="fix">Three games, and a mix of all three.</span></span></li>
-          <li><span class="n">4</span><span>Name tags swapped when players walked past each other. <span class="to"></span><span class="fix">Freeze predicts where each player is going.</span></span></li>
-          <li><span class="n">5</span><span>Two poses failed. <span class="to"></span><span class="fix">5 poses the camera reads well.</span></span></li>
-          <li><span class="n">6</span><span>Raised hands at the end restarted the game by accident. <span class="to"></span><span class="fix">Players lower their hands, then raise them and hold for 2 seconds.</span></span></li>
-        </ol>
-      </div>
-      <div class="effects">
-        <h2 class="h">Good and bad effects</h2>
-        <p class="label">Good</p>
-        <ul class="good">
-          <li class="chip">Everyone plays, nobody watches</li>
-          <li class="chip">No cost to play</li>
-          <li class="chip">Short play breaks between study sessions</li>
-          <li class="chip">An old playground game comes back for adults</li>
-        </ul>
-        <p class="label">Bad, and what Freeze does about it</p>
-        <ul class="bad">
-          <li><b>A camera in a shared room</b> <span class="to"></span><span class="fix">the picture stays on the laptop and nothing is recorded.</span></li>
-          <li><b>Shy players</b> <span class="to"></span><span class="fix">one team score, nobody is ranked.</span></li>
-          <li><b>Bumping into each other</b> <span class="to"></span><span class="fix">shapes are sized to the group, and a slow-down warning plays.</span></li>
-          <li><b>Still a screen</b> <span class="to"></span><span class="fix">the voice calls each round, so players can look at each other.</span></li>
-        </ul>
-      </div>
-    </section>
 
   </main>
 
