@@ -17,6 +17,33 @@ From the course, pasted on 29 Nov 2026.
   - a simple prototype, shown in the presentation. It doesn't have to work.
 - **Submission:** the presentation files: slides, links, or anything else the presentation needs.
 
+## Week 12 briefing: deliverables and dates
+
+From the "Week 11-13 Mini Project" briefing slides (Prof. CY Tsui, Mr Terence Cheung), read on 29 Nov 2026.
+
+- **Deliverables:**
+  - the design solution and an in-class presentation: a system design proposal (product, service or integrative system)
+  - a simple prototype in the demonstration (non-functional is acceptable)
+  - **an A1 poster** for the roadshow
+  - a group report and an individual report
+- **Dates:**
+  - **Slides and poster:** due on Canvas by 11:59 PM, Sunday 29 Nov
+  - **Final presentation:** 10:30 to 13:30, Monday 30 Nov, room 6580
+  - **Roadshow:** within one week of the final presentation (date to be confirmed)
+  - **Group report and individual report:** due on Canvas by 11:59 PM, 7 Dec
+- **Report summary:** summarise the design process: target group, problem statement, ideation, iteration and the final deliverable. Say who did what. At most 5 pages and 1,500 words.
+- **Individual report:** self-exploration and an in-depth study of a specific problem or area of interest, to develop active learning.
+- **Process the briefing asks for:**
+  - choose a direction and narrow it to one activity
+  - define the target group
+  - list 5 to 10 pain points, using an empathy map and a user journey map
+  - write 5 to 10 problem statements, then narrow them to 1 How Might We
+  - ideate (brainstorming, mind mapping, Crazy 8s, SCAMPER, storyboard), then consolidate and choose
+  - follow the Double Diamond: empathise and define ("the right question"), then ideate, prototype and test ("the right answer")
+- **Enabling technologies listed:** embedded AI and machine learning, cloud and edge computing, IoT, connectivity, immersive technology, smart sensing, wearables.
+- **Trends listed:** live and in-person experiences; personalisation and immersive tech (participatory, not passive); culture as a pillar of social cohesion; home entertainment; edutainment; extreme entertainment.
+- **World view:** UNESCO (culture as a goal after 2030), the WEF (the experience economy), and the OECD (leisure for well-being, mental health and social inclusion).
+
 ## The problem pitch brief (earlier)
 
 From the original request. The end of the pasted brief was cut off, so anything after the first research task is missing. If the course has a separate score sheet, add it here.
@@ -76,6 +103,8 @@ Invent a new activity, sport or game that reduces these problems with today's ac
 | Emerging technologies | On-device AI body tracking in the browser |
 | AI inputs and outputs | Its own slide: what goes in, what comes out, what the AI doesn't do |
 | Prototype | Freeze, live at https://isdn1001.lbzeng.com/freeze/, with practice players if the camera can't be used |
+| A1 poster | `pitch/poster/poster.pdf` |
+| Reports (due 7 Dec) | Not started. Use the design process deck and `pitch/final-content.md` as the outline. |
 
 ## Checklist for the problem pitch
 

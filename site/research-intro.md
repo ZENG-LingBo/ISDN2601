@@ -1,10 +1,11 @@
 ## Where the project is now
 
 - **Topic.** The first topic, friend groups whose plans never happen, was turned down. The new topic is why university students stop playing sport and games together after secondary school.
-- **Problem statement (draft).** University students want to play together, but a game needs a time when everyone's free, a court and the nerve to be the weakest player. So they spend their free time on their phones.
-- **How Might We (draft).** How might we make starting an in-person game as easy as reaching for a phone, for university friend groups, in order to help them move and laugh together more often?
-- **Prototype for the next stage.** Freeze: party games for everyone in front of one laptop. An AI model on the laptop finds each player's body, counts the players and keeps score. There's nothing to buy, nothing to book, no running and no watchers. [Try Freeze](/freeze/)
-- **Slides.** The current pitch, the design process for the first topic, and the first topic's pitch: [all slides](/slides/)
+- **Reframe.** From "find a time when everyone's free" to "use the time friends already share."
+- **Problem statement.** University friends already spend short stretches of time together, in hall, after a group meeting or waiting for food. Those moments end on their phones, because every game they know needs people to organise, rules to learn, equipment to buy or a risk of getting hurt.
+- **How Might We.** How might we turn the short moments friends already share into play, for university friend groups, in order to help them laugh and move together more often?
+- **Solution.** Freeze: a playground game, rebuilt for friends who stopped playing. Everyone in front of one laptop is on the team. An AI model on the laptop finds each player's body, and normal code checks the rules and keeps score. There's nothing to buy, nothing to book, no running and no watchers. [Try Freeze](/freeze/)
+- **Slides.** The final presentation, the earlier pitch, the design process for the first topic, and the first topic's pitch: [all slides](/slides/)
 - **What's missing.** The persona and empathy map still come from published research, not from real students. The plan below fixes that.
 
 ## Questions for the TA
