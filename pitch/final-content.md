@@ -96,7 +96,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **Losing:** caught players are out → the team loses points, and nobody sits out.
   - **The place:** a playground or a living room → any room with 2 to 4 metres of floor.
 - **First survey answer:** played red light, green light as a child, and would play a 2-minute laptop game with friends in hall.
-- **Trade-offs:** a normal webcam has no depth sensor. The pose model tracks up to 6 players, 2 to 4 metres away. And there is still a screen, so a voice host calls each round and players can look at each other.
+- **Trade-offs:** A normal webcam has no depth sensor. The pose model tracks up to 6 players, 2 to 4 metres away. And there is still a screen, so a voice host calls each round and players can look at each other.
 
 **Notes (2:15–2:45):** Freeze redesigns two ideas that already work. From red light, green light, it keeps the move-then-freeze rule. From the Wii and Kinect, it keeps playing with your body in front of a screen. Then I changed five things. The laptop calls, so everyone plays. The camera judges everyone the same way. A laptop replaces the console. Nobody is out. The team loses points. Any room with enough floor becomes the playground.
 

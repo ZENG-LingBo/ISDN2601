@@ -1,0 +1,54 @@
+<section id="ai" class="light tight">
+<h2 class="title">The AI: what goes in and what comes out</h2>
+<div class="body-fill">
+<div class="flow">
+<div class="node io rise" style="--i:0; width:290px">
+<p class="node-label">In</p>
+<p class="node-text">The camera picture, 480 × 270 pixels, many times a second. It stays on the laptop.</p>
+</div>
+<div class="flow-arrow" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 20 H30 M20 9 L32 20 L20 31" fill="none" stroke="#16202A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="ai-zone rise" style="--i:1">
+<div class="node ai" style="width:270px">
+<p class="group-tag ai" style="align-self:flex-start; background:#FFFFFF; color:#B3470E">AI</p>
+<p class="node-label">AI model</p>
+<p class="node-text">MediaPipe Pose Landmarker (lite), running in the browser.</p>
+</div>
+<div class="flow-arrow" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 20 H30 M20 9 L32 20 L20 31" fill="none" stroke="#16202A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="node ai-out" style="width:290px">
+<p class="group-tag ai" style="align-self:flex-start">AI</p>
+<p class="node-label">AI out</p>
+<p class="node-text">Up to 6 people, each as 33 body points, plus a body outline in Shapes rounds.</p>
+</div>
+</div>
+<div class="flow-arrow" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 20 H30 M20 9 L32 20 L20 31" fill="none" stroke="#16202A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="node code rise" style="--i:2; width:390px">
+<p class="group-tag code" style="align-self:flex-start; background:#F1EDE4; color:#16202A">Normal code</p>
+<p class="node-label">Rules (normal code, not AI)</p>
+<ul>
+<li>Is the outline filled?</li>
+<li>Are hands above heads?</li>
+<li>Does each pose match?</li>
+<li>Who moved during the freeze?</li>
+<li>Is anyone rushing?</li>
+</ul>
+</div>
+<div class="flow-arrow" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 20 H30 M20 9 L32 20 L20 31" fill="none" stroke="#16202A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="node io rise" style="--i:3; width:250px">
+<p class="node-label">Players see and hear</p>
+<p class="node-text">Name tags, the team score, and a voice tip, such as “P3 moved”.</p>
+</div>
+</div>
+<div class="ai-notes">
+<div class="ai-note rise" style="--i:4">
+<p class="ai-note-label">What it doesn’t do</p>
+<p class="ai-note-text">It doesn’t record. It doesn’t recognise faces or names. It doesn’t send the picture anywhere.</p>
+</div>
+<div class="ai-note rise" style="--i:5">
+<p class="ai-note-label">Numbers</p>
+<p class="ai-note-text">Moved = more than 0.15 of your body size during the freeze · rushing = faster than 3.5 body sizes a second · points = 100 × how well the team did × the share who stayed still.</p>
+</div>
+</div>
+</div>
+<aside>2:45–3:15.
+The AI has one job. The input is the camera picture, which never leaves the laptop. A pose model running in the browser turns it into 33 body points for each person, up to six people. Everything after that is normal code that I wrote: is the shape filled, are the hands above heads, who moved during the freeze. The AI doesn’t record, doesn’t recognise faces, and doesn’t send the picture anywhere.</aside>
+</section>
