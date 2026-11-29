@@ -316,7 +316,7 @@ section h1, section h2, section h3, section p, section ul, section ol, section f
 .close-slide { justify-content: center; }
 .close-line { font-size: 120px; font-weight: 700; line-height: 1.02; letter-spacing: -3px; color: var(--cream); }
 .close-link { font-size: 64px; font-weight: 700; color: var(--accent-light); margin-top: 72px; letter-spacing: -1px; }
-.close-small { font-size: 30px; line-height: 1.35; color: var(--mist); margin-top: 24px; }
+.close-small { font-size: 32px; line-height: 1.35; color: var(--cream); margin-top: 24px; }
 .close-grid { display: flex; flex-direction: row; align-items: flex-end; gap: 72px; margin-top: 40px; }
 .close-grid .close-link { margin-top: 0; }
 .close-text { flex: 1; }

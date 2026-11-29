@@ -11,13 +11,13 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *0:00–0:30.*
 
-> Hands up if you’ve said “we should play sometime” this term. Keep it up if you actually played. (Pause.) Meet Mandy. At 8, she played red light, green light every break. At 15, she played basketball three times a week, because school gave her the time, the team, the court and the coach. At 20, nobody gives her any of that. She sees her friends most evenings, but everyone is on their phone.
+> Hands up if you’ve said “we should play sometime” this term. Keep it up if you actually played. (Pause.) Meet Mandy. At 8, she played red light, green light every break. At 15, she played basketball three times a week. School gave her the time, the team, the court and the coach. At 20, nobody gives her any of that. She sees her friends most evenings, but everyone is on their phone.
 
 ## Slide 2: Target user: Mandy, Year 2, lives in hall
 
 *0:30–0:50.*
 
-> Mandy misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone. Mandy comes from published research. I’m still checking her words with a survey.
+> Mandy comes from published research, and I’m still checking her words with a survey. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone.
 
 ## Slide 3: What stops a game today
 
@@ -47,31 +47,31 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *2:30–3:00.*
 
-> None of this is new. Mandy played red light, green light at 8. Freeze keeps its rule: move, then freeze. From the Wii and Kinect, it keeps playing with your whole body. The biggest of my five changes: the laptop calls the rounds and spots who moved, so nobody has to watch, and nobody is ever out. The team just loses points.
+> None of this is new. Mandy played red light, green light at 8. Freeze keeps its rule: move, then freeze. From the Wii and Kinect, it keeps playing with your whole body. My biggest change: the laptop calls the rounds and spots who moved. Nobody has to watch, and nobody is ever out. The team just loses points.
 
 ## Slide 8: The AI: what goes in and what comes out
 
 *3:00–3:25.*
 
-> The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns it into 33 body points for each person. Everything after that is normal code that I wrote: is the shape filled, are the hands up, who moved during the freeze. It doesn’t record, and it doesn’t recognise faces.
+> So how does the laptop spot who moved? The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns it into 33 body points for each person. Everything after that is normal code that I wrote. Freeze doesn’t record, and it doesn’t recognise faces.
 
 ## Slide 9: Interaction: once the camera is on, nobody touches the laptop
 
 *3:25–3:45.*
 
-> Once one person opens it, nobody has to touch the laptop. A name tag over your head tells you the laptop can see you. Everyone raises both hands to start. Rings show which hands count, and the outline shows where to stand. Hands up works sitting down, and everything the voice says is also on screen.
+> After one person opens Freeze, nobody has to touch the laptop. A name tag over your head tells you the laptop can see you. Everyone raises both hands to start. Rings show which hands count, and the outline shows where to stand. Hands up works sitting down, and everything the voice says is also on screen.
 
 ## Slide 10: What failed, and what changed
 
 *3:45–4:05.*
 
-> Getting here took a lot of failing. The professor turned down my first topic, because it planned games but didn’t start them. My first version compared each picture with an empty-room photo. It kept pausing, so I switched to a pose model. Each failure changed the design.
+> Getting here took a lot of failing. The professor turned down my first topic, because that idea planned games but didn’t start them. My first version compared each picture with an empty-room photo. That version kept pausing, so I switched to a pose model. Each failure changed the design.
 
 ## Slide 11: Good and bad effects, and who runs it
 
 *4:05–4:30.*
 
-> Freeze has good effects: everyone plays, and it’s free. It also has risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. Shy players get a team score, never a ranking. Next, halls and societies could run Freeze nights. So what could this look like for Mandy?
+> Everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. Shy players get a team score, never a ranking. Next, halls and societies could run Freeze nights. So what could this look like for Mandy?
 
 ## Slide 12: Hong Kong, 2030: how a Tuesday night in hall could look
 
@@ -101,7 +101,7 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
 - [ ] **Have a backup demo.** If the camera, the light or the room doesn't work, choose "Play with practice players". The game runs the same way, with pretend players.
 - [x] **The 53.8% figure is checked.** The LCSD press release of 16 June 2023 says "53.8 per cent of adults did not meet the level of physical activity recommended by the WHO" and that adults named "lack of time" as their main obstacle (checked 29 Nov): https://www.info.gov.hk/gia/general/202306/16/P2023061600260.htm
 - [ ] **Bring the PDF on a USB drive**, in case the room computer is offline: https://isdn1001.lbzeng.com/files/freeze-final.pdf
-- [ ] **If more friends answer the survey,** update slide 3, slide 7 and the poster.
+- [ ] **If more friends answer the survey,** update slide 3 and the poster.
 
 ## Running the demo (slide 13)
 

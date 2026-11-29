@@ -18,7 +18,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **Mandy at 20:** Sits with her friends most evenings. Nobody sets up a game, so everyone is on their phone. (The poster keeps the shorter line for space.)
 - **Foot:** ISDN 1001 · Final presentation
 
-**Notes (0:00–0:30):** Hands up if you’ve said “we should play sometime” this term. Keep it up if you actually played. (Pause.) Meet Mandy. At 8, she played red light, green light every break. At 15, she played basketball three times a week, because school gave her the time, the team, the court and the coach. At 20, nobody gives her any of that. She sees her friends most evenings, but everyone is on their phone.
+**Notes (0:00–0:30):** Hands up if you’ve said “we should play sometime” this term. Keep it up if you actually played. (Pause.) Meet Mandy. At 8, she played red light, green light every break. At 15, she played basketball three times a week. School gave her the time, the team, the court and the coach. At 20, nobody gives her any of that. She sees her friends most evenings, but everyone is on their phone.
 
 ## Slide 2: Target user and empathy map
 
@@ -27,11 +27,11 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - About her: Played sport at school. She and 5 friends from her hall are often in the common room at the same time.
   - Quote: “I miss playing. It’s just hard to get a game going.”
 - **Says:** “We should play sometime.” / “I’m so out of shape.”
-- **Thinks:** “I don’t want to hold the team back.” / “Who’s even free on Friday?”
-- **Does:** Looks for a court and finds none free. / Scrolls her phone next to her friends.
+- **Thinks:** “I don’t want to hold the team back.” / “If I suggest a game and nobody wants to, it’s awkward.”
+- **Does:** Waits for someone else to suggest a game. / Scrolls her phone next to her friends.
 - **Feels:** Misses the team and the fun. / Nervous about playing badly in front of friends.
 
-**Notes (0:30–0:50):** Mandy misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone. Mandy comes from published research. I’m still checking her words with a survey.
+**Notes (0:30–0:50):** Mandy comes from published research, and I’m still checking her words with a survey. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone.
 
 ## Slide 3: What stops a game
 
@@ -56,14 +56,14 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, and equipment or a court. Some games cause injuries. And nobody wants to look bad. So nobody suggests one, and they reach for their phones.
 - **Insight:** They don’t lack time together. They lack a game that starts easily, where nobody is singled out.
 - **How might we** make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
-- **Small line:** Chosen from 6 How Might We drafts. (The drafts and the rule check are in `research/sport-background.md`, section 6.)
+- **Small line:** Chosen from 6 drafts. Dropped: “help friends find a time when everyone’s free” (my first topic). (The drafts and the rule check are in `research/sport-background.md`, section 6.)
 
 **Notes (1:15–1:40):** So I stopped asking for more time. Mandy’s friends are already in the room. What’s missing is a game that starts easily, where nobody gets singled out. So: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
 
 ## Slide 5: Ideas and the choice
 
 - **Title:** 6 ideas, scored on the 4 barriers and on whether everyone plays
-- **Table:** columns are No gathering, No learning, No equipment, Low injury, Everyone plays.
+- **Table:** columns are No planning ahead, No learning, No equipment, Low injury, Everyone plays.
   - **Minibus (first topic):** an app to find a time when everyone’s free. partly / ✗ / ✗ / ✗ / ✗. It plans a game but doesn’t start one.
   - **Every Hand:** a walking beach-ball game. The ball must touch every player before the team scores. partly / ✓ / partly / ✓ / ✓. Needs open space.
   - **Every Hand with a camera referee:** the same game, with a camera that counts touches. partly / ✓ / partly / ✓ / ✓. Needs open space and a camera.
@@ -97,10 +97,10 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **The hardware:** a console with a hand-held remote or a depth camera → a laptop webcam, in a browser, with nothing to install.
   - **Losing:** caught players are out → the team loses points, and nobody sits out.
   - **The place:** a playground or a living room → any room with 2 to 4 metres of floor.
-- **First survey answer (1 friend so far, 29 Nov):** played red light, green light as a child, and would play a 2-minute laptop game with friends in hall. (Slide only. The poster leaves it out for space.)
+- **Next test:** time a real hall group from “One round?” to the first freeze. Goal: under 30 seconds. (Slide only.)
 - **Trade-offs:** A normal webcam has no depth sensor. The pose model tracks up to 6 players, 2 to 4 metres away. And there is still a screen, so a voice host calls each round and players can look at each other.
 
-**Notes (2:30–3:00):** None of this is new. Mandy played red light, green light at 8. Freeze keeps its rule: move, then freeze. From the Wii and Kinect, it keeps playing with your whole body. The biggest of my five changes: the laptop calls the rounds and spots who moved, so nobody has to watch, and nobody is ever out. The team just loses points.
+**Notes (2:30–3:00):** None of this is new. Mandy played red light, green light at 8. Freeze keeps its rule: move, then freeze. From the Wii and Kinect, it keeps playing with your whole body. My biggest change: the laptop calls the rounds and spots who moved. Nobody has to watch, and nobody is ever out. The team just loses points.
 
 ## Slide 8: How the AI works
 
@@ -114,17 +114,17 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **What it doesn’t do:** It doesn’t record. It doesn’t recognise faces or names. It doesn’t send the picture anywhere.
 - **Numbers:** moved = more than 0.15 of your body size during the freeze · rushing = faster than 3.5 body sizes a second · points = 100 × how well the team did × the share who stayed still.
 
-**Notes (3:00–3:25):** The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns it into 33 body points for each person. Everything after that is normal code that I wrote: is the shape filled, are the hands up, who moved during the freeze. It doesn’t record, and it doesn’t recognise faces.
+**Notes (3:00–3:25):** So how does the laptop spot who moved? The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns it into 33 body points for each person. Everything after that is normal code that I wrote. Freeze doesn’t record, and it doesn’t recognise faces.
 
 ## Slide 9: Interaction design
 
 - **Title:** Interaction: once the camera is on, nobody touches the laptop
 - **UX goals:** learn in 10 seconds · everyone plays · nobody gets hurt · a game in under 2 minutes
-- **Flow:** Open the link → Allow the camera → A name tag appears over each head → Everyone raises both hands for 1 second to start → 5 seconds to get in place → Play the round → Freeze for 3 seconds → Points and a voice tip
+- **Flow:** Open the link → Allow the camera → A name tag appears over each head → Both hands up for 1 second to start → 5 seconds to get in place → Play the round → Freeze for 3 seconds → Points and a voice tip
 - **Signifiers:** a name tag shows the laptop can see you · a ring on each raised hand · the outline shows where to stand · the number counts down
 - **Accessibility:** Hands up works sitting down · every spoken line is also on screen · large, high-contrast text · practice players if there’s no camera
 
-**Notes (3:25–3:45):** Once one person opens it, nobody has to touch the laptop. A name tag over your head tells you the laptop can see you. Everyone raises both hands to start. Rings show which hands count, and the outline shows where to stand. Hands up works sitting down, and everything the voice says is also on screen.
+**Notes (3:25–3:45):** After one person opens Freeze, nobody has to touch the laptop. A name tag over your head tells you the laptop can see you. Everyone raises both hands to start. Rings show which hands count, and the outline shows where to stand. Hands up works sitting down, and everything the voice says is also on screen.
 
 ## Slide 10: What failed and what changed
 
@@ -135,9 +135,9 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   3. **Version 1 had only one game.** → Three games, and a mix of all three.
   4. **Name tags swapped when players walked past each other.** → Freeze predicts where each player is going.
   5. **Two poses failed.** With “arms out”, the group didn’t fit in the picture, and the camera misread “arms crossed”. → 5 poses the camera reads well.
-  6. **Raised hands at the end restarted the game by accident.** → Players lower their hands, then raise them and hold for 2 seconds.
+  6. **Raised hands at the end restarted the game by accident.** → Players lower their hands, then raise them and hold for 2 seconds to play again.
 
-**Notes (3:45–4:05):** Getting here took a lot of failing. The professor turned down my first topic, because it planned games but didn’t start them. My first version compared each picture with an empty-room photo. It kept pausing, so I switched to a pose model. Each failure changed the design.
+**Notes (3:45–4:05):** Getting here took a lot of failing. The professor turned down my first topic, because that idea planned games but didn’t start them. My first version compared each picture with an empty-room photo. That version kept pausing, so I switched to a pose model. Each failure changed the design.
 
 ## Slide 11: Good and bad effects, and who runs it
 
@@ -151,7 +151,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Who runs it:** Today, anyone can open a free link. Next, halls and student societies could run Freeze nights. By 2030, it could be on common-room screens as a campus service.
 - **Cost:** no hardware to buy. The AI runs on each laptop, so the website costs almost nothing to host.
 
-**Notes (4:05–4:30):** Freeze has good effects: everyone plays, and it’s free. It also has risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. Shy players get a team score, never a ranking. Next, halls and societies could run Freeze nights. So what could this look like for Mandy?
+**Notes (4:05–4:30):** Everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. Shy players get a team score, never a ranking. Next, halls and societies could run Freeze nights. So what could this look like for Mandy?
 
 ## Slide 12: Storyboard, 2030
 
