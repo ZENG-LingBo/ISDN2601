@@ -14,7 +14,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Subtitle:** Freeze: a playground game, rebuilt for friends who stopped playing.
 - **Card, three steps:**
   - **Mandy at 8:** Plays red light, green light in the playground every break.
-  - **Mandy at 15:** Plays basketball 3 times a week. School sets the time, the team, the court and the coach.
+  - **Mandy at 15:** Plays basketball 3 times a week. School sets the time, the team, the court and the coach. (Poster: “the time, team, court and coach”, for space.)
   - **Mandy at 20 (tag: “Low point”, the journey’s low point):** Sits with her friends most evenings. Nobody sets up a game, so everyone is on their phone. (The poster keeps the shorter line for space.)
 - **Foot:** ISDN 1001 · Final presentation
 
@@ -110,10 +110,10 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   1. **In:** the camera picture, 480 × 270 pixels, many times a second. It stays on the laptop.
   2. **AI model:** MediaPipe Pose Landmarker (lite), running in the browser.
   3. **AI out:** up to 6 people, each as 33 body points, plus a body outline in Shapes rounds.
-  4. **Rules (normal code, not AI):** Is the outline filled? Are hands above heads? Does each pose match? Who moved during the freeze? Is anyone moving too fast?
+  4. **Rules** (under the “Normal code” label)**:** Is the outline filled? Are hands above heads? Does each pose match? Who moved during the freeze? Is anyone moving too fast?
   5. **Players see and hear:** name tags, the team score, and a voice tip, such as “Someone moved.” (This is what the game says. It never names who moved.)
 - **What it doesn’t do:** It doesn’t record. It doesn’t recognise faces or names. It doesn’t send the picture anywhere.
-- **Numbers:** moved = more than 0.15 of your body size during the freeze · rushing = faster than 3.5 body sizes a second · points = 100 × how well the team did × the share who stayed still.
+- **Numbers:** moved = more than 0.15 of your body size during the freeze · too fast = faster than 3.5 body sizes a second · points = 100 × how well the team did × the share who stayed still.
 
 **Notes (3:00–3:25):** So how does the laptop know who moved? The AI only does one thing. The camera picture goes in, and it stays on the laptop. A pose model in the browser turns each person into a stick figure with 33 points. After that, it’s all normal code I wrote. Freeze doesn’t record anything, and it doesn’t recognise faces.
 
@@ -167,7 +167,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   7. **Wide shot.** Neighbours join halfway. Phones lie on the sofa.
   8. **Montage.** Next Tuesday, Mandy asks first: *“One round?”* Freeze could run in halls, libraries and canteens. (Poster: “Next Tuesday, Mandy asks first. Play could start anywhere.”)
 
-**Notes (4:30–5:00):** So, a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the common-room screen and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody cares. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
+**Notes (4:30–5:00):** So, a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the common-room screen and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 
 ## Slide 13: Close
 
