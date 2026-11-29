@@ -23,7 +23,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 2: Target user and empathy map
 
 - **Title:** Target user: Mandy, Year 2, lives in hall
-- **Persona card:** Mandy, 20. A persona built from published research. I will check it with a survey of friends.
+- **Persona card:** Mandy, 20. A persona built from published research. A survey of my friend group has started (see slide 3).
   - About her: Played sport at school. She and 5 friends from her hall are often in the common room at the same time.
   - Quote: “I miss playing. It’s just hard to get a game going.”
 - **Says:** “We should play sometime.” / “I’m so out of shape.”
@@ -31,7 +31,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Does:** Looks for a court and finds none free. / Scrolls her phone next to her friends.
 - **Feels:** Misses the team and the fun. / Nervous about playing badly in front of friends.
 
-**Notes (0:20–0:40):** Mandy is my target user. She misses playing, but she worries about playing badly in front of friends. So she says, “We should play sometime,” and opens her phone. The persona comes from published research, and I will check it with a survey of my friends.
+**Notes (0:20–0:40):** Mandy is my target user. She misses playing, but she worries about playing badly in front of friends. So she says, “We should play sometime,” and opens her phone. The persona comes from published research, and I’ve started a survey of my friend group.
 
 ## Slide 3: What stops a game
 
@@ -42,9 +42,13 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   2. **Learning the game.** Rules and skill take time, and nobody wants to be the weakest player.
   3. **Equipment and a court.** Equipment costs money, you have to book a court, and bots take public court bookings (LCSD, 2025).
   4. **Getting hurt.** Running and contact sports can cause injuries.
+- **First survey answer (friend group, 29 Nov):**
+  - Was with 3 or more friends with 10 free minutes: 1 or 2 times last week.
+  - Mostly talked and ate.
+  - What stopped a game: “No equipment or space”, “Feels awkward”, “Nobody suggests it”.
 - **Punch line:** Meanwhile, the phone needs none of these.
 
-**Notes (0:40–1:00):** In Hong Kong, more than half of adults don’t get enough activity, and lack of time is the top reason. A game today has four barriers: getting people together, learning the rules, equipment and a court, and getting hurt. The phone has none of them.
+**Notes (0:40–1:05):** More than half of Hong Kong adults don’t get enough activity. A game today has four barriers: getting people together, learning the rules, equipment and a court, and getting hurt. The first answer to my survey says the same: no equipment or space, it feels awkward, and nobody suggests it.
 
 ## Slide 4: Reframe, problem statement and how might we
 
@@ -91,6 +95,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **The hardware:** a console with a hand-held remote or a depth camera → a laptop webcam, in a browser, with nothing to install.
   - **Losing:** caught players are out → the team loses points, and nobody sits out.
   - **The place:** a playground or a living room → any room with 2 to 4 metres of floor.
+- **First survey answer:** played red light, green light as a child, and would play a 2-minute laptop game with friends in hall.
 - **Trade-offs:** a normal webcam sees less than a depth sensor, so Freeze allows up to 6 players, 2 to 4 metres away. And there is still a screen, so a voice host calls each round and players can look at each other.
 
 **Notes (2:15–2:45):** Freeze is an adaptive redesign of two ideas that already work. From red light, green light, it keeps the move-then-freeze rule. From the Wii and Kinect, it keeps playing with your body in front of a screen. Then I changed five things. The laptop calls, so everyone plays. The camera judges, so nobody argues. A laptop replaces the console. Nobody is out. The team loses points. And any room becomes the playground.
@@ -185,7 +190,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 Read from the top down, in this order. Same words as the slides, shorter.
 
 1. **Header:** Freeze · “We should play sometime.” · A playground game, rebuilt for friends who stopped playing. · ISDN 1001 · Leisure, Entertainment and Culture in 2030
-2. **The problem:** the Mandy card (8, 15, 20) and the 53.8% stat.
+2. **The problem:** the Mandy card (8, 15, 20), the 53.8% stat, and the first survey answer from slides 3 and 7.
 3. **Problem statement and how might we:** as on slide 4, with the reframe line above.
 4. **Freeze:** the Shapes screenshot, the three games, and the facts row.
 5. **How the AI works:** the flow from slide 8, with “What it doesn’t do.”

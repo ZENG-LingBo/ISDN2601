@@ -6,7 +6,8 @@
 - **How might we.** How might we turn shared free minutes into play for university friend groups in order to help them laugh and move together more often?
 - **Solution.** Freeze: a playground game, rebuilt for friends who stopped playing. Everyone in front of one laptop is on the team. An AI model on the laptop finds each player's body, and normal code checks the rules and keeps score. There's nothing to buy, nothing to book, no running and no watchers. [Try Freeze](/freeze/)
 - **Slides.** The final presentation, the earlier pitch, the design process for the first topic, and the first topic's pitch: [all slides](/slides/)
-- **What's missing.** The persona and empathy map still come from published research, not from real students. The plan below fixes that.
+- **Survey so far.** A first answer from my friend group (29 Nov): with 3 or more friends and 10 free minutes 1 or 2 times last week; they mostly talked and ate; what stopped a game was "no equipment or space", "feels awkward" and "nobody suggests it"; they played red light, green light as a child; and they would play a 2-minute laptop game with friends in hall.
+- **What's missing.** The persona and empathy map still come from published research. More survey answers and interviews, from the plan below, will check them.
 
 ## Questions for the TA
 
