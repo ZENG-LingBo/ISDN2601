@@ -2,7 +2,7 @@
 
 - **Topic.** The first topic, friend groups whose plans never happen, was turned down. The new topic is why university students stop playing sport and games together after secondary school.
 - **Reframe.** From "find a time when everyone's free" to "use the time friends already share."
-- **Problem statement.** University friends already spend short breaks together, in hall, after a group meeting or waiting for food. In those moments, they often reach for their phones. Most games they know need people to organise, rules to learn, equipment to buy, or a risk of getting hurt.
+- **Problem statement.** University friends already spend short breaks together, in hall, after a group meeting or waiting for food. In those moments, they often reach for their phones. Most games they know need people to organise, rules to learn, equipment to buy. Many also risk injury.
 - **How might we.** How might we turn shared free minutes into play for university friend groups in order to help them laugh and move together more often?
 - **Solution.** Freeze: a playground game, rebuilt for friends who stopped playing. Everyone in front of one laptop is on the team. An AI model on the laptop finds each player's body, and normal code checks the rules and keeps score. There's nothing to buy, nothing to book, no running and no watchers. [Try Freeze](/freeze/)
 - **Slides.** The final presentation, the earlier pitch, the design process for the first topic, and the first topic's pitch: [all slides](/slides/)

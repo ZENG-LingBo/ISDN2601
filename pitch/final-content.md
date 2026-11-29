@@ -53,7 +53,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 4: Reframe, problem statement and how might we
 
 - **Reframe:** From “find a time when everyone’s free” to “use the time friends already share.”
-- **Problem statement:** University friends already spend short breaks together, in hall, after a group meeting or waiting for food. In those moments, they often reach for their phones. Most games they know need people to organise, rules to learn, equipment to buy, or a risk of getting hurt.
+- **Problem statement:** University friends already spend short breaks together, in hall, after a group meeting or waiting for food. In those moments, they often reach for their phones. Most games they know need people to organise, rules to learn or equipment to buy. Many also risk injury.
 - **How might we** turn shared free minutes into play for university friend groups in order to help them laugh and move together more often?
 
 **Notes (1:00–1:25):** So I changed the question. Finding a time when everyone’s free is hard. But friends already share time, in hall, after a meeting, waiting for food. How might we turn shared free minutes into play for university friend groups in order to help them laugh and move together more often?
@@ -96,9 +96,9 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **Losing:** caught players are out → the team loses points, and nobody sits out.
   - **The place:** a playground or a living room → any room with 2 to 4 metres of floor.
 - **First survey answer:** played red light, green light as a child, and would play a 2-minute laptop game with friends in hall.
-- **Trade-offs:** a normal webcam sees less than a depth sensor, so Freeze allows up to 6 players, 2 to 4 metres away. And there is still a screen, so a voice host calls each round and players can look at each other.
+- **Trade-offs:** a normal webcam has no depth sensor. The pose model tracks up to 6 players, 2 to 4 metres away. And there is still a screen, so a voice host calls each round and players can look at each other.
 
-**Notes (2:15–2:45):** Freeze is an adaptive redesign of two ideas that already work. From red light, green light, it keeps the move-then-freeze rule. From the Wii and Kinect, it keeps playing with your body in front of a screen. Then I changed five things. The laptop calls, so everyone plays. The camera judges, so nobody argues. A laptop replaces the console. Nobody is out. The team loses points. And any room becomes the playground.
+**Notes (2:15–2:45):** Freeze redesigns two ideas that already work. From red light, green light, it keeps the move-then-freeze rule. From the Wii and Kinect, it keeps playing with your body in front of a screen. Then I changed five things. The laptop calls, so everyone plays. The camera judges everyone the same way. A laptop replaces the console. Nobody is out. The team loses points. Any room with enough floor becomes the playground.
 
 ## Slide 8: How the AI works
 
@@ -116,7 +116,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 
 ## Slide 9: Interaction design
 
-- **Title:** Interaction: once it’s open, nobody touches the laptop
+- **Title:** Interaction: once the camera is on, nobody touches the laptop
 - **UX goals:** learn in 10 seconds · everyone plays · nobody gets hurt · a game in under 2 minutes
 - **Flow:** Open the link → Allow the camera → A name tag appears over each head → Everyone raises both hands for 1 second to start → 5 seconds to get in place → Play the round → Freeze for 3 seconds → Points and a voice tip
 - **Signifiers:** a name tag shows the laptop can see you · a ring on each raised hand · the outline shows where to stand · the number counts down
@@ -126,7 +126,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 
 ## Slide 10: Storyboard, 2030
 
-- **Title:** Hong Kong, 2030: a Tuesday night in hall
+- **Title:** Hong Kong, 2030: how a Tuesday night in hall could look
 - **8 panels (shot, action, line):**
   1. **Wide shot, common room, 9 pm.** Four friends on the sofa, each on a phone. *Nobody talks.*
   2. **Close-up.** Kai opens Freeze on the common-room screen. *“One round?”*
@@ -135,9 +135,9 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   5. **Close-up.** “Freeze!” Mandy wobbles on one foot. Everyone laughs.
   6. **Screen.** Team score 82. The voice says “P3 moved.” Mandy laughs. *“Again!”*
   7. **Wide shot.** Two friends from next door join halfway. Phones lie on the sofa.
-  8. **Montage.** Freeze runs on screens in halls, libraries and canteens. *Play starts wherever friends already are.*
+  8. **Montage.** Freeze could run on screens in halls, libraries and canteens. *Play could start wherever friends already are.*
 
-**Notes (3:40–4:15):** Here’s a Tuesday night in 2030. Four friends sit in the common room, all on their phones. Kai opens Freeze on the screen. Name tags appear over everyone, Mandy too. They fill a shape, freeze, and Mandy wobbles. Everyone laughs. Two friends from next door join halfway. By 2030, Freeze runs on screens in halls, libraries and canteens, wherever friends already are.
+**Notes (3:40–4:15):** Here’s how a Tuesday night in 2030 could look. Four friends sit in the common room, all on their phones. Kai opens Freeze on the screen. Name tags appear over everyone, Mandy too. They fill a shape, freeze, and Mandy wobbles. Everyone laughs. Two friends from next door join halfway. By 2030, Freeze could run on screens in halls, libraries and canteens, wherever friends already are.
 
 ## Slide 11: What failed and what changed
 
