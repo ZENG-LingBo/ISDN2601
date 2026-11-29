@@ -17,7 +17,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *0:30–0:50.*
 
-> Mandy comes from published research, and I’m still checking her words with a survey. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone.
+> Mandy is a persona made from published research, and a survey is checking her words. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone.
 
 ## Slide 3: What stops a game today
 
@@ -35,7 +35,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *1:40–2:00.*
 
-> I scored six ideas on the four barriers, and on whether everyone plays. A beach-ball game needs open space. A floor court needs a projector. A relay puts everyone back on their own phone. Freeze still needs friends in the room. But it starts in seconds, with whoever is there.
+> I scored six ideas on the four barriers, and on whether everyone plays. A beach-ball game needs open space. A floor court needs a projector. A relay puts everyone back on their own phone. My pick, Freeze, still needs friends in the room. But it starts in seconds, with whoever is there.
 
 ## Slide 6: Freeze: everyone in front of the laptop is on the team
 
@@ -53,7 +53,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *3:00–3:25.*
 
-> So how does the laptop spot who moved? The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns it into 33 body points for each person. Everything after that is normal code that I wrote. Freeze doesn’t record, and it doesn’t recognise faces.
+> So how does the laptop spot who moved? The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns each person into a stick figure of 33 points. Everything after that is normal code that I wrote. Freeze doesn’t record, and it doesn’t recognise faces.
 
 ## Slide 9: Interaction: once the camera is on, nobody touches the laptop
 
@@ -65,7 +65,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *3:45–4:05.*
 
-> Getting here took a lot of failing. The professor turned down my first topic, because that idea planned games but didn’t start them. My first version compared each picture with an empty-room photo. That version kept pausing, so I switched to a pose model. Each failure changed the design.
+> Getting here took a lot of failing. The professor turned down my first topic, because that idea planned games but didn’t start them. My first version compared each picture with an empty-room photo. It was too slow on a real laptop, so I switched to an AI pose model. Each failure changed the design.
 
 ## Slide 11: Good and bad effects, and who runs it
 

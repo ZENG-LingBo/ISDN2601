@@ -31,7 +31,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Does:** Waits for someone else to suggest a game. / Scrolls her phone next to her friends.
 - **Feels:** Misses the team and the fun. / Nervous about playing badly in front of friends.
 
-**Notes (0:30–0:50):** Mandy comes from published research, and I’m still checking her words with a survey. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone.
+**Notes (0:30–0:50):** Mandy is a persona made from published research, and a survey is checking her words. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is what stops her. So she says, “We should play sometime,” and opens her phone.
 
 ## Slide 3: What stops a game
 
@@ -72,7 +72,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **Freeze:** a group game in front of one laptop. ✓ / ✓ / ✓ / ✓ / ✓. Needs a laptop and 2 to 4 metres of floor.
 - **Choice:** Freeze, the only idea that passes every column. It starts with the people already in the room.
 
-**Notes (1:40–2:00):** I scored six ideas on the four barriers, and on whether everyone plays. A beach-ball game needs open space. A floor court needs a projector. A relay puts everyone back on their own phone. Freeze still needs friends in the room. But it starts in seconds, with whoever is there.
+**Notes (1:40–2:00):** I scored six ideas on the four barriers, and on whether everyone plays. A beach-ball game needs open space. A floor court needs a projector. A relay puts everyone back on their own phone. My pick, Freeze, still needs friends in the room. But it starts in seconds, with whoever is there.
 
 ## Slide 6: Freeze
 
@@ -114,7 +114,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **What it doesn’t do:** It doesn’t record. It doesn’t recognise faces or names. It doesn’t send the picture anywhere.
 - **Numbers:** moved = more than 0.15 of your body size during the freeze · rushing = faster than 3.5 body sizes a second · points = 100 × how well the team did × the share who stayed still.
 
-**Notes (3:00–3:25):** So how does the laptop spot who moved? The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns it into 33 body points for each person. Everything after that is normal code that I wrote. Freeze doesn’t record, and it doesn’t recognise faces.
+**Notes (3:00–3:25):** So how does the laptop spot who moved? The AI has one job. The camera picture goes in, and it never leaves the laptop. A pose model in the browser turns each person into a stick figure of 33 points. Everything after that is normal code that I wrote. Freeze doesn’t record, and it doesn’t recognise faces.
 
 ## Slide 9: Interaction design
 
@@ -137,7 +137,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   5. **Two poses failed.** With “arms out”, the group didn’t fit in the picture, and the camera misread “arms crossed”. → 5 poses the camera reads well.
   6. **Raised hands at the end restarted the game by accident.** → Players lower their hands, then raise them and hold for 2 seconds to play again.
 
-**Notes (3:45–4:05):** Getting here took a lot of failing. The professor turned down my first topic, because that idea planned games but didn’t start them. My first version compared each picture with an empty-room photo. That version kept pausing, so I switched to a pose model. Each failure changed the design.
+**Notes (3:45–4:05):** Getting here took a lot of failing. The professor turned down my first topic, because that idea planned games but didn’t start them. My first version compared each picture with an empty-room photo. It was too slow on a real laptop, so I switched to an AI pose model. Each failure changed the design.
 
 ## Slide 11: Good and bad effects, and who runs it
 
