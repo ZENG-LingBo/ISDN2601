@@ -72,7 +72,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **Relay:** friends add a move when they’re free, and it plays back as one video. ✓ / ✓ / ✓ / ✓ / ✗. Each person is on their own phone.
   - **Freeze:** a group game in front of one laptop. ✓ / ✓ / ✓ / ✓ / ✓. Needs a laptop and 2 to 4 metres of floor.
 - **Choice:** Freeze, the only idea that passes every column.
-- **Small note:** Scored by me, on columns set before scoring. A laptop counts as “no equipment”, because hall students already own one.
+- **Small note:** Scored by me, on columns set before scoring. A laptop counts as “no equipment”, because almost every hall student already owns one.
 
 **Notes (1:40–2:00):** I scored six ideas on the four barriers, plus whether everyone plays. Every Hand needs open space, and the floor court needs a projector. The relay puts everyone back on their own phone. So I picked Freeze. It’s the only one that passes every column.
 
