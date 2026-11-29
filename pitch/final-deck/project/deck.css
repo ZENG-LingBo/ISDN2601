@@ -159,6 +159,7 @@ section h1, section h2, section h3, section p, section ul, section ol, section f
 /* ---------- references ---------- */
 .refs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 64px; margin-top: 36px; }
 .ref { font-size: 24px; line-height: 1.3; color: var(--ink); }
+.ref i { padding-right: 0.1em; }
 
 /* ======================================================================
    Final presentation: layouts added for the Freeze deck
@@ -186,8 +187,9 @@ section h1, section h2, section h3, section p, section ul, section ol, section f
 .reframe-slide .rule { margin-top: 20px; margin-bottom: 20px; width: 1696px; }
 .ps.insight { margin-top: 20px; }
 .slide-sub { font-size: 30px; line-height: 1.3; color: var(--body); margin: 12px 0 0; }
+.score-note { font-size: 24px; line-height: 1.3; color: var(--slate); margin-top: 10px; }
 .dd-kicker { font-size: 26px; font-weight: 700; color: var(--accent); margin: 0 0 6px; letter-spacing: 0.3px; }
-.hmw-from { font-size: 30px; color: var(--mist); margin-top: 20px; }
+.hmw-from { font-size: 30px; color: var(--mist); margin-top: 20px; text-wrap: balance; }
 .reframe-slide .hmw { font-size: 60px; }
 .reframe-slide .hmw-label { margin-bottom: 12px; }
 .close-tag { font-size: 48px; font-weight: 700; color: var(--cream); margin-bottom: 16px; letter-spacing: -0.5px; }

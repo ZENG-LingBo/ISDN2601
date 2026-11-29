@@ -71,7 +71,8 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **Floor court:** a projector draws street games like hopscotch on any floor. partly / ✓ / ✗ / ✓ / partly. Needs a projector.
   - **Relay:** friends add a move when they’re free, and it plays back as one video. ✓ / ✓ / ✓ / ✓ / ✗. Each person is on their own phone.
   - **Freeze:** a group game in front of one laptop. ✓ / ✓ / ✓ / ✓ / ✓. Needs a laptop and 2 to 4 metres of floor.
-- **Choice:** Freeze, the only idea that passes every column. It starts with the people already in the room.
+- **Choice:** Freeze, the only idea that passes every column.
+- **Small note:** Scored by me, on columns set before scoring. A laptop counts as “no equipment”, because hall students already own one.
 
 **Notes (1:40–2:00):** I scored six ideas on the four barriers, plus whether everyone plays. Every Hand needs open space, and the floor court needs a projector. The relay puts everyone back on their own phone. So I picked Freeze. It’s the only one that passes every column.
 
@@ -120,7 +121,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 9: Interaction design
 
 - **Title:** Interaction: once the camera is on, nobody touches the laptop
-- **UX goals:** learn in 10 seconds · everyone plays · nobody gets hurt · a game in under 2 minutes
+- **UX goals:** learn in 10 seconds · everyone plays · low injury risk · a game in under 2 minutes
 - **Flow:** Open the link → Allow the camera → A name tag appears over each head → Both hands up for 1 second to start → 5 seconds to get in place → Play the round → Freeze for 3 seconds → Points and a voice tip
 - **Signifiers:** a name tag shows the laptop can see you · a ring on each raised hand · the outline shows where to stand · the number counts down
 - **Accessibility:** Hands up works sitting down · every spoken line is also on screen · large, high-contrast text · practice players if there’s no camera
@@ -166,7 +167,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   5. **Close-up.** “Freeze!” Mandy wobbles on one foot. She laughs hardest.
   6. **Screen.** Team score 82. The voice says “Someone moved.” Nobody is named. *Mandy: “Again!”* (Poster: “Someone moved.” *Mandy: “Again!”*, for space.)
   7. **Wide shot.** Neighbours join halfway. Phones lie on the sofa.
-  8. **Montage.** Next Tuesday, Mandy asks first: *“One round?”* Freeze could run in halls, libraries and canteens. (Poster: “Next Tuesday, Mandy asks first. Play could start anywhere.”)
+  8. **Montage.** Next Tuesday, Mandy asks first: *“One round?”* By 2030, any common-room screen could run it. (Poster: “Next Tuesday, Mandy asks first. By 2030, any common-room screen could run it.”)
 
 **Notes (4:30–5:00):** So, a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the common-room screen and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 
