@@ -98,7 +98,7 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
 - [ ] **Your name on the cover (optional).** Set `AUTHOR` in `site/build.mjs` and rebuild. Without it, the cover shows only "ISDN 1001 · Final presentation".
 - [ ] **Fill in the [brackets] in the answers below** with what you really did. Don't read the brackets out.
 - [ ] **Say these slowly:** "singled out", "everyone freezes for three seconds", "33 points", "Kinect".
-- [ ] **Practise three times with a timer.** Stop at the "Stand up" line. Each run should take about 5 minutes. If you go over, cut the notes on slides 3 and 11 first.
+- [ ] **Practise three times with a timer.** Stop at the "Stand up" line. Each run should take about 5 minutes 20 seconds up to that line. If you go over, cut the notes on slides 3 and 11 first.
 - [ ] **Test Freeze in the room, or in a room like it.**
   - Open https://isdn1001.lbzeng.com/freeze/ in Chrome on your laptop before the class starts, and allow the camera.
   - Check that the name tags appear when you stand 2 to 4 metres back.
@@ -157,7 +157,7 @@ That part isn't fully solved. Freeze can't make someone ask. It makes asking che
 Not with a real group yet. [Say what you timed, for example: "On my own, from opening the link to the first round took about X seconds."] The question is the goal, not a claim. Timing a real friend group from "One round?" to the first freeze is my next test.
 
 **"Does the voice ever single someone out?"**
-No. It only says what the team got wrong, like "Someone moved.", "1 hand too many" or "One pose missing." An earlier version named the player with the wrong pose, like "P2 didn't have the pose", and I changed it because that's exactly the feeling I'm trying to remove.
+No. It only says what the team got wrong, like "Someone moved.", "1 hand too many" or "One pose missing." An earlier version named the player with the wrong pose, like "P2 didn't have the pose", and I changed it because that's exactly the feeling I'm trying to remove. The screen still rings a head that's off, so the group can fix the pose, but nothing is said out loud.
 
 **"Your problem statement lists injury. Can't people bump into each other when they fill a shape?"**
 Yes, some bump risk is left. Freeze cuts the big causes: no running, no tackles, no ball. Shapes are sized to the group, and a slow-down warning plays if someone rushes. So it's lower risk, not zero. [Say if anyone bumped when you tried it.]

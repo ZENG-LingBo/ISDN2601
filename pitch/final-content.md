@@ -129,9 +129,8 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 
 ## Slide 10: What failed and what changed
 
-- **Subtitle:** Found while building and testing it myself, with practice players. Not yet tested with a real hall group.
-
 - **Title:** What failed, and what changed
+- **Subtitle:** Rows 2 to 6 came from testing it myself, with practice players. Not yet tested with a real hall group.
 - **Rows:**
   1. **The professor turned down Topic 1, Minibus.** It planned games but didn’t start them. → New topic: start a game with whoever is there.
   2. **Version 1 compared each picture with a photo of the empty room.** On a real laptop, it kept pausing. → An AI pose model finds each body.
