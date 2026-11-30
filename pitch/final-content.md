@@ -159,8 +159,9 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   2. **Goalkeeper.** Dive with your hands up to save the shot.
   3. **Flying.** Arms out like wings. Lean to turn.
 - **Line:** No controller, no special room. Just a camera and the living room you already sit in.
+- **Optional boost:** the motion sensors (IMU) in the phone in your pocket or your AirPods can add head turns and fast punches. Nothing new to buy.
 
-**Notes (4:30–4:45):** Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. So what could that look like for Mandy?
+**Notes (4:30–4:50):** Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. And if you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. So what could that look like for Mandy?
 
 ## Slide 13: Storyboard, 2030
 
@@ -175,7 +176,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   7. **Wide shot.** Neighbours join halfway. Phones lie on the sofa.
   8. **Montage.** Next Tuesday, Mandy asks first: *“One round?”* By 2030, any screen with a camera could run it. (Poster: “Next Tuesday, Mandy asks first. By 2030, any screen with a camera could run it.”)
 
-**Notes (4:45–5:15):** So, a Tuesday night in a shared flat, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
+**Notes (4:50–5:20):** So, a Tuesday night in a shared flat, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 
 ## Slide 14: Close
 
@@ -184,7 +185,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Link:** isdn1001.lbzeng.com/freeze
 - **Small:** Works in Chrome or Edge on a laptop with a camera. No camera? Play with practice players.
 
-**Notes (5:15–6:15):** At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
+**Notes (5:20–6:20):** At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
 
 ## Slide 15: References (not presented)
 

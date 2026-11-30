@@ -75,19 +75,19 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 ## Slide 12: By 2030, your body is the gamepad
 
-*4:30–4:45.*
+*4:30–4:50.*
 
-> Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. So what could that look like for Mandy?
+> Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. And if you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. So what could that look like for Mandy?
 
 ## Slide 13: Hong Kong, 2030: a Tuesday night in a shared flat
 
-*4:45–5:15.*
+*4:50–5:20.*
 
 > So, a Tuesday night in a shared flat, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 
 ## Slide 14: Stand up. Let’s play one round.
 
-*5:15–6:15.*
+*5:20–6:20.*
 
 > At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
 
@@ -104,7 +104,7 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
 - [ ] **Your name on the cover (optional).** Set `AUTHOR` in `site/build.mjs` and rebuild. Without it, the cover shows only "ISDN 1001 · Final presentation".
 - [ ] **Fill in the [brackets] in the answers below** with what you really did. Don't read the brackets out.
 - [ ] **Say these slowly:** "singled out", "everyone freezes for three seconds", "33 points", "Kinect".
-- [ ] **Practise three times with a timer.** Stop at the "Stand up" line. Each run should take about 5 minutes 35 seconds up to that line. If you go over, cut the notes on slides 3 and 11 first.
+- [ ] **Practise three times with a timer.** Stop at the "Stand up" line. Each run should take about 5 minutes 40 seconds up to that line. If you go over, cut the notes on slides 3 and 11 first.
 - [ ] **Test Freeze in the room, or in a room like it.**
   - Open https://isdn1001.lbzeng.com/freeze/ in Chrome on your laptop before the class starts, and allow the camera.
   - Check that the name tags appear when you stand 2 to 4 metres back.
@@ -184,6 +184,9 @@ Yes, a bit. I took the columns from the four barriers before I picked, but I did
 
 **"What if the laptop says someone moved when they didn't?"**
 It can happen. "Moved" means moving more than 0.15 of your body size during the freeze. I set that number while testing on my own, and I haven't counted wrong calls with a real group. Bad light, or people standing close together, could make it worse. What limits the damage is that a wrong call only costs team points, and the voice never says who moved. [If you saw wrong calls when you tried it, say so.]
+
+**"You said no controller, so why bring in phones and AirPods?"**
+They're optional. The camera is still the only thing you need, and Freeze today uses only the camera. The phone in your pocket and AirPods already have motion sensors, so if you have them on you, they could catch what a camera misses, like a punch that's too fast or a small head turn. You don't hold them or press anything, and there's nothing new to buy. I haven't built this part yet. It's the 2030 idea.
 
 **"Why would they play it again next week?"**
 I don't know yet. That's the honest answer. There are three games and a mix, and the shapes and poses change, but the novelty could wear off. I'm aiming for a two-minute break, not a nightly hobby. The real test is whether a group plays again a week later without me there.

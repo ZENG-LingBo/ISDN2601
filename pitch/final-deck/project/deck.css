@@ -306,7 +306,10 @@ section h1, section h2, section h3, section p, section ul, section ol, section f
 /* ---------- 2030 gamepad ---------- */
 .pad-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .pad-row .panel-cap { font-size: 30px; }
-.pad-note { font-size: 36px; line-height: 1.3; color: var(--ink); margin-top: 64px; border-top: 4px solid var(--accent); padding-top: 20px; }
+.pad-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 56px; }
+.pad-note { font-size: 32px; line-height: 1.3; color: var(--ink); border-top: 4px solid var(--accent); padding-top: 20px; }
+.pad-extra { font-size: 28px; line-height: 1.35; color: var(--body); border-top: 4px solid var(--accent-light); padding-top: 20px; }
+.pad-extra b { color: var(--ink); }
 
 /* ---------- good and bad effects ---------- */
 .effects-grid { display: flex; flex-direction: row; gap: 80px; align-items: flex-start; }
