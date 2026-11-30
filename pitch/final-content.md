@@ -146,7 +146,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - Shy players → one team score, nobody is ranked.
   - Bumping into each other → shapes are sized to the group, and a slow-down warning plays.
   - Still a screen → the voice calls each round, so players can look at each other.
-- **Who runs it:** Today, anyone can open a free link. Next, halls and student societies could run Freeze nights. By 2030, it could be on common-room screens as a campus service.
+- **Who runs it:** Today, anyone can open a free link. Next, halls and student societies could run Freeze nights. By 2030, better body tracking means more camera-only games, like virtual boxing, anywhere there’s a camera.
 - **Cost:** no hardware to buy. The AI runs on each laptop, so the website costs almost nothing to host.
 
 **Notes (4:05–4:30):** The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, halls and societies could run Freeze nights. So what could that look like for Mandy?
@@ -162,7 +162,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   5. **Close-up.** “Freeze!” Mandy wobbles on one foot. She laughs hardest.
   6. **Screen.** Team score 82. The voice says “Someone moved.” Nobody is named. *Mandy: “Again!”* (Poster: “Someone moved.” *Mandy: “Again!”*, for space.)
   7. **Wide shot.** Neighbours join halfway. Phones lie on the sofa.
-  8. **Montage.** Next Tuesday, Mandy asks first: *“One round?”* By 2030, any common-room screen could run it. (Poster: “Next Tuesday, Mandy asks first. By 2030, any common-room screen could run it.”)
+  8. **Montage.** Next Tuesday, Mandy asks first: *“One round?”* By 2030, any screen with a camera could run it. (Poster: “Next Tuesday, Mandy asks first. By 2030, any screen with a camera could run it.”)
 
 **Notes (4:30–5:00):** So, a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the common-room screen and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 

@@ -135,7 +135,7 @@ The pose model follows up to 6 people at a time. A bigger group can take turns, 
 One job: it turns the camera picture into 33 body points per person, plus a body outline in Shapes rounds. Everything else, like the score, the freeze check and the voice, is normal code with fixed rules. Slide 8 shows this.
 
 **"Why is this 2030?"**
-On-device AI is getting fast and cheap enough to run on any laptop or screen, with no cloud. By 2030, any screen in a hall, library or canteen could run it. The playing is still live and in person, which is a trend in the brief.
+On-device AI is getting fast and cheap enough to run on any laptop or screen, with no cloud. By 2030, body tracking should be good enough for more games that need nothing but a camera, like virtual boxing. So any screen with a camera could run it, with no dedicated space. The playing is still live and in person, which is a trend in the brief.
 
 **"How would it make money, or who pays?"**
 It costs almost nothing to run, because the AI runs on each laptop. It could stay free for students. Halls and universities could pay for it as part of student well-being, the way they pay for gyms and common rooms.
