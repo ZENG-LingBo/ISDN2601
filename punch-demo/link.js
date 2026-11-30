@@ -1,42 +1,41 @@
 // Phone <-> laptop link for Punch Pads.
 // Local USB mode (node server.js on port 8090): phone POSTs to the server, laptop listens with SSE.
-// Online mode (any other address, e.g. isdn1001.lbzeng.com/imu/): a direct WebRTC link through
-// PeerJS's free public broker. The laptop owns a 4-digit room code; the phone joins it.
+// Online mode (isdn1001.lbzeng.com/imu/): both pages open a WebSocket to the site's Worker
+// (/imu/ws?room=CODE), which relays phone messages to the laptop through a Durable Object.
+// Plain HTTPS WebSockets work on any network, unlike peer-to-peer WebRTC.
 window.PunchLink = (function () {
   const LOCAL = location.port === '8090';
-  const PREFIX = 'isdn1001-punchpads-';
 
-  function loadPeer() {
-    return new Promise((ok, fail) => {
-      if (window.Peer) return ok();
-      const s = document.createElement('script');
-      s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-      s.onload = ok; s.onerror = () => fail(new Error('could not load PeerJS'));
-      document.head.appendChild(s);
-    });
+  // Opens a socket that reconnects by itself. onState(true/false) on connect / disconnect.
+  function socket(room, role, onMsg, onState) {
+    const url = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/imu/ws?room=' + room + '&role=' + role;
+    let ws = null;
+    const open = () => {
+      ws = new WebSocket(url);
+      ws.onopen = () => onState(true);
+      ws.onmessage = (e) => { try { onMsg(JSON.parse(e.data)); } catch (err) {} };
+      ws.onclose = () => { onState(false); setTimeout(open, 1000); };
+    };
+    open();
+    // Keep idle connections from timing out.
+    setInterval(() => { if (ws && ws.readyState === 1 && role === 'phone') ws.send('{"type":"ping"}'); }, 20000);
+    return (obj) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); };
   }
 
   // Laptop side. onMsg(obj) for each phone message; onRoom(code) once the room is ready.
-  async function host(onMsg, onRoom) {
+  function host(onMsg, onRoom) {
     if (LOCAL) {
       const es = new EventSource('/events');
       es.onmessage = (ev) => onMsg(JSON.parse(ev.data));
       onRoom(null);
       return;
     }
-    await loadPeer();
-    const tryOpen = () => {
-      const code = String(1000 + Math.floor(Math.random() * 9000));
-      const peer = new Peer(PREFIX + code);
-      peer.on('open', () => onRoom(code));
-      peer.on('connection', (conn) => conn.on('data', (d) => onMsg(d)));
-      peer.on('error', (e) => {
-        if (e.type === 'unavailable-id') { peer.destroy(); tryOpen(); }
-        else console.error('PeerJS', e);
-      });
-      peer.on('disconnected', () => peer.reconnect());
-    };
-    tryOpen();
+    let code = null;
+    try { code = sessionStorage.getItem('punchRoom'); } catch (e) {}
+    if (!/^\d{4}$/.test(code || '')) code = String(1000 + Math.floor(Math.random() * 9000));
+    try { sessionStorage.setItem('punchRoom', code); } catch (e) {}
+    socket(code, 'host', onMsg, () => {});
+    onRoom(code);
   }
 
   // Phone side. Returns send(obj). onState(text) reports the connection.
@@ -46,18 +45,9 @@ window.PunchLink = (function () {
       return (obj) => fetch('/phone', { method: 'POST', body: JSON.stringify(obj), keepalive: true })
         .catch(() => onState('Cannot reach the laptop. Is the server running and adb reverse set?'));
     }
-    await loadPeer();
-    return new Promise((ok) => {
-      const peer = new Peer();
-      let conn = null;
-      const connect = () => {
-        conn = peer.connect(PREFIX + code);
-        conn.on('open', () => onState('Connected to laptop ' + code));
-        conn.on('close', () => { onState('Lost the laptop, retrying…'); setTimeout(connect, 1000); });
-      };
-      peer.on('open', () => { connect(); ok((obj) => { if (conn && conn.open) conn.send(obj); }); });
-      peer.on('error', (e) => onState(e.type === 'peer-unavailable' ? 'No laptop with code ' + code + '. Check the code.' : 'Link error: ' + e.type));
-    });
+    return socket(code, 'phone',
+      (m) => { if (m.type === 'hosts') onState(m.n ? 'Connected to laptop ' + code : 'No laptop is showing code ' + code + ' yet'); },
+      (up) => onState(up ? 'Joining ' + code + '…' : 'Reconnecting…'));
   }
 
   return { LOCAL, host, join };

@@ -79,9 +79,34 @@ function bodyOf(f) {
   return f.body;
 }
 
-export default {
+// Punch Pads relay (/imu/ws): one Durable Object per 4-digit room. The laptop joins as "host",
+// phones as "phone"; every phone message is forwarded to the room's laptops. This avoids
+// peer-to-peer WebRTC, which fails on networks that block it (seen on iPhone).
+export class Room {
+  constructor(state) { this.state = state; }
   async fetch(request) {
+    const role = new URL(request.url).searchParams.get('role') === 'host' ? 'host' : 'phone';
+    const pair = new WebSocketPair();
+    this.state.acceptWebSocket(pair[1], [role]);
+    if (role === 'phone') for (const h of this.state.getWebSockets('host')) { try { h.send('{"type":"hello"}'); } catch (e) {} }
+    if (role === 'phone') pair[1].send(JSON.stringify({ type: 'hosts', n: this.state.getWebSockets('host').length }));
+    return new Response(null, { status: 101, webSocket: pair[0] });
+  }
+  webSocketMessage(ws, msg) {
+    if (this.state.getTags(ws)[0] !== 'phone') return;
+    for (const h of this.state.getWebSockets('host')) { try { h.send(msg); } catch (e) {} }
+  }
+  webSocketClose(ws) { try { ws.close(); } catch (e) {} }
+}
+
+export default {
+  async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/imu/ws') {
+      const room = url.searchParams.get('room') || '';
+      if (!/^\\d{4}$/.test(room) || request.headers.get('Upgrade') !== 'websocket') return new Response('Bad request', { status: 400 });
+      return env.ROOMS.get(env.ROOMS.idFromName(room)).fetch(request);
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method not allowed', { status: 405, headers: { ...HEADERS, Allow: 'GET, HEAD' } });
     }

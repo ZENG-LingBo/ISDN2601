@@ -115,7 +115,7 @@ document.getElementById('go').addEventListener('click', async () => {
     statusEl.textContent = 'Connecting…';
     const code = codeIn && codeIn.isConnected ? codeIn.value : null;
     if (codeIn) codeIn.remove();
-    sendFn = await PunchLink.join(code, (t) => (statusEl.textContent = t + '. Punch!'));
+    sendFn = await PunchLink.join(code, (t) => (statusEl.textContent = t.startsWith('Connected') ? t + '. Punch!' : t));
     send({ type: 'hello' });
     setTimeout(() => { if (!samples) statusEl.textContent = 'No motion data from this phone\'s sensors.'; }, 1500);
   } catch (err) {
