@@ -56,13 +56,11 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, and equipment or a court. Some games cause injuries. And nobody wants to look bad. So nobody suggests one, and they reach for their phones.
 - **Insight:** They don’t lack time together. They lack a game that starts easily, where nobody is singled out.
 - **How might we** make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
-- **Small line:** Double Diamond, part 1 (the right question). Chosen from 6 drafts. Dropped my first topic: “help friends find a time when everyone’s free”. (The drafts and the rule check are in `research/sport-background.md`, section 6.)
 
 **Notes (1:15–1:40):** So I stopped trying to find her more time. They don’t lack time together. They lack a game that starts easily, where nobody is singled out. So my question: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
 
 ## Slide 5: Ideas and the choice
 
-- **Kicker:** Double Diamond, part 2 (the right answer)
 - **Title:** 6 ideas, scored on the 4 barriers and on whether everyone plays
 - **Table:** columns are No planning ahead, No learning, No equipment, Low injury, Everyone plays.
   - **Minibus (first topic):** an app to find a time when everyone’s free. partly / ✗ / ✗ / ✗ / ✗. It plans a game but doesn’t start one.
@@ -72,7 +70,6 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **Relay:** friends add a move when they’re free, and it plays back as one video. ✓ / ✓ / ✓ / ✓ / ✗. Each person is on their own phone.
   - **Freeze:** a group game in front of one laptop. ✓ / ✓ / ✓ / ✓ / ✓. Needs a laptop and 2 to 4 metres of floor.
 - **Choice:** Freeze, the only idea that passes every column.
-- **Small note:** Scored by me, on columns set before scoring. A laptop counts as “no equipment”, because almost every hall student already owns one.
 
 **Notes (1:40–2:00):** I scored six ideas on the four barriers, plus whether everyone plays. Every Hand needs open space, and the floor court needs a projector. The relay puts everyone back on their own phone. So I picked Freeze. It’s the only one that passes every column.
 
@@ -92,7 +89,6 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 7: Redesign
 
 - **Title:** An adaptive redesign of two ideas that already work
-- **Starts from:** the playground game red light, green light, and motion games like the Wii and Kinect (Week 8 and Week 9).
 - **Table, “I change ___ to ___”:**
   - **The caller:** one child watches and doesn’t play → the laptop calls, so everyone plays.
   - **The judge:** players argue about who moved → the camera measures it the same way for everyone.
@@ -131,7 +127,6 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 10: What failed and what changed
 
 - **Title:** What failed, and what changed
-- **Subtitle:** Rows 2 to 6 came from testing it myself, with practice players. Not yet tested with a real hall group.
 - **Rows:**
   1. **The professor turned down Topic 1, Minibus.** It planned games but didn’t start them. → New topic: start a game with whoever is there.
   2. **Version 1 compared each picture with a photo of the empty room.** On a real laptop, it kept pausing. → An AI pose model finds each body.
