@@ -65,7 +65,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *3:45–4:05.*
 
-> Six things failed. Here are two. The professor rejected my first topic, because that idea planned games but didn’t start them. My first version compared each picture with a photo of the empty room. It was way too slow on a real laptop, so I switched to an AI pose model.
+> Six things failed. Here are two. My first idea was an app that found a time to play, but it never got anyone to actually start. My first version compared each picture with a photo of the empty room. It was way too slow on a real laptop, so I switched to an AI pose model.
 
 ## Slide 11: Good and bad effects, and who runs it
 

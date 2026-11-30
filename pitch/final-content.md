@@ -128,14 +128,14 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 
 - **Title:** What failed, and what changed
 - **Rows:**
-  1. **The professor turned down Topic 1, Minibus.** It planned games but didn’t start them. → New topic: start a game with whoever is there.
+  1. **My first idea, Minibus, only planned games.** It found a time, but nobody started playing. → New topic: start a game with whoever is there.
   2. **Version 1 compared each picture with a photo of the empty room.** On a real laptop, it kept pausing. → An AI pose model finds each body.
   3. **Version 1 had only one game.** → Three games, and a mix of all three.
   4. **Name tags swapped when players walked past each other.** → Freeze predicts where each player is going.
   5. **Two poses failed.** With “arms out”, the group didn’t fit in the picture, and the camera misread “arms crossed”. → 5 poses the camera reads well.
   6. **Raised hands at the end restarted the game by accident.** → Players lower their hands, then raise them and hold for 2 seconds to play again.
 
-**Notes (3:45–4:05):** Six things failed. Here are two. The professor rejected my first topic, because that idea planned games but didn’t start them. My first version compared each picture with a photo of the empty room. It was way too slow on a real laptop, so I switched to an AI pose model.
+**Notes (3:45–4:05):** Six things failed. Here are two. My first idea was an app that found a time to play, but it never got anyone to actually start. My first version compared each picture with a photo of the empty room. It was way too slow on a real laptop, so I switched to an AI pose model.
 
 ## Slide 11: Good and bad effects, and who runs it
 
