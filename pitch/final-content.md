@@ -2,7 +2,7 @@
 
 The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`pitch/poster/`). Change the text here first, then in the slides and poster.
 
-- **Time:** about 5 and a half minutes, plus 1 minute to play a round with the room if time allows.
+- **Time:** about 5 and a half minutes, then 1 minute to play a round with the room, then 40 seconds for everyone to try the punch demo. About 7 minutes in total.
 - **Course:** ISDN 1001, final presentation, Monday 30 Nov 2026, 10:30 to 13:30, room 6580.
 - **Speaker notes:** each slide's notes are what to say, at a calm pace.
 
@@ -163,7 +163,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **QR code:** Scan to try it · isdn1001.lbzeng.com/imu (the camera plus phone demo)
 - **Stats, nothing new to buy:** 96.8% of people in Hong Kong have a smartphone · 58% own wireless earbuds (5-country survey). Sources: C&SD, 2026; Futuresource, 2023.
 
-**Notes (4:30–4:50):** The camera becomes the gamepad. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. If you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. Scan the code to try it. In Hong Kong, 96.8% of people already have a phone. So let’s go back to Mandy, in 2030.
+**Notes (4:30–4:50):** The camera becomes the gamepad. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. If you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. You’ll try it at the end. In Hong Kong, 96.8% of people already have a phone. So let’s go back to Mandy, in 2030.
 
 ## Slide 13: Storyboard, 2030
 
@@ -187,9 +187,19 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Link:** isdn1001.lbzeng.com/freeze
 - **Small:** Works in Chrome or Edge on a laptop with a camera. No camera? Play with practice players.
 
-**Notes (5:20–6:20):** At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
+**Notes (5:20–6:20):** At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the round, go to the next slide.) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
 
-## Slide 15: References (not presented)
+## Slide 15: Try the demo
+
+- **Title:** Your turn: try Mandy’s 2030 game on your laptop
+- **Big link:** On your laptop, type isdn1001.lbzeng.com/imu
+- **Steps:** 1 Laptop: open the link in Chrome or Edge and allow the camera. · 2 Phone: scan the code that appears on your laptop screen. · 3 Punch: hold your phone, press Start, and punch the pads.
+- **Line:** The camera sees where your fist is. The phone feels how hard you punch. A pad breaks only when both agree.
+- **QR code** to the same link. Caption: No laptop? Scan with your phone, then type the 4-digit code from a friend’s laptop.
+
+**Notes (6:20–7:00):** Now it’s your turn to try the 2030 idea. On your laptop, type isdn1001.lbzeng.com/imu, and allow the camera. Then scan the code on your laptop screen with your phone. Hold the phone and punch. The camera sees where your fist is, and the phone feels how hard you punch. Like Mandy, you don’t need anything new, just what’s already in your bag. That’s Freeze. Thank you.
+
+## Slide 16: References (not presented)
 
 - Leisure and Cultural Services Department (2023, 16 June). Territory-wide Physical Fitness Survey for the Community [press release]. Hong Kong Government.
 - Leisure and Cultural Services Department (2025, 22 December). Measures against bot bookings on SmartPLAY [press release]. Hong Kong Government.

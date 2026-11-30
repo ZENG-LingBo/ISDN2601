@@ -1,7 +1,7 @@
 # Speaking script: Freeze, final presentation
 
 ISDN 1001 · Final presentation · Monday 30 Nov 2026, 10:30 to 13:30, room 6580
-**Time: about 5 and a half minutes, then 1 minute to play a round with the room if there's time.**
+**Time: about 5 and a half minutes, then 1 minute to play a round with the room, then 40 seconds for everyone to try the punch demo. About 7 minutes in total, inside the 10-minute limit.**
 
 The words below are the same as each slide's speaker notes. Say them at a calm pace. The slides are at https://isdn1001.lbzeng.com/slides/final/ and the PDF is at https://isdn1001.lbzeng.com/files/freeze-final.pdf.
 
@@ -77,7 +77,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *4:30–4:50.*
 
-> The camera becomes the gamepad. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. If you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. Scan the code to try it. In Hong Kong, 96.8% of people already have a phone. So let’s go back to Mandy, in 2030.
+> The camera becomes the gamepad. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. If you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. You’ll try it at the end. In Hong Kong, 96.8% of people already have a phone. So let’s go back to Mandy, in 2030.
 
 ## Slide 13: Hong Kong, 2030: a Tuesday night in Mandy’s flat
 
@@ -89,9 +89,15 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *5:20–6:20.*
 
-> At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
+> At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the round, go to the next slide.) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
 
-## Slide 15: References
+## Slide 15: Your turn: try Mandy’s 2030 game on your laptop
+
+*6:20–7:00.*
+
+> Now it’s your turn to try the 2030 idea. On your laptop, type isdn1001.lbzeng.com/imu, and allow the camera. Then scan the code on your laptop screen with your phone. Hold the phone and punch. The camera sees where your fist is, and the phone feels how hard you punch. Like Mandy, you don’t need anything new, just what’s already in your bag. That’s Freeze. Thank you.
+
+## Slide 16: References
 
 Not presented. Stop on the previous slide. Keep this one for questions and for the submitted file.
 
@@ -121,7 +127,8 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
 2. Ask four people to stand 2 to 4 metres from the laptop.
 3. Choose Shapes, and let the laptop count the players.
 4. Everyone raises both hands to start.
-5. Play one or two rounds, then come back to the slides or take questions. Don't play all 5 rounds unless there's time.
+5. Play one or two rounds, then come back to the slides and go to slide 15 (the punch demo). Don't play all 5 rounds unless there's time.
+6. On slide 15, have /imu open on your own laptop too, so people without a laptop can scan its code and type the 4-digit code.
 
 ## Likely questions, and short answers
 
