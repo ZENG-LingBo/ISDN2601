@@ -71,7 +71,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *4:05–4:30.*
 
-> The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, halls and societies could run Freeze nights. So what could that look like for Mandy?
+> The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, halls and societies could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game. So what could that look like for Mandy?
 
 ## Slide 12: Hong Kong, 2030: how a Tuesday night in hall could look
 
@@ -135,7 +135,7 @@ The pose model follows up to 6 people at a time. A bigger group can take turns, 
 One job: it turns the camera picture into 33 body points per person, plus a body outline in Shapes rounds. Everything else, like the score, the freeze check and the voice, is normal code with fixed rules. Slide 8 shows this.
 
 **"Why is this 2030?"**
-On-device AI is getting fast and cheap enough to run on any laptop or screen, with no cloud. By 2030, body tracking should be good enough for more games that need nothing but a camera, like virtual boxing. So any screen with a camera could run it, with no dedicated space. The playing is still live and in person, which is a trend in the brief.
+On-device AI is getting fast and cheap enough to run on any laptop or screen, with no cloud. By 2030, body tracking should be good enough for more games that need nothing but a camera, like virtual boxing. The camera becomes the gamepad: your hands and body control the game character, so any screen with a camera could run it, with no dedicated space. The playing is still live and in person, which is a trend in the brief.
 
 **"How would it make money, or who pays?"**
 It costs almost nothing to run, because the AI runs on each laptop. It could stay free for students. Halls and universities could pay for it as part of student well-being, the way they pay for gyms and common rooms.

@@ -146,10 +146,10 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - Shy players → one team score, nobody is ranked.
   - Bumping into each other → shapes are sized to the group, and a slow-down warning plays.
   - Still a screen → the voice calls each round, so players can look at each other.
-- **Who runs it:** Today, anyone can open a free link. Next, halls and student societies could run Freeze nights. By 2030, better body tracking means more camera-only games, like virtual boxing, anywhere there’s a camera.
+- **Who runs it:** Today, anyone can open a free link. Next, halls and student societies could run Freeze nights. By 2030, your body is the gamepad. Hands and moves control any game, with no controller.
 - **Cost:** no hardware to buy. The AI runs on each laptop, so the website costs almost nothing to host.
 
-**Notes (4:05–4:30):** The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, halls and societies could run Freeze nights. So what could that look like for Mandy?
+**Notes (4:05–4:30):** The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, halls and societies could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game. So what could that look like for Mandy?
 
 ## Slide 12: Storyboard, 2030
 
