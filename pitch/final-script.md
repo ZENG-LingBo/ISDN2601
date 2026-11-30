@@ -41,7 +41,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *2:00–2:30.*
 
-> This is Freeze. There’s no controller. The camera tracks your body, and that’s the only input. Three games, and each one has one rule. You fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. Mandy doesn’t have to buy, book or learn anything. Nobody runs, and nobody gets singled out. So it’s easy to ask, “One round?”
+> This is Freeze. There’s no controller. The camera tracks your body, and today that’s the only input. Three games, and each one has one rule. You fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. Mandy doesn’t have to buy, book or learn anything. Nobody runs, and nobody gets singled out. So it’s easy to ask, “One round?”
 
 ## Slide 7: An adaptive redesign of two ideas that already work
 
@@ -49,7 +49,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 > I didn’t invent most of this. Mandy played red light, green light at 8, right? Freeze uses the same rule. You move, then you freeze. From the Wii and Kinect, I kept the idea of playing with your whole body. My main change is that the laptop calls the rounds and spots who moved. So nobody has to watch, and nobody is ever out. The team just loses points.
 
-## Slide 8: Pure camera tracking: what goes in and out
+## Slide 8: Today it’s camera only: what goes in and out
 
 *3:00–3:25.*
 

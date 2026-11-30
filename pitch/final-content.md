@@ -84,7 +84,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Then everyone freezes for 3 seconds.** The laptop checks who moved.
 - **Facts:** Nothing to buy or book · One rule per game · No running, no contact · A game takes under 2 minutes · Up to 6 players
 
-**Notes (2:00–2:30):** This is Freeze. There’s no controller. The camera tracks your body, and that’s the only input. Three games, and each one has one rule. You fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. Mandy doesn’t have to buy, book or learn anything. Nobody runs, and nobody gets singled out. So it’s easy to ask, “One round?”
+**Notes (2:00–2:30):** This is Freeze. There’s no controller. The camera tracks your body, and today that’s the only input. Three games, and each one has one rule. You fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. Mandy doesn’t have to buy, book or learn anything. Nobody runs, and nobody gets singled out. So it’s easy to ask, “One round?”
 
 ## Slide 7: Redesign
 
@@ -102,7 +102,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 
 ## Slide 8: How the AI works
 
-- **Title:** Pure camera tracking: what goes in and out
+- **Title:** Today it’s camera only: what goes in and out
 - **Flow, left to right:**
   1. **In:** the camera picture, 480 × 270 pixels, many times a second. It stays on the laptop.
   2. **AI model:** MediaPipe Pose Landmarker (lite), running in the browser.
