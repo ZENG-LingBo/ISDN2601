@@ -2,7 +2,7 @@
 
 The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`pitch/poster/`). Change the text here first, then in the slides and poster.
 
-- **Time:** about 5 minutes, plus 1 minute to play a round with the room if time allows.
+- **Time:** about 5 and a half minutes, plus 1 minute to play a round with the room if time allows.
 - **Course:** ISDN 1001, final presentation, Monday 30 Nov 2026, 10:30 to 13:30, room 6580.
 - **Speaker notes:** each slide's notes are what to say, at a calm pace.
 
@@ -149,9 +149,20 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Who runs it:** Today, anyone can open a free link. Next, student societies and flatmates could run Freeze nights. By 2030, your body is the gamepad. Hands and moves control any game, with no controller.
 - **Cost:** no hardware to buy. The AI runs on each laptop, so the website costs almost nothing to host.
 
-**Notes (4:05–4:30):** The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, societies and flatmates could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game. So what could that look like for Mandy?
+**Notes (4:05–4:30):** The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, societies and flatmates could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game.
 
-## Slide 12: Storyboard, 2030
+## Slide 12: By 2030, your body is the gamepad
+
+- **Title:** By 2030, your body is the gamepad
+- **3 drawings, each a camera on a TV tracking one player, no controller:**
+  1. **Virtual boxing.** Punch and block at the screen.
+  2. **Goalkeeper.** Dive with your hands up to save the shot.
+  3. **Flying.** Arms out like wings. Lean to turn.
+- **Line:** No controller, no special room. Just a camera and the living room you already sit in.
+
+**Notes (4:30–4:45):** Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. So what could that look like for Mandy?
+
+## Slide 13: Storyboard, 2030
 
 - **Title:** Hong Kong, 2030: a Tuesday night in a shared flat
 - **8 panels (shot, action, line):**
@@ -164,18 +175,18 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   7. **Wide shot.** Neighbours join halfway. Phones lie on the sofa.
   8. **Montage.** Next Tuesday, Mandy asks first: *“One round?”* By 2030, any screen with a camera could run it. (Poster: “Next Tuesday, Mandy asks first. By 2030, any screen with a camera could run it.”)
 
-**Notes (4:30–5:00):** So, a Tuesday night in a shared flat, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
+**Notes (4:45–5:15):** So, a Tuesday night in a shared flat, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 
-## Slide 13: Close
+## Slide 14: Close
 
 - **Line:** Stand up. Let’s play one round.
 - **Tag line, above the link:** Don’t plan the game. Start it.
 - **Link:** isdn1001.lbzeng.com/freeze
 - **Small:** Works in Chrome or Edge on a laptop with a camera. No camera? Play with practice players.
 
-**Notes (5:00–6:00):** At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
+**Notes (5:15–6:15):** At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
 
-## Slide 14: References (not presented)
+## Slide 15: References (not presented)
 
 - Leisure and Cultural Services Department (2023, 16 June). Territory-wide Physical Fitness Survey for the Community [press release]. Hong Kong Government.
 - Leisure and Cultural Services Department (2025, 22 December). Measures against bot bookings on SmartPLAY [press release]. Hong Kong Government.
@@ -196,7 +207,7 @@ Read from the top down, in this order. Same words as the slides, shorter.
 4. **Freeze:** the Shapes screenshot, the three games, and the facts row.
 5. **How the AI works:** the flow from slide 8, with “What it doesn’t do.”
 6. **Redesign:** “Adaptive redesign”, with the “what we change” list from slide 7.
-7. **Storyboard:** the 8 panels from slide 12, as a strip of 4 × 2. Panels 1 to 4 show the shot and the line only, for space.
+7. **Storyboard:** the 8 panels from slide 13, as a strip of 4 × 2. Panels 1 to 4 show the shot and the line only, for space.
 8. **What failed, and what changed:** the 6 rows from slide 10, shortened to one cell each.
 9. **Risks:** one line under block 8, with the first two rows of slide 11 (a camera in a shared room, and shy players). The good effects and the other two rows are left out for space.
 10. **Footer:** Play it now: isdn1001.lbzeng.com/freeze · Chrome or Edge, on a laptop with a camera.

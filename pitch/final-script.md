@@ -1,7 +1,7 @@
 # Speaking script: Freeze, final presentation
 
 ISDN 1001 · Final presentation · Monday 30 Nov 2026, 10:30 to 13:30, room 6580
-**Time: about 5 minutes, then 1 minute to play a round with the room if there's time.**
+**Time: about 5 and a half minutes, then 1 minute to play a round with the room if there's time.**
 
 The words below are the same as each slide's speaker notes. Say them at a calm pace. The slides are at https://isdn1001.lbzeng.com/slides/final/ and the PDF is at https://isdn1001.lbzeng.com/files/freeze-final.pdf.
 
@@ -71,21 +71,27 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *4:05–4:30.*
 
-> The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, societies and flatmates could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game. So what could that look like for Mandy?
+> The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, societies and flatmates could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game.
 
-## Slide 12: Hong Kong, 2030: a Tuesday night in a shared flat
+## Slide 12: By 2030, your body is the gamepad
 
-*4:30–5:00.*
+*4:30–4:45.*
+
+> Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. So what could that look like for Mandy?
+
+## Slide 13: Hong Kong, 2030: a Tuesday night in a shared flat
+
+*4:45–5:15.*
 
 > So, a Tuesday night in a shared flat, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 
-## Slide 13: Stand up. Let’s play one round.
+## Slide 14: Stand up. Let’s play one round.
 
-*5:00–6:00.*
+*5:15–6:15.*
 
 > At 8, the playground gave Mandy a game, and at 15, school gave her a team. At 20, nobody did, so she kept saying, “We should play sometime.” Now she doesn’t wait for sometime. She says, “One round?” and the friends next to her stand up. Don’t plan the game. Start it. So, can the four people nearest the front stand up and raise both hands? Let’s play one round. (After the demo: “That’s Freeze. Thank you.”) (If there’s no time, say: next time you say “we should play sometime”, open this link instead.)
 
-## Slide 14: References
+## Slide 15: References
 
 Not presented. Stop on the previous slide. Keep this one for questions and for the submitted file.
 
@@ -98,7 +104,7 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
 - [ ] **Your name on the cover (optional).** Set `AUTHOR` in `site/build.mjs` and rebuild. Without it, the cover shows only "ISDN 1001 · Final presentation".
 - [ ] **Fill in the [brackets] in the answers below** with what you really did. Don't read the brackets out.
 - [ ] **Say these slowly:** "singled out", "everyone freezes for three seconds", "33 points", "Kinect".
-- [ ] **Practise three times with a timer.** Stop at the "Stand up" line. Each run should take about 5 minutes 20 seconds up to that line. If you go over, cut the notes on slides 3 and 11 first.
+- [ ] **Practise three times with a timer.** Stop at the "Stand up" line. Each run should take about 5 minutes 35 seconds up to that line. If you go over, cut the notes on slides 3 and 11 first.
 - [ ] **Test Freeze in the room, or in a room like it.**
   - Open https://isdn1001.lbzeng.com/freeze/ in Chrome on your laptop before the class starts, and allow the camera.
   - Check that the name tags appear when you stand 2 to 4 metres back.
@@ -109,7 +115,7 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
 - [ ] **Bring the PDF on a USB drive**, in case the room computer is offline: https://isdn1001.lbzeng.com/files/freeze-final.pdf
 - [x] **Survey updated to 5 friends** on slide 3 and the poster (30 Nov).
 
-## Running the demo (slide 13)
+## Running the demo (slide 14)
 
 1. Say the line, then switch to the Freeze tab.
 2. Ask four people to stand 2 to 4 metres from the laptop.
