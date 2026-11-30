@@ -77,7 +77,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *4:30–4:50.*
 
-> Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. And if you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. So what could that look like for Mandy?
+> Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. And if you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. And almost everyone has a phone already. In Hong Kong it’s 96.8% of people. So what could that look like for Mandy?
 
 ## Slide 13: Hong Kong, 2030: a Tuesday night in a shared flat
 
@@ -186,7 +186,7 @@ Yes, a bit. I took the columns from the four barriers before I picked, but I did
 It can happen. "Moved" means moving more than 0.15 of your body size during the freeze. I set that number while testing on my own, and I haven't counted wrong calls with a real group. Bad light, or people standing close together, could make it worse. What limits the damage is that a wrong call only costs team points, and the voice never says who moved. [If you saw wrong calls when you tried it, say so.]
 
 **"You said no controller, so why bring in phones and AirPods?"**
-They're optional. The camera is still the only thing you need, and Freeze today uses only the camera. The phone in your pocket and AirPods already have motion sensors, so if you have them on you, they could catch what a camera misses, like a punch that's too fast or a small head turn. You don't hold them or press anything, and there's nothing new to buy. I haven't built this part yet. It's the 2030 idea.
+They're optional. The camera is still the only thing you need, and Freeze today uses only the camera. The phone in your pocket and AirPods already have motion sensors, so if you have them on you, they could catch what a camera misses, like a punch that's too fast or a small head turn. You don't hold them or press anything, and there's nothing new to buy. In Hong Kong, 96.8% of people had a smartphone in 2025, from the government's household survey. For earbuds, I only found a survey of 5 countries, not Hong Kong, where 58% owned true wireless earbuds. I haven't built this part yet. It's the 2030 idea.
 
 **"Why would they play it again next week?"**
 I don't know yet. That's the honest answer. There are three games and a mix, and the shapes and poses change, but the novelty could wear off. I'm aiming for a two-minute break, not a nightly hobby. The real test is whether a group plays again a week later without me there.

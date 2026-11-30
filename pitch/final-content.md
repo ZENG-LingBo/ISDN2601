@@ -159,9 +159,10 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   2. **Goalkeeper.** Dive with your hands up to save the shot.
   3. **Flying.** Arms out like wings. Lean to turn.
 - **Line:** No controller, no special room. Just a camera and the living room you already sit in.
-- **Optional boost:** the motion sensors (IMU) in the phone in your pocket or your AirPods can add head turns and fast punches. Nothing new to buy.
+- **Optional boost:** the motion sensors (IMU) in your phone or AirPods add head turns and fast punches.
+- **Stats, nothing new to buy:** 96.8% of people in Hong Kong have a smartphone · 58% own wireless earbuds (5-country survey). Sources: C&SD, 2026; Futuresource, 2023.
 
-**Notes (4:30–4:50):** Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. And if you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. So what could that look like for Mandy?
+**Notes (4:30–4:50):** Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. And if you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. And almost everyone has a phone already. In Hong Kong it’s 96.8% of people. So what could that look like for Mandy?
 
 ## Slide 13: Storyboard, 2030
 
@@ -195,6 +196,8 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - Winpenny, E. M., Smith, M., Penney, T., et al. (2020). Changes in physical activity, diet, and body weight across the education and employment transitions of early adulthood. Obesity Reviews, 21(4), e12962.
 - Department of Health, Student Health Service (2025, 2 April). Student health statistics 2023/24 [press release]. Hong Kong Government.
 - Google (2024). MediaPipe Pose Landmarker. Google AI Edge documentation.
+- Census and Statistics Department (2026, 25 June). Thematic Household Survey Report No. 86 [press release]. Hong Kong Government.
+- Futuresource Consulting (2023, 29 August). TWS remains a firm consumer favourite while open-ear audio gains traction.
 
 ---
 
