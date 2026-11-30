@@ -164,6 +164,13 @@ for (const f of await readdir(path.join(root, 'game', 'js'))) {
   if (f.endsWith('.js')) await cp(path.join(root, 'game', 'js', f), path.join(out, 'freeze', 'js', f));
 }
 
+// Punch Pads (/imu/): phone motion + laptop camera demo. The pages pair over PeerJS online.
+await mkdir(path.join(out, 'imu'), { recursive: true });
+for (const f of ['index.html', 'phone.html']) {
+  await writeFile(path.join(out, 'imu', f), addNoindex(await readFile(path.join(root, 'punch-demo', f), 'utf8')));
+}
+for (const f of ['laptop.js', 'link.js']) await cp(path.join(root, 'punch-demo', f), path.join(out, 'imu', f));
+
 // Minibus: its index.html is a page fragment, so wrap it the way prototype/server.js does,
 // in demo mode (pretend friends on one device, nothing sent to a server).
 const fragment = await readFile(path.join(root, 'prototype', 'index.html'), 'utf8');

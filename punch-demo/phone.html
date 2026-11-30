@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Punch Pads: phone</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #fff; font-family: system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 16px; box-sizing: border-box; }
+  button { font-size: 28px; padding: 24px 40px; border-radius: 16px; border: 0; background: #ff5a36; color: #fff; font-weight: 700; }
+  #big { font-size: 96px; font-weight: 800; line-height: 1; }
+  #status { color: #aaa; font-size: 18px; }
+  #bar { width: 80%; height: 24px; background: #333; border-radius: 12px; overflow: hidden; }
+  #fill { height: 100%; width: 0; background: #ffcc33; }
+  body.hit { background: #ff5a36; }
+</style>
+</head>
+<body>
+  <input id="code" inputmode="numeric" maxlength="4" placeholder="Laptop code" style="font-size:32px;width:220px;text-align:center;padding:10px;border-radius:12px;border:0">
+  <button id="go">Tap to start</button>
+  <div id="big">0</div>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="status">Hold the phone in your punching hand, screen facing in.</div>
+<script src="link.js"></script>
+<script>
+'use strict';
+// Punch detection: acceleration without gravity. A punch is a spike above THRESH m/s².
+// We wait PEAK_MS after the spike starts to catch the peak, then send one punch event.
+const THRESH = 14;      // m/s², about 1.4 g
+const PEAK_MS = 120;
+const COOLDOWN_MS = 350;
+const big = document.getElementById('big');
+const fill = document.getElementById('fill');
+const statusEl = document.getElementById('status');
+let capturing = false, peak = 0, lastPunch = 0, count = 0, live = 0, samples = 0;
+
+let sendFn = () => {};
+const send = (obj) => sendFn(obj);
+const codeIn = document.getElementById('code');
+const hashCode = location.hash.replace('#', '');
+if (PunchLink.LOCAL) codeIn.remove();
+else if (/^\d{4}$/.test(hashCode)) codeIn.value = hashCode;
+
+function onMotion(e) {
+  const a = e.acceleration;
+  let m;
+  if (a && a.x != null) m = Math.hypot(a.x, a.y, a.z);
+  else { // some phones only give acceleration including gravity
+    const g = e.accelerationIncludingGravity;
+    if (!g || g.x == null) return;
+    m = Math.abs(Math.hypot(g.x, g.y, g.z) - 9.81);
+  }
+  samples++;
+  live = Math.max(live * 0.9, m);
+  const now = performance.now();
+  if (capturing) {
+    peak = Math.max(peak, m);
+  } else if (m > THRESH && now - lastPunch > COOLDOWN_MS) {
+    capturing = true; peak = m; lastPunch = now;
+    setTimeout(() => {
+      capturing = false;
+      count++;
+      big.textContent = Math.round(peak);
+      send({ type: 'punch', peak: +peak.toFixed(1) });
+      if (navigator.vibrate) navigator.vibrate(40);
+      document.body.classList.add('hit');
+      setTimeout(() => document.body.classList.remove('hit'), 120);
+    }, PEAK_MS);
+  }
+}
+
+// Live level for the laptop's meter, 15 times a second.
+setInterval(() => {
+  fill.style.width = Math.min(100, live / 40 * 100) + '%';
+  if (samples) send({ type: 'level', v: +live.toFixed(1) });
+}, 66);
+
+document.getElementById('go').addEventListener('click', async () => {
+  try {
+    if (!PunchLink.LOCAL && !/^\d{4}$/.test(codeIn.value)) { statusEl.textContent = 'Type the 4-digit code shown on the laptop.'; return; }
+    if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) {
+      const r = await DeviceMotionEvent.requestPermission();
+      if (r !== 'granted') { statusEl.textContent = 'Motion permission was refused.'; return; }
+    }
+    window.addEventListener('devicemotion', onMotion);
+    try { await navigator.wakeLock.request('screen'); } catch (e) {}
+    document.getElementById('go').remove();
+    statusEl.textContent = 'Connecting…';
+    const code = codeIn && codeIn.isConnected ? codeIn.value : null;
+    if (codeIn) codeIn.remove();
+    sendFn = await PunchLink.join(code, (t) => (statusEl.textContent = t + '. Punch!'));
+    send({ type: 'hello' });
+    setTimeout(() => { if (!samples) statusEl.textContent = 'No motion data from this phone\'s sensors.'; }, 1500);
+  } catch (err) {
+    statusEl.textContent = 'Error: ' + err.message;
+  }
+});
+</script>
+</body>
+</html>
