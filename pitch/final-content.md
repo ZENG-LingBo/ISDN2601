@@ -22,9 +22,9 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 
 ## Slide 2: Target user and empathy map
 
-- **Title:** Target user: Mandy, Year 2, lives in hall
+- **Title:** Target user: Mandy, Year 2, lives off campus
 - **Persona card:** Mandy, 20. A persona built from published research. The quotes are my assumptions. A survey has started (slide 3).
-  - About her: Played sport at school. She and 5 friends from her hall are often in the common room at the same time.
+  - About her: Played sport at school. She and 5 friends rent flats near campus and often hang out in one living room.
   - Quote: “I miss playing. It’s just hard to get a game going.”
 - **Says:** “We should play sometime.” / “I’m so out of shape.”
 - **Thinks:** “I don’t want to hold the team back.” / “If I suggest a game and nobody wants to, it’s awkward.”
@@ -53,11 +53,11 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 4: Reframe, problem statement and how might we
 
 - **Reframe:** From “find a time when everyone’s free” to “start a game in the time friends already share.”
-- **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, and equipment or a court. Some games cause injuries. And nobody wants to look bad. So nobody suggests one, and they reach for their phones.
+- **Problem statement:** Year 2 students who live off campus sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, and equipment or a court. Some games cause injuries. And nobody wants to look bad. So nobody suggests one, and they reach for their phones.
 - **Insight:** They don’t lack time together. They lack a game that starts easily, where nobody is singled out.
-- **How might we** make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
+- **How might we** make starting an in-person game as easy as reaching for a phone, for Year 2 friends who live off campus, in order to get everyone laughing and moving, sporty or not?
 
-**Notes (1:15–1:40):** So I stopped trying to find her more time. They don’t lack time together. They lack a game that starts easily, where nobody is singled out. So my question: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
+**Notes (1:15–1:40):** So I stopped trying to find her more time. They don’t lack time together. They lack a game that starts easily, where nobody is singled out. So my question: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends who live off campus, in order to get everyone laughing and moving, sporty or not?
 
 ## Slide 5: Ideas and the choice
 
@@ -95,7 +95,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - **The hardware:** a console with a handheld remote or a depth camera → a laptop webcam, in a browser, with nothing to install.
   - **Losing:** caught players are out → the team loses points, and nobody sits out.
   - **The place:** a playground or a living room → any room with 2 to 4 metres of floor.
-- **Next test:** time a real hall group from “One round?” to the first freeze. Goal: under 30 seconds. (Slide only.)
+- **Next test:** time a real friend group from “One round?” to the first freeze. Goal: under 30 seconds. (Slide only.)
 - **Trade-offs:** A normal webcam has no depth sensor. The pose model tracks up to 6 players, 2 to 4 metres away. And there is still a screen, so a voice host calls each round and players can look at each other.
 
 **Notes (2:30–3:00):** I didn’t invent most of this. Mandy played red light, green light at 8, right? Freeze uses the same rule. You move, then you freeze. From the Wii and Kinect, I kept the idea of playing with your whole body. My main change is that the laptop calls the rounds and spots who moved. So nobody has to watch, and nobody is ever out. The team just loses points.
@@ -146,17 +146,17 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   - Shy players → one team score, nobody is ranked.
   - Bumping into each other → shapes are sized to the group, and a slow-down warning plays.
   - Still a screen → the voice calls each round, so players can look at each other.
-- **Who runs it:** Today, anyone can open a free link. Next, halls and student societies could run Freeze nights. By 2030, your body is the gamepad. Hands and moves control any game, with no controller.
+- **Who runs it:** Today, anyone can open a free link. Next, student societies and flatmates could run Freeze nights. By 2030, your body is the gamepad. Hands and moves control any game, with no controller.
 - **Cost:** no hardware to buy. The AI runs on each laptop, so the website costs almost nothing to host.
 
-**Notes (4:05–4:30):** The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, halls and societies could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game. So what could that look like for Mandy?
+**Notes (4:05–4:30):** The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, societies and flatmates could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game. So what could that look like for Mandy?
 
 ## Slide 12: Storyboard, 2030
 
-- **Title:** Hong Kong, 2030: how a Tuesday night in hall could look
+- **Title:** Hong Kong, 2030: a Tuesday night in a shared flat
 - **8 panels (shot, action, line):**
-  1. **Wide shot, common room, 9 pm.** Four friends on the sofa, each on a phone. *Nobody talks.*
-  2. **Close-up.** Kai starts Freeze on the common-room screen. *“One round?”*
+  1. **Wide shot, living room, 9 pm.** Four friends on the sofa, each on a phone. *Nobody talks.*
+  2. **Close-up.** Kai starts Freeze on the living-room TV. *“One round?”*
   3. **Medium shot.** Name tags appear over every head, Mandy’s too. *“It sees me.”*
   4. **Wide shot.** A wall shape appears. Everyone steps in to fill it. *“Fill the shape!”*
   5. **Close-up.** “Freeze!” Mandy wobbles on one foot. She laughs hardest.
@@ -164,7 +164,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
   7. **Wide shot.** Neighbours join halfway. Phones lie on the sofa.
   8. **Montage.** Next Tuesday, Mandy asks first: *“One round?”* By 2030, any screen with a camera could run it. (Poster: “Next Tuesday, Mandy asks first. By 2030, any screen with a camera could run it.”)
 
-**Notes (4:30–5:00):** So, a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the common-room screen and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
+**Notes (4:30–5:00):** So, a Tuesday night in a shared flat, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 
 ## Slide 13: Close
 

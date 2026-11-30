@@ -13,7 +13,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 > Hands up if you’ve said “we should play sometime” this term. Now keep it up if you actually played. (Pause.) So, this is Mandy. At 8, she played red light, green light every break. At 15, she played basketball three times a week. School sorted out the time, the team, the court and the coach. Now she’s 20, and nobody does that. She sees her friends most evenings, but everyone’s on their phone.
 
-## Slide 2: Target user: Mandy, Year 2, lives in hall
+## Slide 2: Target user: Mandy, Year 2, lives off campus
 
 *0:30–0:50.*
 
@@ -29,7 +29,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *1:15–1:40.*
 
-> So I stopped trying to find her more time. They don’t lack time together. They lack a game that starts easily, where nobody is singled out. So my question: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
+> So I stopped trying to find her more time. They don’t lack time together. They lack a game that starts easily, where nobody is singled out. So my question: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends who live off campus, in order to get everyone laughing and moving, sporty or not?
 
 ## Slide 5: 6 ideas, scored on the 4 barriers and on whether everyone plays
 
@@ -71,13 +71,13 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *4:05–4:30.*
 
-> The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, halls and societies could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game. So what could that look like for Mandy?
+> The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, societies and flatmates could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game. So what could that look like for Mandy?
 
-## Slide 12: Hong Kong, 2030: how a Tuesday night in hall could look
+## Slide 12: Hong Kong, 2030: a Tuesday night in a shared flat
 
 *4:30–5:00.*
 
-> So, a Tuesday night in hall, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the common-room screen and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
+> So, a Tuesday night in a shared flat, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 
 ## Slide 13: Stand up. Let’s play one round.
 
@@ -126,7 +126,7 @@ It's in the same family, and that's on purpose. The Wii and Kinect showed that g
 It's the biggest risk. The picture stays on the laptop, nothing is recorded, and the AI doesn't recognise faces. It only finds body points. The name tags are numbers, not names.
 
 **"Did you test it with real people?"**
-Not yet, honestly. So far it's me on my own laptop, plus the practice players mode, which runs the same rules with pretend players. [Say exactly what you did, for example "I stood in front of the camera myself to check the freeze and the hands" or "I tried it with X friends".] So I can't claim it works for a real hall group yet. My next test is timing one from "One round?" to the first freeze, with a goal of under 30 seconds.
+Not yet, honestly. So far it's me on my own laptop, plus the practice players mode, which runs the same rules with pretend players. [Say exactly what you did, for example "I stood in front of the camera myself to check the freeze and the hands" or "I tried it with X friends".] So I can't claim it works for a real friend group yet. My next test is timing one from "One round?" to the first freeze, with a goal of under 30 seconds.
 
 **"What happens with more than 6 people?"**
 The pose model follows up to 6 people at a time. A bigger group can take turns, with a team per round.
@@ -138,7 +138,7 @@ One job: it turns the camera picture into 33 body points per person, plus a body
 On-device AI is getting fast and cheap enough to run on any laptop or screen, with no cloud. By 2030, body tracking should be good enough for more games that need nothing but a camera, like virtual boxing. The camera becomes the gamepad: your hands and body control the game character, so any screen with a camera could run it, with no dedicated space. The playing is still live and in person, which is a trend in the brief.
 
 **"How would it make money, or who pays?"**
-It costs almost nothing to run, because the AI runs on each laptop. It could stay free for students. Halls and universities could pay for it as part of student well-being, the way they pay for gyms and common rooms.
+It costs almost nothing to run, because the AI runs on each laptop. It could stay free for students. Halls and universities could pay for it as part of student well-being, the way they pay for gyms and living rooms.
 
 **"What about people who can't stand or move easily?"**
 The Hands up game works sitting down, and every spoken line is also on screen. A seated version of every game is a good next step.
@@ -151,7 +151,7 @@ These cover the weak spots the reviews found. Fill in the [brackets] with what y
 Fair point, it's thin. Mandy comes from published research, and the slide says her quotes are assumptions. The government data is solid. Five friends all said the same thing, but five answers aren't proof. Interviews with 5 to 8 students come next.
 
 **"You said nobody suggests a game. But someone still has to say 'One round?' So what did you solve?"**
-That part isn't fully solved. Freeze can't make someone ask. It makes asking cheap. There's nothing to plan, no rules to explain, and nobody is singled out. So saying yes is easy. Next, a common-room screen could invite the first round.
+That part isn't fully solved. Freeze can't make someone ask. It makes asking cheap. There's nothing to plan, no rules to explain, and nobody is singled out. So saying yes is easy. Next, a living-room TV could invite the first round.
 
 **"'As easy as reaching for a phone.' Have you timed that?"**
 Not with a real group yet. [Say what you timed, for example: "On my own, from opening the link to the first round took about X seconds."] The question is the goal, not a claim. Timing a real friend group from "One round?" to the first freeze is my next test.
@@ -166,15 +166,15 @@ Yes, some bump risk is left. Freeze cuts the big causes: no running, no tackles,
 There is a screen. But nobody holds it or looks down at it. The voice calls each round, so players can look at each other. The point is friends moving and laughing in the same room, instead of scrolling side by side.
 
 **"Why did your problem statement and HMW change from your problem pitch?"** (15 seconds)
-My problem pitch said "university friend groups". That was too broad, and it had no insight. So I narrowed it to Year 2 friends in hall, like Mandy. I added "sporty or not", because the real fear is looking bad. The core stayed: as easy as the phone.
+My problem pitch said "university friend groups". That was too broad, and it had no insight. So I narrowed it to Year 2 friends who live off campus, like Mandy. I added "sporty or not", because the real fear is looking bad. The core stayed: as easy as the phone.
 
 ## Hardest questions
 
 **"Your stat says lack of time is the top barrier, but you say Mandy has time. Which is it?"**
-That 53.8% is all Hong Kong adults, not students, so I'm using it to show the problem is big, not to describe Mandy. For students in hall, my guess is the time is there, it just goes to phones next to each other. My five survey answers fit that: they had free time with friends and mostly talked and ate. But five answers aren't proof.
+That 53.8% is all Hong Kong adults, not students, so I'm using it to show the problem is big, not to describe Mandy. For students who live off campus, my guess is the time is there, it just goes to phones next to each other. My five survey answers fit that: they had free time with friends and mostly talked and ate. But five answers aren't proof.
 
 **"You chose the criteria and scored it yourself. Isn't that biased?"**
-Yes, a bit. I took the columns from the four barriers before I picked, but I did the scoring. The closest call is equipment. I counted a laptop as "no equipment" because almost everyone in hall already has one, and that's a judgement call. A fairer test would be letting a real group try Freeze and one other idea, and seeing which one they'd start again.
+Yes, a bit. I took the columns from the four barriers before I picked, but I did the scoring. The closest call is equipment. I counted a laptop as "no equipment" because almost every student already has one, and that's a judgement call. A fairer test would be letting a real group try Freeze and one other idea, and seeing which one they'd start again.
 
 **"What if the laptop says someone moved when they didn't?"**
 It can happen. "Moved" means moving more than 0.15 of your body size during the freeze. I set that number while testing on my own, and I haven't counted wrong calls with a real group. Bad light, or people standing close together, could make it worse. What limits the damage is that a wrong call only costs team points, and the voice never says who moved. [If you saw wrong calls when you tried it, say so.]
@@ -186,4 +186,4 @@ I don't know yet. That's the honest answer. There are three games and a mix, and
 There is a screen, but nobody holds it or looks down at it. You're looking at your friends and moving. What I can't claim yet is that it's more meaningful than scrolling, because I haven't measured it. To check, I'd watch a real session: do people talk, laugh, and stay off their phones afterwards, compared with a normal evening?
 
 **"What about people in the room who didn't agree to the camera?"**
-That's a fair gap. The camera sees anyone in front of it, and a name tag can appear over someone walking past. Nothing is recorded, and the picture doesn't leave the laptop. The browser downloads the pose model once, but the camera picture is never sent. In a hall I'd point the laptop at the play area and put up a notice, or only run it on Freeze nights so people know.
+That's a fair gap. The camera sees anyone in front of it, and a name tag can appear over someone walking past. Nothing is recorded, and the picture doesn't leave the laptop. The browser downloads the pose model once, but the camera picture is never sent. In a shared flat I'd point the laptop at the play area and put up a notice, or only run it on Freeze nights so people know.
