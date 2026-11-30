@@ -11,7 +11,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 1: Cover
 
 - **Title:** “We should play sometime.”
-- **Subtitle:** Freeze: a playground game, rebuilt for friends who stopped playing.
+- **Subtitle:** Freeze: a playground game you play with only your body and a camera. No controller.
 - **Card, three steps:**
   - **Mandy at 8:** Plays red light, green light in the playground every break.
   - **Mandy at 15:** Plays basketball 3 times a week. School sets the time, the team, the court and the coach. (Poster: “the time, team, court and coach”, for space.)
@@ -75,7 +75,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 
 ## Slide 6: Freeze
 
-- **Title:** Freeze: everyone in front of the laptop is on the team
+- **Title:** Freeze: no controller, the camera tracks your body
 - **Picture:** the Shapes game with 4 practice players (screenshot), and the Hands up game (screenshot).
 - **Three games, one rule each:**
   - **Shapes:** fill the outline with your bodies.
@@ -84,7 +84,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 - **Then everyone freezes for 3 seconds.** The laptop checks who moved.
 - **Facts:** Nothing to buy or book · One rule per game · No running, no contact · A game takes under 2 minutes · Up to 6 players
 
-**Notes (2:00–2:30):** This is Freeze. Three games, and each one has one rule. You fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. Mandy doesn’t have to buy, book or learn anything. Nobody runs, and nobody gets singled out. So it’s easy to ask, “One round?”
+**Notes (2:00–2:30):** This is Freeze. There’s no controller. The camera tracks your body, and that’s the only input. Three games, and each one has one rule. You fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. Mandy doesn’t have to buy, book or learn anything. Nobody runs, and nobody gets singled out. So it’s easy to ask, “One round?”
 
 ## Slide 7: Redesign
 
@@ -102,7 +102,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 
 ## Slide 8: How the AI works
 
-- **Title:** The AI: what goes in and what comes out
+- **Title:** Pure camera tracking: what goes in and out
 - **Flow, left to right:**
   1. **In:** the camera picture, 480 × 270 pixels, many times a second. It stays on the laptop.
   2. **AI model:** MediaPipe Pose Landmarker (lite), running in the browser.
