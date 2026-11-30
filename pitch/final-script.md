@@ -13,77 +13,77 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 > Hands up if you’ve said “we should play sometime” this term. Now keep it up if you actually played. (Pause.) So, this is Mandy. At 8, she played red light, green light every break. At 15, she played basketball three times a week. School sorted out the time, the team, the court and the coach. Now she’s 20, and nobody does that. She sees her friends most evenings, but everyone’s on their phone.
 
-## Slide 2: Target user: Mandy, Year 2, lives off campus
+## Slide 2: Meet Mandy: Year 2, lives off campus
 
 *0:30–0:50.*
 
-> Mandy’s a persona I made from published research, and I’m using a survey to check her words. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is basically what stops her. So she says, “We should play sometime,” and opens her phone.
+> Mandy’s a persona I made from published research, and I’m using a survey to check her words. She misses playing. But she also thinks, “I don’t want to hold the team back.” That fear is basically what stops her. So every evening she says, “We should play sometime,” and opens her phone. So what’s actually stopping her?
 
-## Slide 3: What stops a game today
+## Slide 3: Why Mandy’s group never starts a game
 
 *0:50–1:15.*
 
-> And it’s not only Mandy. More than half of Hong Kong adults don’t get enough activity, and the top reason is lack of time. But Mandy has time. She spends it next to her friends, on her phone. Four things stop a game: people, rules, equipment, and getting hurt. I asked five friends, and they all agreed, and added one more. Nobody suggests it.
+> It’s not only Mandy. More than half of Hong Kong adults don’t get enough activity, and the top reason is lack of time. But Mandy has time. She spends it next to her friends, on her phone. Four things stop a game: people, rules, equipment, and getting hurt. I asked five friends, and they all agreed, and added one more. Nobody suggests it. So the problem isn’t time.
 
 ## Slide 4: Reframe, problem statement and how might we
 
 *1:15–1:40.*
 
-> So I stopped trying to find her more time. They don’t lack time together. They lack a game that starts easily, where nobody is singled out. So my question: how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends who live off campus, in order to get everyone laughing and moving, sporty or not?
+> Mandy’s group doesn’t lack time together. They lack a game that starts easily, where nobody is singled out. So my question is, how might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends who live off campus, in order to get everyone laughing and moving, sporty or not? To answer that, I tried six ideas.
 
-## Slide 5: 6 ideas, scored on the 4 barriers and on whether everyone plays
+## Slide 5: 6 ideas for Mandy’s group, and how they scored
 
 *1:40–2:00.*
 
-> I scored six ideas on the four barriers, plus whether everyone plays. Every Hand needs open space, and the floor court needs a projector. The relay puts everyone back on their own phone. So I picked Freeze. It’s the only one that passes every column.
+> I scored six ideas on the four barriers, plus whether everyone plays. Every Hand needs open space, and the floor court needs a projector. The relay puts everyone back on their own phone. Only one passed every column, so that’s what I built for Mandy.
 
-## Slide 6: Freeze: no controller, the camera tracks your body
+## Slide 6: What I built for them: Freeze, no controller
 
 *2:00–2:30.*
 
-> This is Freeze. There’s no controller. The camera tracks your body, and today that’s the only input. Three games, and each one has one rule. You fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. Mandy doesn’t have to buy, book or learn anything. Nobody runs, and nobody gets singled out. So it’s easy to ask, “One round?”
+> This is Freeze. There’s no controller. The camera tracks your body, and today that’s the only input. Three games, and each one has one rule. You fill a shape with your bodies, show the right number of hands, or copy a pose. Then everyone freezes for three seconds, and the laptop checks who moved. Mandy doesn’t have to buy, book or learn anything. Nobody runs, and nobody gets singled out. So it’s easy to ask, “One round?” And she already knows how to play.
 
-## Slide 7: An adaptive redesign of two ideas that already work
+## Slide 7: Mandy already knows the rules: an adaptive redesign
 
 *2:30–3:00.*
 
-> I didn’t invent most of this. Mandy played red light, green light at 8, right? Freeze uses the same rule. You move, then you freeze. From the Wii and Kinect, I kept the idea of playing with your whole body. My main change is that the laptop calls the rounds and spots who moved. So nobody has to watch, and nobody is ever out. The team just loses points.
+> Because Mandy played red light, green light at 8. Freeze uses the same rule. You move, then you freeze. From the Wii and Kinect, I kept the idea of playing with your whole body. My main change is that the laptop calls the rounds and spots who moved. So nobody has to watch, and nobody is ever out. The team just loses points. But how does the laptop know who moved?
 
-## Slide 8: Today it’s camera only: what goes in and out
+## Slide 8: How the laptop knows who moved: camera only, today
 
 *3:00–3:25.*
 
-> So how does the laptop know who moved? The AI only does one thing. The camera picture goes in, and it stays on the laptop. A pose model in the browser turns each person into a stick figure with 33 points. After that, it’s all normal code I wrote. Freeze doesn’t record anything, and it doesn’t recognise faces.
+> The AI only does one thing. The camera picture goes in, and it stays on the laptop. A pose model in the browser turns Mandy and each friend into a stick figure with 33 points. After that, it’s all normal code I wrote. Freeze doesn’t record anything, and it doesn’t recognise faces. So what does Mandy actually do?
 
-## Slide 9: Interaction: once the camera is on, nobody touches the laptop
+## Slide 9: Mandy never touches the laptop: interaction design
 
 *3:25–3:45.*
 
-> Once someone opens Freeze, nobody has to touch the laptop. If you see a name tag over your head, the laptop can see you. To start, everyone raises both hands. Rings and outlines show what to do. The Hands up game works sitting down, and every spoken line is on screen too.
+> Nothing on the laptop. Once someone opens Freeze, nobody touches it. If Mandy sees a name tag over her head, the laptop can see her. To start, everyone raises both hands. Rings and outlines show what to do. The Hands up game works sitting down, and every spoken line is on screen too. It didn’t start out this simple.
 
-## Slide 10: What failed, and what changed
+## Slide 10: How I got here: what failed, and what changed
 
 *3:45–4:05.*
 
-> Six things failed. Here are two. My first idea was an app that found a time to play, but it never got anyone to actually start. My first version compared each picture with a photo of the empty room. It was way too slow on a real laptop, so I switched to an AI pose model.
+> Six things failed. Here are two. My first idea was an app that found a time to play, but it never got anyone to actually start. My first version compared each picture with a photo of the empty room. It was way too slow on a real laptop, so I switched to an AI pose model. So what happens when Freeze is in Mandy’s flat?
 
-## Slide 11: Good and bad effects, and who runs it
+## Slide 11: What Freeze changes for Mandy’s flat, good and bad
 
 *4:05–4:30.*
 
-> The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players aren’t ranked. Next, societies and flatmates could run Freeze nights. By 2030, the camera could be the gamepad, so your hands and body control any game.
+> The good part is everyone plays, and it’s free. But there are risks. The biggest is a camera in a shared room, so the picture never leaves the laptop. There’s only a team score, so shy players like Mandy aren’t ranked. Next, societies and flatmates could run Freeze nights. And by 2030, it goes further.
 
 ## Slide 12: By 2030, your body is the gamepad
 
 *4:30–4:50.*
 
-> Here’s what I mean. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. And if you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. And almost everyone has a phone already. In Hong Kong it’s 96.8% of people. So what could that look like for Mandy?
+> The camera becomes the gamepad. In virtual boxing, you just punch at the screen. You can be the goalkeeper and dive for the ball, or put your arms out and fly. No controller and no special room, just a camera. If you have your phone or AirPods on you, their motion sensors can help, like catching a fast punch or a head turn. Scan the code to try it. In Hong Kong, 96.8% of people already have a phone. So let’s go back to Mandy, in 2030.
 
-## Slide 13: Hong Kong, 2030: a Tuesday night in a shared flat
+## Slide 13: Hong Kong, 2030: a Tuesday night in Mandy’s flat
 
 *4:50–5:20.*
 
-> So, a Tuesday night in a shared flat, in 2030. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
+> A Tuesday night in her shared flat. Four friends on the sofa, all on their phones. Her friend Kai puts Freeze on the living-room TV and asks, “One round?” They fill a shape, then freeze. Mandy wobbles. The voice just says, “Someone moved.” Nobody minds. Mandy laughs the most, and she’s the one who says, “Again!” Next Tuesday, she doesn’t wait for Kai. By 2030, I hope less of our free time is just killing time on our phones.
 
 ## Slide 14: Stand up. Let’s play one round.
 
