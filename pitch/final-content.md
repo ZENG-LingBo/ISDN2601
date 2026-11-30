@@ -36,19 +36,19 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 ## Slide 3: What stops a game
 
 - **Title:** What stops a game today
-- **Lead stat:** 53.8% of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason for adults (LCSD, 2023). My pilot answer had the time, but no game.
+- **Lead stat:** 53.8% of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason for adults (LCSD, 2023). My 5 pilot answers had the time, but no game.
 - **Four barriers, the professor’s list:**
   1. **Gathering people.** 6 friends have 6 timetables.
   2. **Learning the game.** Rules and skill take time, and nobody wants to be the weakest player.
   3. **Equipment and a court.** Equipment costs money, you have to book a court, and bots take public court bookings (LCSD, 2025).
   4. **Getting hurt.** Running and contact sports can cause injuries.
-- **Pilot survey (1 answer so far, 29 Nov):**
-  - Had 10 free minutes with 3 or more friends: 1 or 2 times last week.
+- **Pilot survey (5 friends, 29–30 Nov):**
+  - Had 10 free minutes with 3 or more friends: about 1 or 2 times last week.
   - Mostly talked and ate.
   - What stopped a game: “No equipment or space”, “Feels awkward”, “Nobody suggests it”.
 - **Punch line:** Meanwhile, the phone needs none of these.
 
-**Notes (0:50–1:15):** And it’s not only Mandy. More than half of Hong Kong adults don’t get enough activity, and the top reason is lack of time. But Mandy has time. She spends it next to her friends, on her phone. Four things stop a game: people, rules, equipment, and getting hurt. The first friend to answer my survey agreed, and added one more. Nobody suggests it.
+**Notes (0:50–1:15):** And it’s not only Mandy. More than half of Hong Kong adults don’t get enough activity, and the top reason is lack of time. But Mandy has time. She spends it next to her friends, on her phone. Four things stop a game: people, rules, equipment, and getting hurt. I asked five friends, and they all agreed, and added one more. Nobody suggests it.
 
 ## Slide 4: Reframe, problem statement and how might we
 
@@ -196,7 +196,7 @@ The single source for the final deck (`pitch/final-deck/`) and the A1 poster (`p
 Read from the top down, in this order. Same words as the slides, shorter.
 
 1. **Header:** Freeze · “We should play sometime.” · A playground game, rebuilt for friends who stopped playing. · ISDN 1001 · Leisure, Entertainment and Culture in 2030
-2. **The problem:** the Mandy card (8, 15, 20), the 53.8% stat, and the first survey answer from slide 3.
+2. **The problem:** the Mandy card (8, 15, 20), the 53.8% stat, and the pilot survey from slide 3.
 3. **Problem statement and how might we:** as on slide 4, with the reframe line on the left and the insight at the end of the problem statement.
 4. **Freeze:** the Shapes screenshot, the three games, and the facts row.
 5. **How the AI works:** the flow from slide 8, with “What it doesn’t do.”

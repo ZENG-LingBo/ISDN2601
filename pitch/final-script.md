@@ -23,7 +23,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *0:50–1:15.*
 
-> And it’s not only Mandy. More than half of Hong Kong adults don’t get enough activity, and the top reason is lack of time. But Mandy has time. She spends it next to her friends, on her phone. Four things stop a game: people, rules, equipment, and getting hurt. The first friend to answer my survey agreed, and added one more. Nobody suggests it.
+> And it’s not only Mandy. More than half of Hong Kong adults don’t get enough activity, and the top reason is lack of time. But Mandy has time. She spends it next to her friends, on her phone. Four things stop a game: people, rules, equipment, and getting hurt. I asked five friends, and they all agreed, and added one more. Nobody suggests it.
 
 ## Slide 4: Reframe, problem statement and how might we
 
@@ -107,7 +107,7 @@ Not presented. Stop on the previous slide. Keep this one for questions and for t
 - [ ] **Have a backup demo.** If the camera, the light or the room doesn't work, choose "Play with practice players". The game runs the same way, with pretend players.
 - [x] **The 53.8% figure is checked.** The LCSD press release of 16 June 2023 says "53.8 per cent of adults did not meet the level of physical activity recommended by the WHO" and that adults named "lack of time" as their main obstacle (checked 29 Nov): https://www.info.gov.hk/gia/general/202306/16/P2023061600260.htm
 - [ ] **Bring the PDF on a USB drive**, in case the room computer is offline: https://isdn1001.lbzeng.com/files/freeze-final.pdf
-- [ ] **If more friends answer the survey,** update slide 3 and the poster.
+- [x] **Survey updated to 5 friends** on slide 3 and the poster (30 Nov).
 
 ## Running the demo (slide 13)
 
@@ -147,8 +147,8 @@ The Hands up game works sitting down, and every spoken line is also on screen. A
 
 These cover the weak spots the reviews found. Fill in the [brackets] with what you actually did. Don't claim a test that didn't happen.
 
-**"Your research is one survey answer and a persona with assumed quotes. How do you know the problem is real?"**
-Fair point, it's thin. Mandy comes from published research, and the slide says her quotes are assumptions. The government data is solid. One survey answer is not proof. [Say how many answers you have now.] Interviews with 5 to 8 students come next.
+**"Your research is five survey answers and a persona with assumed quotes. How do you know the problem is real?"**
+Fair point, it's thin. Mandy comes from published research, and the slide says her quotes are assumptions. The government data is solid. Five friends all said the same thing, but five answers aren't proof. Interviews with 5 to 8 students come next.
 
 **"You said nobody suggests a game. But someone still has to say 'One round?' So what did you solve?"**
 That part isn't fully solved. Freeze can't make someone ask. It makes asking cheap. There's nothing to plan, no rules to explain, and nobody is singled out. So saying yes is easy. Next, a common-room screen could invite the first round.
@@ -171,7 +171,7 @@ My problem pitch said "university friend groups". That was too broad, and it had
 ## Hardest questions
 
 **"Your stat says lack of time is the top barrier, but you say Mandy has time. Which is it?"**
-That 53.8% is all Hong Kong adults, not students, so I'm using it to show the problem is big, not to describe Mandy. For students in hall, my guess is the time is there, it just goes to phones next to each other. My one survey answer fits that: they had free time with friends and mostly talked and ate. But that's one answer, not proof. [Say how many answers you have now.]
+That 53.8% is all Hong Kong adults, not students, so I'm using it to show the problem is big, not to describe Mandy. For students in hall, my guess is the time is there, it just goes to phones next to each other. My five survey answers fit that: they had free time with friends and mostly talked and ate. But five answers aren't proof.
 
 **"You chose the criteria and scored it yourself. Isn't that biased?"**
 Yes, a bit. I took the columns from the four barriers before I picked, but I did the scoring. The closest call is equipment. I counted a laptop as "no equipment" because almost everyone in hall already has one, and that's a judgement call. A fairer test would be letting a real group try Freeze and one other idea, and seeing which one they'd start again.
