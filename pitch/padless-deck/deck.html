@@ -137,8 +137,8 @@ q { quotes: '“' '”'; }
 .next { margin-top: 30px; font-size: 30px; }
 
 /* try it */
-.try { display: grid; grid-template-columns: 1fr 420px; gap: 70px; align-items: center; }
-.try .url { font-family: var(--cond); font-size: 104px; font-weight: 800; color: var(--y); line-height: 1; margin: 10px 0 34px; }
+.try { display: grid; grid-template-columns: 1fr 360px; gap: 70px; align-items: center; }
+.try .url { font-family: var(--cond); font-size: 128px; white-space: nowrap; font-weight: 800; color: var(--y); line-height: 1; margin: 10px 0 34px; }
 .try ol li { display: flex; align-items: flex-start; padding: 14px 0; font-size: 34px; }
 .try .qr { background: var(--w); border: var(--bw) solid var(--k); border-radius: 18px; padding: 14px; }
 .try .qr img { width: 100%; }
@@ -290,7 +290,7 @@ Padless is one platform with many games. You can play three today. Boxing, flyin
         </ol>
       </div>
       <div>
-        <img class="pic" src="../poster/assets/padless/g-boxing.svg" alt="Mandy punches at a pad on a laptop with her phone in her hand.">
+        <img class="pic" style="aspect-ratio: 420 / 210; object-fit: cover; object-position: center 70%" src="../poster/assets/padless/g-boxing.svg" alt="Mandy punches at a pad on a laptop with her phone in her hand.">
         <p class="both">The camera sees where your fist is. The phone feels how hard you hit. The pad breaks only when both agree.</p>
         <p class="edge">Touch the pad without punching: nothing happens. Punch the air: you miss.</p>
       </div>

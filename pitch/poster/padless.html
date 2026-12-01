@@ -105,11 +105,12 @@ h1 { font-family: var(--cond); font-size: 112pt; font-weight: 800; line-height: 
 .not b { font-family: var(--cond); font-size: 28pt; font-weight: 800; margin-right: 2mm; }
 
 /* 6. how to play strip */
-.steps { background: var(--purple); color: var(--white); padding-top: 9mm; padding-bottom: 9mm; display: flex; align-items: center; gap: 8mm; }
-.steps-head { font-family: var(--cond); font-size: 36pt; font-weight: 800; color: var(--yellow); white-space: nowrap; }
-.steps ol { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 6mm; font-size: 22pt; line-height: 1.15; }
+.steps { background: var(--purple); color: var(--white); padding-top: 6mm; padding-bottom: 7mm; display: grid; grid-template-columns: auto 1fr; column-gap: 10mm; align-items: center; }
+.type-head { font-family: var(--cond); font-size: 32pt; font-weight: 800; line-height: 1; color: var(--white); }
+.type-url { font-family: var(--cond); font-size: 92pt; font-weight: 800; line-height: 0.95; color: var(--yellow); letter-spacing: 0.5pt; white-space: nowrap; }
+.steps ol { display: grid; gap: 2.5mm; font-size: 21pt; line-height: 1.15; }
 .steps li { display: flex; align-items: center; gap: 3mm; }
-.steps .n { flex: none; display: inline-grid; place-items: center; width: 11mm; height: 11mm; border-radius: 50%; background: var(--yellow); color: var(--ink); font-family: var(--cond); font-weight: 800; font-size: 24pt; }
+.steps .n { flex: none; display: inline-grid; place-items: center; width: 10mm; height: 10mm; border-radius: 50%; background: var(--yellow); color: var(--ink); font-family: var(--cond); font-weight: 800; font-size: 22pt; }
 /* old footer (unused) */
 .foot { background: var(--purple); color: var(--white); padding-top: 5mm; padding-bottom: 5mm; display: grid; grid-template-columns: 1fr 94mm; column-gap: 8mm; align-items: center; }
 .play { font-family: var(--cond); font-size: 64pt; font-weight: 800; line-height: 0.95; }
@@ -207,10 +208,13 @@ h1 { font-family: var(--cond); font-size: 112pt; font-weight: 800; line-height: 
 
   <!-- 6. Try it -->
   <footer class="band steps">
-    <p class="steps-head">How to play</p>
+    <div>
+      <p class="type-head">On your laptop, type</p>
+      <p class="type-url">isdn1001.lbzeng.com/play</p>
+    </div>
     <ol>
-      <li><span class="n">1</span>Laptop: open the link and allow the camera.</li>
-      <li><span class="n">2</span>Phone: scan the code on the laptop screen.</li>
+      <li><span class="n">1</span>Allow the camera.</li>
+      <li><span class="n">2</span>Scan the code on the laptop with your phone.</li>
       <li><span class="n">3</span>Pick a game: box, fly or save the shot.</li>
     </ol>
   </footer>
