@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Padless: Flying</title>
 <link rel="stylesheet" href="../game.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="../howto.css">
 </head>
 <body>
 <div id="stage">
@@ -15,13 +17,16 @@
     <div><span id="time">45</span>s</div>
   </div>
   <div id="msg"></div>
-  <div id="center">
+  <div id="center" class="howto">
     <h1>Flying</h1>
-    <p>Your arms are the wings. <b>Spread your arms</b> to fly, <b>tip them like a plane</b> to turn
-       left or right, and <b>raise or lower them a little</b> to climb or dive. Fly through the rings: the dashed circle shows where the next one will pass.</p>
-    <p style="background:#ffcc33;color:#111;font-weight:700;padding:10px 16px;border-radius:10px;max-width:640px">⚠️ Clear space around you, and stand 2–3 steps back from the screen.</p>
+    <div class="steps">
+      <figure><img src="../art/fly-wings.svg" alt="Hold your arms out like wings"><figcaption><b>1</b>Arms out like wings</figcaption></figure>
+      <figure><img src="../art/fly-turn.svg" alt="Tip your arms like a plane to turn"><figcaption><b>2</b>Tip them to turn</figcaption></figure>
+      <figure><img src="../art/fly-updown.svg" alt="Arms a little higher to climb, lower to dive"><figcaption><b>3</b>A bit up or down to climb or dive</figcaption></figure>
+    </div>
+    <p class="safety">⚠️ Clear space around you. Stand 2–3 steps back.</p>
     <p id="loadState">Loading body tracking…</p>
-    <button id="start" disabled>Start 45-second flight</button>
+    <button id="start" disabled>Start</button>
   </div>
   <a class="back" href="../">← All games</a>
 </div>

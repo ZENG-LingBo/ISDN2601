@@ -58,7 +58,7 @@ function renderRoster() {
     : '<div class="pl">Waiting for phones…</div>';
   $('roster').textContent = list.length
     ? `${list.length} player${list.length > 1 ? 's' : ''} ready: ` + list.map((p) => `P${p.n} ${p.name}`).join(', ')
-    : 'Scan the QR code with each phone to join (up to 4 players).';
+    : 'Waiting for phones to join…';
 }
 
 // ---------- phone link ----------
@@ -81,7 +81,13 @@ const send = window.PunchLink.host((m) => {
   $('room').style.display = 'flex';
   $('roomCode').textContent = code;
   $('qr').innerHTML = '';
-  new QRCode($('qr'), { text: url, width: 280, height: 280, correctLevel: QRCode.CorrectLevel.M });
+  new QRCode($('qr'), { text: url, width: 150, height: 150, correctLevel: QRCode.CorrectLevel.M });
+  // The big join code on the how-to screen.
+  $('qr2').innerHTML = '';
+  new QRCode($('qr2'), { text: url, width: 190, height: 190, correctLevel: QRCode.CorrectLevel.M });
+  $('roomCode2').textContent = code;
+  $('joinBox').style.display = 'flex';
+  $('joinBox').parentElement.querySelector('img').style.display = 'none'; // the real code replaces the cartoon
 });
 setInterval(() => { // connection status, independent of the camera loop
   const now = performance.now();

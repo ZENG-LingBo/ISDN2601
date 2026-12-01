@@ -30,6 +30,10 @@
 </style>
 </head>
 <body>
+  <figure id="howto" style="margin:0;background:#fff;border:3px solid #111;border-radius:14px;overflow:hidden;max-width:300px">
+    <img src="../art/box-hold.svg" alt="Hold this phone tight in your punching hand" style="width:100%;display:block">
+    <figcaption style="color:#111;font-weight:900;font-size:22px;padding:8px 10px;border-top:3px solid #111">Hold this phone in your punching hand</figcaption>
+  </figure>
   <input id="code" inputmode="numeric" maxlength="4" placeholder="Laptop code">
   <button id="go">Tap to start</button>
   <label id="haptic" style="position:absolute;left:-9999px;opacity:0"><input type="checkbox" switch>hit</label>
@@ -38,7 +42,7 @@
   <div id="big"></div>
   <div id="sub"></div>
   <div id="bar"><div id="fill"></div></div>
-  <div id="status">Hold the phone tight in your punching hand.</div>
+  <div id="status">Keep this phone in your punching hand.</div>
   <div id="safe" style="background:#ffcc33;color:#111;font-weight:700;padding:10px 16px;border-radius:10px;max-width:320px;font-size:16px">⚠️ Punch the air, not the screen or people. Grip the phone tight.</div>
   <button id="testbuzz">Test vibration</button>
 <script src="link.js"></script>
@@ -191,6 +195,7 @@ $('go').addEventListener('click', async () => {
     window.addEventListener('devicemotion', onMotion);
     try { await navigator.wakeLock.request('screen'); } catch (e) {}
     $('go').remove();
+    $('howto').remove();
     $('testbuzz').style.display = 'inline-block';
     statusEl.textContent = 'Connecting…';
     const code = codeIn && codeIn.isConnected ? codeIn.value : null;

@@ -1,0 +1,18 @@
+/* Padless how-to-play start screens, in the poster's style: yellow, deep purple, black outlines. */
+
+#center.howto { background: #FFD21F; color: #111; gap: 12px; overflow-y: auto; justify-content: flex-start; padding: 20px 16px 24px; }
+#center.howto h1 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; color: #2E2152; font-size: clamp(40px, 7vw, 76px); line-height: 1; margin: 4px 0 0; text-transform: uppercase; }
+#center.howto .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 1180px; }
+#center.howto figure { margin: 0; background: #fff; border: 3px solid #111; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+#center.howto figure img { width: 100%; height: auto; display: block; }
+#center.howto figcaption { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: clamp(20px, 2.6vw, 30px); line-height: 1.1; padding: 8px 10px 12px; border-top: 3px solid #111; background: #fff; text-align: left; display: flex; gap: 10px; align-items: center; }
+#center.howto figcaption b { flex: none; display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: #2E2152; color: #FFD21F; font-size: 0.85em; }
+#center.howto .safety { background: #2E2152; color: #fff; font-weight: 800; padding: 10px 18px; border-radius: 99px; font-size: clamp(15px, 2vw, 20px); max-width: none; margin: 0; }
+#center.howto #loadState, #center.howto #roster { color: #111; margin: 0; font-size: 17px; }
+#center.howto button { background: #2E2152; color: #fff; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 30px; padding: 12px 40px; border-radius: 12px; border: 3px solid #111; text-transform: uppercase; }
+#center.howto .qrbox { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 10px; }
+#center.howto .qrbox .code { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: 3px; line-height: 1; }
+#center.howto .qrbox small { display: block; font-size: 15px; letter-spacing: 0; font-weight: 700; }
+@media (max-width: 700px) {
+  #center.howto .steps { grid-template-columns: 1fr; max-width: 420px; }
+}

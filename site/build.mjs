@@ -168,7 +168,12 @@ for (const f of await readdir(path.join(root, 'game', 'js'))) {
 // laptop through the Worker's /imu/ws relay; Flying and Goalkeeper use the camera only.
 await mkdir(path.join(out, 'play', 'box'), { recursive: true });
 await writeFile(path.join(out, 'play', 'index.html'), addNoindex(await readFile(path.join(root, 'padless', 'index.html'), 'utf8')));
-for (const f of ['common.js', 'game.css']) await cp(path.join(root, 'padless', f), path.join(out, 'play', f));
+for (const f of ['common.js', 'game.css', 'howto.css']) await cp(path.join(root, 'padless', f), path.join(out, 'play', f));
+// How-to-play cartoons (drawn by padless/art/draw_howto.py in the poster's style).
+await mkdir(path.join(out, 'play', 'art'), { recursive: true });
+for (const f of await readdir(path.join(root, 'padless', 'art'))) {
+  if (f.endsWith('.svg')) await cp(path.join(root, 'padless', 'art', f), path.join(out, 'play', 'art', f));
+}
 for (const g of ['fly', 'goal']) {
   await mkdir(path.join(out, 'play', g), { recursive: true });
   await writeFile(path.join(out, 'play', g, 'index.html'), addNoindex(await readFile(path.join(root, 'padless', g, 'index.html'), 'utf8')));

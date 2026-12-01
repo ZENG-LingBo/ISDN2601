@@ -5,3 +5,4 @@ prototype/test/screenshots/
 game/test/screenshots/
 site/dist/
 site/worker/
+__pycache__/

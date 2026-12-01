@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Padless: Goalkeeper</title>
 <link rel="stylesheet" href="../game.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="../howto.css">
 </head>
 <body>
 <div id="stage">
@@ -15,13 +17,16 @@
     <div>Shot <span id="shot">0</span>/10</div>
   </div>
   <div id="msg"></div>
-  <div id="center">
+  <div id="center" class="howto">
     <h1>Goalkeeper</h1>
-    <p>You're in goal. Ten shots are coming at you. <b>Get your hands to the ball</b>:
-       reach, jump, or dive. Shots get faster.</p>
-    <p style="background:#ffcc33;color:#111;font-weight:700;padding:10px 16px;border-radius:10px;max-width:640px">⚠️ Dive safely: clear space around you, nothing hard nearby, and stay 2–3 steps from the screen.</p>
+    <div class="steps">
+      <figure><img src="../art/goal-back.svg" alt="Stand back so the camera sees you from head to knees"><figcaption><b>1</b>Step back: head to knees in view</figcaption></figure>
+      <figure><img src="../art/goal-hands.svg" alt="Get your hands to the ball"><figcaption><b>2</b>Hands to the ball</figcaption></figure>
+      <figure><img src="../art/goal-dive.svg" alt="Reach, jump or dive to save the shot"><figcaption><b>3</b>Reach, jump, dive! 10 shots</figcaption></figure>
+    </div>
+    <p class="safety">⚠️ Clear space, nothing hard nearby, away from the screen.</p>
     <p id="loadState">Loading body tracking…</p>
-    <button id="start" disabled>Start 10 shots</button>
+    <button id="start" disabled>Start</button>
   </div>
   <a class="back" href="../">← All games</a>
 </div>

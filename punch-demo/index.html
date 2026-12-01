@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Padless: Boxing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="../howto.css">
 <style>
   html, body { margin: 0; height: 100%; background: #111; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; }
   #stage { position: relative; width: 100vw; height: 100vh; }
@@ -25,7 +27,8 @@
   .pl b { color: var(--c, #fff); font-size: 32px; }
   .sw { width: 18px; height: 18px; border-radius: 50%; background: var(--c, #888); display: inline-block; }
   #room { display: none; position: absolute; right: 16px; bottom: 16px; z-index: 5; flex-direction: column; align-items: center; gap: 8px; background: #000d; padding: 16px; border-radius: 16px; font-size: 18px; transform-origin: bottom right; transition: transform .3s; }
-  #center[style*="none"] + #room { transform: scale(0.45); }
+  #center:not([style*="none"]) + #room { visibility: hidden; }
+  #center[style*="none"] + #room { transform: scale(0.5); }
   #roster { font-size: 20px; color: #ffcc33; font-weight: 700; }
   a.back { position: absolute; left: 16px; bottom: 14px; color: #fff; opacity: .8; font-size: 16px; text-decoration: none; background: #0008; padding: 6px 12px; border-radius: 8px; z-index: 6; }
 </style>
@@ -42,14 +45,19 @@
     </div>
   </div>
   <div id="msg"></div>
-  <div id="center">
+  <div id="center" class="howto">
     <h1>Boxing</h1>
-    <p>The <b>camera</b> sees where your fist is. The <b>phone in your hand</b> feels how hard you punch.
-       A pad only breaks when both agree: fist on the pad <i>and</i> a real punch.<br>Up to 4 players: each phone gets its own color. Hit your own pads.</p>
-    <p class="safety" style="background:#ffcc33;color:#111;font-weight:700;padding:10px 16px;border-radius:10px;max-width:640px">⚠️ Punch the air, never the screen. Stand 2–3 steps back with space around you, and grip the phone tight.</p>
+    <div class="steps">
+      <figure><img src="../art/box-hold.svg" alt="Hold your phone tight in your punching hand"><figcaption><b>1</b>Phone in your punching hand</figcaption></figure>
+      <figure><img src="../art/box-scan.svg" alt="Scan the code with your phone to join">
+        <figcaption><b>2</b>Scan to join, up to 4 players</figcaption>
+        <div class="qrbox" id="joinBox" style="display:none"><div id="qr2"></div><div class="code"><small>or type</small><span id="roomCode2"></span></div></div></figure>
+      <figure><img src="../art/box-punch.svg" alt="Punch the air toward your color's pad from a few steps back"><figcaption><b>3</b>Punch your color's pads</figcaption></figure>
+    </div>
+    <p class="safety">⚠️ Stand back. Punch the air, never the screen.</p>
     <p id="roster"></p>
     <p id="loadState">Loading body tracking…</p>
-    <button id="start" disabled>Start 45-second round</button>
+    <button id="start" disabled>Start</button>
   </div>
   <div id="room">
     <div><b>Each player: scan with your phone</b></div>
