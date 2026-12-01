@@ -82,7 +82,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *4:55–5:30.*
 
-> Now it’s your turn. On a laptop, open isdn1001.lbzeng.com/imu and allow the camera. Then scan the code on the screen with your phone. Then pick a game: box, fly, or save the shot. Who wants to go first? (Live demo.) No controller, just what’s already in your bag. That’s Padless. Thank you.
+> Now it’s your turn. On a laptop, open isdn1001.lbzeng.com/play and allow the camera. Then scan the code on the screen with your phone. Then pick a game: box, fly, or save the shot. Who wants to go first? (Live demo.) No controller, just what’s already in your bag. That’s Padless. Thank you.
 
 ## Slide 14: References
 
