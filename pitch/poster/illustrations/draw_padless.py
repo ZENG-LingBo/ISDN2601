@@ -201,6 +201,14 @@ def g_keeper():
     return svg(w, h, "".join(b), W, "Kai dives sideways with his arms up to save a ball on the screen.")
 
 
+def tile(fn):
+    """Game tiles: shrink the 420x260 drawing and drop its empty top, so it fits a short 420x184 frame."""
+    full = fn()
+    inner = full.split('</title>', 1)[1].rsplit('</svg>', 1)[0]
+    label = full.split('<title>', 1)[1].split('</title>', 1)[0]
+    return svg(420, 184, f'<g transform="translate(46,-18.7) scale(0.78)">{inner}</g>', None, label)
+
+
 # ---------- story strip ----------
 
 def st1():
@@ -233,7 +241,7 @@ def st2():
         b.append(fn(x, 180, 1.5, "scan", face="smile", flip=True, look=(-2, 0)))
         hx, hy = hand_pos(x, 180, 1.5, "scan", "R", flip=True)
         b.append(phone(hx, hy - 2, 1.5, 0))
-    b.append(bubble(40, 40, 160, 42, "SCAN IN!", tail=(1, 1), size=28))
+    b.append(bubble(40, 52, 160, 40, "SCAN IN!", tail=(1, 1), size=28))
     return svg(w, h, "".join(b), W, "The laptop shows a code. Mandy, Ben and Jess hold up their phones to scan in.")
 
 
@@ -257,7 +265,7 @@ def st3():
 if __name__ == "__main__":
     write("hero.svg", hero())
     for n, fn in (("s-phone", s_phone), ("s-camera", s_camera), ("s-earbuds", s_earbuds), ("s-watch", s_watch),
-                  ("g-boxing", g_boxing), ("g-flying", g_flying), ("g-keeper", g_keeper),
+                  ("g-boxing", lambda: tile(g_boxing)), ("g-flying", lambda: tile(g_flying)), ("g-keeper", lambda: tile(g_keeper)),
                   ("story-1", st1), ("story-2", st2), ("story-3", st3)):
         write(n + ".svg", fn())
     print("written to", os.path.abspath(OUT))
