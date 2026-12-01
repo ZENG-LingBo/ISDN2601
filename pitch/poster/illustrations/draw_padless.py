@@ -246,20 +246,20 @@ def st2():
 
 
 def st3():
+    """Everyone boxes at once: three pads on the screen, one per player, each with their own phone."""
     w, h = 480, 300
     b = [floor(w, h, 272)]
-    scr = target(110, 138, 28) + pow_burst(150, 106, 30, "POW!", 19)
-    b.append(laptop(30, 210, 170, P, scr))
-    b.append(shape(rrect(18, 210, 196, 10, 3), K, sw=1.6))
-    b.append(limb([(116, 220), (116, 268)], 6, K))
-    mx, my, ms = 290, 180, 1.6
-    b.append(mandy(mx, my, ms, "punch", face="shout", flip=True, look=(-2, 0)))
-    hx, hy = hand_pos(mx, my, ms, "punch", "R", flip=True)
-    b.append(phone(hx, hy - 10, 1.6, -12, W))
-    b.append(kai(380, 180, 1.45, "cheer", face="laugh", look=(-2, 0)))
-    b.append(ben(446, 180, 1.4, "arms_up", face="laugh", look=(-2, 0)))
-    b.append(wiggles(352, 64, 2, 18, 2.6))
-    return svg(w, h, "".join(b), Y, "Mandy punches, the pad on the laptop bursts, and Kai and Ben cheer.")
+    scr = (target(56, 114, 17, Y) + target(110, 132, 17, W) + target(162, 108, 17, Y) +
+           pow_burst(76, 92, 22, "POW!", 13) + pow_burst(180, 88, 18, "POW!", 11))
+    b.append(screen(14, 58, 190, 116, P, scr, stand=True))
+    for fn, x, face in ((ben, 432, "laugh"), (kai, 344, "shout"), (mandy, 256, "shout")):
+        s_ = 1.3
+        b.append(fn(x, 196, s_, "punch", face=face, flip=True, look=(-2, 0)))
+        hx, hy = hand_pos(x, 196, s_, "punch", "R", flip=True)
+        b.append(phone(hx, hy - 9, 1.35, -12, W))
+    b.append(wiggles(300, 70, 2, 16, 2.4))
+    b.append(wiggles(388, 70, 2, 16, 2.4))
+    return svg(w, h, "".join(b), Y, "Mandy, Kai and Ben punch at the same time, each with a phone in hand. Each has a pad on the screen, and two pads burst.")
 
 
 if __name__ == "__main__":
