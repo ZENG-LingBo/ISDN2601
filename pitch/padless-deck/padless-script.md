@@ -46,7 +46,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *2:35–2:55.*
 
-> Padless is one platform with many games. Boxing works today. Next comes flying, where you put your arms out like wings, and goalkeeper, where you dive for the shot. You open a link on any screen, scan in with your phone, and play. There’s nothing to install, buy or book.
+> Padless is one platform with many games. You can play three today. Boxing, flying, where you put your arms out like wings, and goalkeeper, where you dive for the shot. You open a link on any screen, scan in with your phone, and play. There’s nothing to install, buy or book.
 
 ## Slide 8: How boxing works: interaction design
 
@@ -58,7 +58,7 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 *3:20–3:45.*
 
-> The AI is only one part. The camera picture goes into Google’s MediaPipe pose model, running in the browser. It gives back 33 body points, and I use the wrists. The rest is normal code. Was a fist on the pad, and did the phone feel more than 1.4 g? It doesn’t record anything, and the picture never leaves the laptop.
+> The AI is only one part. The camera picture goes into Google’s MediaPipe pose model, running in the browser. It gives back 33 body points, and I use the wrists. The rest is normal code. Was a fist on the pad, and did the phone feel more than 1.4 g? The other games work the same way, with different rules.
 
 ## Slide 10: An adaptive redesign of motion games
 
@@ -78,11 +78,11 @@ The words below are the same as each slide's speaker notes. Say them at a calm p
 
 > Back to Mandy, in 2030. It’s Tuesday night. One console, two controllers. Two play, two scroll. Then Kai opens Padless and says, “Scan in!” Every phone becomes a controller. Now everyone boxes at once, each with their own pad, and Mandy’s bursts first. And next Tuesday, she’s the one who asks first.
 
-## Slide 13: Your turn: box with your phone
+## Slide 13: Your turn: play with your phone
 
 *4:55–5:30.*
 
-> Now it’s your turn. On a laptop, open isdn1001.lbzeng.com/imu and allow the camera. Then scan the code on the screen with your phone. Hold your phone and punch the pads. Who wants to go first? (Live demo.) No controller, just what’s already in your bag. That’s Padless. Thank you.
+> Now it’s your turn. On a laptop, open isdn1001.lbzeng.com/imu and allow the camera. Then scan the code on the screen with your phone. Then pick a game: box, fly, or save the shot. Who wants to go first? (Live demo.) No controller, just what’s already in your bag. That’s Padless. Thank you.
 
 ## Slide 14: References
 

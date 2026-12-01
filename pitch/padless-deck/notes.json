@@ -39,7 +39,7 @@
   "i": 7,
   "over": 0,
   "title": "Padless: one platform, many games",
-  "notes": "2:35–2:55.\nPadless is one platform with many games. Boxing works today. Next comes flying, where you put your arms out like wings, and goalkeeper, where you dive for the shot. You open a link on any screen, scan in with your phone, and play. There’s nothing to install, buy or book."
+  "notes": "2:35–2:55.\nPadless is one platform with many games. You can play three today. Boxing, flying, where you put your arms out like wings, and goalkeeper, where you dive for the shot. You open a link on any screen, scan in with your phone, and play. There’s nothing to install, buy or book."
  },
  {
   "i": 8,
@@ -51,7 +51,7 @@
   "i": 9,
   "over": 0,
   "title": "The AI: what goes in and what comes out",
-  "notes": "3:20–3:45.\nThe AI is only one part. The camera picture goes into Google’s MediaPipe pose model, running in the browser. It gives back 33 body points, and I use the wrists. The rest is normal code. Was a fist on the pad, and did the phone feel more than 1.4 g? It doesn’t record anything, and the picture never leaves the laptop."
+  "notes": "3:20–3:45.\nThe AI is only one part. The camera picture goes into Google’s MediaPipe pose model, running in the browser. It gives back 33 body points, and I use the wrists. The rest is normal code. Was a fist on the pad, and did the phone feel more than 1.4 g? The other games work the same way, with different rules."
  },
  {
   "i": 10,
@@ -74,8 +74,8 @@
  {
   "i": 13,
   "over": 0,
-  "title": "Your turn: box with your phone",
-  "notes": "4:55–5:30.\nNow it’s your turn. On a laptop, open isdn1001.lbzeng.com/imu and allow the camera. Then scan the code on the screen with your phone. Hold your phone and punch the pads. Who wants to go first? (Live demo.) No controller, just what’s already in your bag. That’s Padless. Thank you."
+  "title": "Your turn: play with your phone",
+  "notes": "4:55–5:30.\nNow it’s your turn. On a laptop, open isdn1001.lbzeng.com/imu and allow the camera. Then scan the code on the screen with your phone. Then pick a game: box, fly, or save the shot. Who wants to go first? (Live demo.) No controller, just what’s already in your bag. That’s Padless. Thank you."
  },
  {
   "i": 14,
