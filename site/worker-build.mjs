@@ -80,23 +80,35 @@ function bodyOf(f) {
 }
 
 // Punch Pads relay (/imu/ws): one Durable Object per 4-digit room. The laptop joins as "host",
-// phones as "phone"; every phone message is forwarded to the room's laptops. This avoids
+// phones as "phone"; phone messages go to the room's laptops and laptop messages to its phones. This avoids
 // peer-to-peer WebRTC, which fails on networks that block it (seen on iPhone).
 export class Room {
   constructor(state) { this.state = state; }
   async fetch(request) {
-    const role = new URL(request.url).searchParams.get('role') === 'host' ? 'host' : 'phone';
+    const q = new URL(request.url).searchParams;
+    const role = q.get('role') === 'host' ? 'host' : 'phone';
+    const pid = (q.get('pid') || '').replace(/[^a-z0-9]/gi, '').slice(0, 12);
     const pair = new WebSocketPair();
-    this.state.acceptWebSocket(pair[1], [role]);
-    if (role === 'phone') for (const h of this.state.getWebSockets('host')) { try { h.send('{"type":"hello"}'); } catch (e) {} }
-    if (role === 'phone') pair[1].send(JSON.stringify({ type: 'hosts', n: this.state.getWebSockets('host').length }));
+    this.state.acceptWebSocket(pair[1], [role, 'pid:' + pid]);
+    if (role === 'phone') {
+      for (const h of this.state.getWebSockets('host')) { try { h.send(JSON.stringify({ type: 'hello', pid })); } catch (e) {} }
+      pair[1].send(JSON.stringify({ type: 'hosts', n: this.state.getWebSockets('host').length }));
+    }
     return new Response(null, { status: 101, webSocket: pair[0] });
   }
+  // Phone messages go to the laptops; laptop messages go to the phones (each phone picks its own by pid).
   webSocketMessage(ws, msg) {
-    if (this.state.getTags(ws)[0] !== 'phone') return;
-    for (const h of this.state.getWebSockets('host')) { try { h.send(msg); } catch (e) {} }
+    const to = this.state.getTags(ws)[0] === 'phone' ? 'host' : 'phone';
+    for (const o of this.state.getWebSockets(to)) { try { o.send(msg); } catch (e) {} }
   }
-  webSocketClose(ws) { try { ws.close(); } catch (e) {} }
+  webSocketClose(ws) {
+    const tags = this.state.getTags(ws);
+    if (tags[0] === 'phone') {
+      const pid = (tags[1] || '').slice(4);
+      for (const h of this.state.getWebSockets('host')) { try { h.send(JSON.stringify({ type: 'bye', pid })); } catch (e) {} }
+    }
+    try { ws.close(); } catch (e) {}
+  }
 }
 
 export default {

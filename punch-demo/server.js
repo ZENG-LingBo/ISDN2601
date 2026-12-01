@@ -16,7 +16,8 @@ const FILES = {
   '/link.js': ['link.js', 'text/javascript; charset=utf-8'],
 };
 
-const listeners = new Set();
+const listeners = new Set(); // laptop pages
+const phones = new Set();    // phone pages (laptop -> phone messages)
 function broadcast(obj) {
   const line = `data: ${JSON.stringify(obj)}\n\n`;
   for (const res of listeners) res.write(line);
@@ -34,6 +35,22 @@ http
       res.write('retry: 500\n\n');
       listeners.add(res);
       req.on('close', () => listeners.delete(res));
+      return;
+    }
+    if (req.method === 'GET' && url === '/phone-events') {
+      res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
+      res.write('retry: 500\n\n');
+      phones.add(res);
+      req.on('close', () => phones.delete(res));
+      return;
+    }
+    if (req.method === 'POST' && url === '/host') {
+      let body = '';
+      req.on('data', (c) => { body += c; if (body.length > 1e5) req.destroy(); });
+      req.on('end', () => {
+        for (const r of phones) r.write(`data: ${body.replace(/\n/g, '')}\n\n`);
+        res.writeHead(204).end();
+      });
       return;
     }
     if (req.method === 'POST' && url === '/phone') {

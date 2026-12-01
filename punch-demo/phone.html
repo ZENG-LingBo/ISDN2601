@@ -12,14 +12,18 @@
   #status { color: #aaa; font-size: 18px; }
   #bar { width: 80%; height: 24px; background: #333; border-radius: 12px; overflow: hidden; }
   #fill { height: 100%; width: 0; background: #ffcc33; }
-  body.hit { background: #ff5a36; }
+  body.hit { background: var(--me, #ff5a36); }
+  #who { display: none; font-size: 30px; font-weight: 900; padding: 10px 26px; border-radius: 99px; color: #111; background: var(--me, #ff5a36); }
+  #mine { font-size: 22px; color: #ddd; min-height: 1.2em; }
 </style>
 </head>
 <body>
   <input id="code" inputmode="numeric" maxlength="4" placeholder="Laptop code" style="font-size:32px;width:220px;text-align:center;padding:10px;border-radius:12px;border:0">
   <button id="go">Tap to start</button>
   <label id="haptic" style="position:absolute;left:-9999px;opacity:0"><input type="checkbox" switch>hit</label>
+  <div id="who"></div>
   <div id="big">0</div>
+  <div id="mine"></div>
   <div id="bar"><div id="fill"></div></div>
   <div id="status">Hold the phone in your punching hand, screen facing in.</div>
 <script src="link.js"></script>
@@ -92,6 +96,17 @@ function buzz(peak) {
   thump(peak);
 }
 
+// Messages from the laptop: which player this phone is, and its score.
+function onLaptop(m) {
+  if (m.type === 'you') {
+    document.documentElement.style.setProperty('--me', m.color);
+    const who = document.getElementById('who');
+    who.style.display = 'block'; who.textContent = 'Player ' + m.n;
+    document.getElementById('mine').textContent = 'Hit the ' + m.name + ' pads · score ' + m.score;
+  }
+  if (m.type === 'scored') { document.getElementById('mine').textContent = '+' + m.pts + ' · score ' + m.score; buzz(30); }
+}
+
 // Live level for the laptop's meter, 15 times a second.
 setInterval(() => {
   fill.style.width = Math.min(100, live / 40 * 100) + '%';
@@ -115,7 +130,7 @@ document.getElementById('go').addEventListener('click', async () => {
     statusEl.textContent = 'Connecting…';
     const code = codeIn && codeIn.isConnected ? codeIn.value : null;
     if (codeIn) codeIn.remove();
-    sendFn = await PunchLink.join(code, (t) => (statusEl.textContent = t.startsWith('Connected') ? t + '. Punch!' : t));
+    sendFn = await PunchLink.join(code, (t) => (statusEl.textContent = t.startsWith('Connected') ? t + '. Punch!' : t), onLaptop);
     send({ type: 'hello' });
     setTimeout(() => { if (!samples) statusEl.textContent = 'No motion data from this phone\'s sensors.'; }, 1500);
   } catch (err) {

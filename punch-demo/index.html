@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Punch Pads</title>
+<title>Padless: Boxing</title>
 <style>
   html, body { margin: 0; height: 100%; background: #111; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; }
   #stage { position: relative; width: 100vw; height: 100vh; }
@@ -20,6 +20,14 @@
   #msg { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; font-size: 30px; font-weight: 700; text-shadow: 0 2px 8px #000; pointer-events: none; }
   #dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #c33; margin-right: 6px; }
   #dot.on { background: #3c6; }
+  #board { display: flex; gap: 10px; flex-wrap: wrap; max-width: 46vw; }
+  .pl { display: flex; align-items: center; gap: 8px; background: #000a; padding: 6px 14px; border-radius: 99px; font-size: 26px; }
+  .pl b { color: var(--c, #fff); font-size: 32px; }
+  .sw { width: 18px; height: 18px; border-radius: 50%; background: var(--c, #888); display: inline-block; }
+  #room { display: none; position: absolute; right: 16px; bottom: 16px; z-index: 5; flex-direction: column; align-items: center; gap: 8px; background: #000d; padding: 16px; border-radius: 16px; font-size: 18px; transform-origin: bottom right; transition: transform .3s; }
+  #center[style*="none"] + #room { transform: scale(0.45); }
+  #roster { font-size: 20px; color: #ffcc33; font-weight: 700; }
+  a.back { position: absolute; left: 16px; bottom: 14px; color: #fff; opacity: .8; font-size: 16px; text-decoration: none; background: #0008; padding: 6px 12px; border-radius: 8px; z-index: 6; }
 </style>
 </head>
 <body>
@@ -27,26 +35,27 @@
   <video id="video" playsinline muted style="display:none"></video>
   <canvas id="canvas"></canvas>
   <div id="hud">
-    <div>Score <span id="score">0</span></div>
+    <div id="board"></div>
     <div><span id="time">45</span>s</div>
     <div id="meterWrap">
-      <div id="meterLabel"><span id="dot"></span><span id="phoneState">Phone not connected</span></div>
-      <div id="meter"><div id="meterFill"></div></div>
+      <div id="meterLabel"><span id="dot"></span><span id="phoneState">No phone connected</span></div>
     </div>
   </div>
   <div id="msg"></div>
-  <div id="room" style="display:none;position:absolute;right:16px;bottom:16px;z-index:5;flex-direction:column;align-items:center;gap:6px;background:#000c;padding:12px;border-radius:12px;font-size:15px">
-    <div>Phone controller: scan, or open <b>phone.html</b></div>
-    <div id="qr" style="background:#fff;padding:8px;border-radius:6px"></div>
-    <div>Code <b id="roomCode" style="font-size:28px;letter-spacing:3px"></b></div>
-  </div>
   <div id="center">
-    <h1>Punch Pads</h1>
+    <h1>Boxing</h1>
     <p>The <b>camera</b> sees where your fist is. The <b>phone in your hand</b> feels how hard you punch.
-       A pad only breaks when both agree: fist on the pad <i>and</i> a real punch.</p>
+       A pad only breaks when both agree: fist on the pad <i>and</i> a real punch.<br>Up to 4 players: each phone gets its own color. Hit your own pads.</p>
+    <p id="roster"></p>
     <p id="loadState">Loading body tracking…</p>
     <button id="start" disabled>Start 45-second round</button>
   </div>
+  <div id="room">
+    <div><b>Each player: scan with your phone</b></div>
+    <div id="qr" style="background:#fff;padding:12px;border-radius:8px"></div>
+    <div>or type code <b id="roomCode" style="font-size:44px;letter-spacing:4px;vertical-align:middle"></b></div>
+  </div>
+  <a class="back" href="../">← All games</a>
 </div>
 <script>
   // Opened on a phone (e.g. from the slide's QR)? Go to the controller page instead.

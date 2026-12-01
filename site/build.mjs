@@ -164,12 +164,30 @@ for (const f of await readdir(path.join(root, 'game', 'js'))) {
   if (f.endsWith('.js')) await cp(path.join(root, 'game', 'js', f), path.join(out, 'freeze', 'js', f));
 }
 
-// Punch Pads (/imu/): phone motion + laptop camera demo. The pages pair over PeerJS online.
+// Padless games (/play/): a picker page and three games. Boxing (/play/box/) pairs phones with the
+// laptop through the Worker's /imu/ws relay; Flying and Goalkeeper use the camera only.
+await mkdir(path.join(out, 'play', 'box'), { recursive: true });
+await writeFile(path.join(out, 'play', 'index.html'), addNoindex(await readFile(path.join(root, 'padless', 'index.html'), 'utf8')));
+for (const f of ['common.js', 'game.css']) await cp(path.join(root, 'padless', f), path.join(out, 'play', f));
+for (const g of ['fly', 'goal']) {
+  await mkdir(path.join(out, 'play', g), { recursive: true });
+  await writeFile(path.join(out, 'play', g, 'index.html'), addNoindex(await readFile(path.join(root, 'padless', g, 'index.html'), 'utf8')));
+  await cp(path.join(root, 'padless', g, g + '.js'), path.join(out, 'play', g, g + '.js'));
+}
+for (const f of ['index.html', 'phone.html']) {
+  await writeFile(path.join(out, 'play', 'box', f), addNoindex(await readFile(path.join(root, 'punch-demo', f), 'utf8')));
+}
+for (const f of ['laptop.js', 'link.js']) await cp(path.join(root, 'punch-demo', f), path.join(out, 'play', 'box', f));
+// Old links and QR codes pointed at /imu/: send them to Boxing, keeping the room code in the hash.
 await mkdir(path.join(out, 'imu'), { recursive: true });
 for (const f of ['index.html', 'phone.html']) {
-  await writeFile(path.join(out, 'imu', f), addNoindex(await readFile(path.join(root, 'punch-demo', f), 'utf8')));
+  const to = '/play/box/' + (f === 'index.html' ? '' : f);
+  const html = '<!doctype html><meta charset="utf-8"><title>Padless</title>' +
+    '<meta http-equiv="refresh" content="0;url=' + to + '">' +
+    '<script>location.replace(' + JSON.stringify(to) + ' + location.hash)</script>' +
+    '<a href="' + to + '">Padless Boxing</a>\n';
+  await writeFile(path.join(out, 'imu', f), addNoindex(html));
 }
-for (const f of ['laptop.js', 'link.js']) await cp(path.join(root, 'punch-demo', f), path.join(out, 'imu', f));
 
 // Minibus: its index.html is a page fragment, so wrap it the way prototype/server.js does,
 // in demo mode (pretend friends on one device, nothing sent to a server).

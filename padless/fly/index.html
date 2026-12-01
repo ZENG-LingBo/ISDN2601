@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padless: Flying</title>
+<link rel="stylesheet" href="../game.css">
+</head>
+<body>
+<div id="stage">
+  <video id="video" playsinline muted style="display:none"></video>
+  <canvas id="canvas"></canvas>
+  <div id="hud">
+    <div>Rings <span id="score">0</span></div>
+    <div><span id="time">45</span>s</div>
+  </div>
+  <div id="msg"></div>
+  <div id="center">
+    <h1>Flying</h1>
+    <p>Your arms are the wings. <b>Spread your arms</b> to fly, <b>tip them like a plane</b> to turn
+       left or right, and <b>raise or lower them</b> to climb or dive. Fly through the rings.</p>
+    <p id="loadState">Loading body tracking…</p>
+    <button id="start" disabled>Start 45-second flight</button>
+  </div>
+  <a class="back" href="../">← All games</a>
+</div>
+<script src="../common.js"></script>
+<script src="fly.js"></script>
+</body>
+</html>

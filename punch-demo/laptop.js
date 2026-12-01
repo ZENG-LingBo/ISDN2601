@@ -1,18 +1,26 @@
-// Punch Pads, laptop side: camera pose (where the fist is) + phone motion (how hard it hit).
+// Padless Boxing, laptop side: camera pose (where the fists are) + phones (how hard they hit).
+// Multiplayer: every phone that joins is a player with its own color, pad and score.
+// A player's punch counts when any tracked fist is on that player's pad at the moment the phone feels it.
 const CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
 const ROUND_S = 45;
-const HIT_WINDOW_MS = 450; // a punch counts if a wrist was on the pad in the last 450 ms
-const PAD_R = 0.075;       // pad radius, as a fraction of the screen width
+const HIT_WINDOW_MS = 450; // a punch counts if a fist was on the pad in the last 450 ms
+const MAX_PLAYERS = 4;
+const COLORS = [
+  { color: '#ff5a36', name: 'orange' },
+  { color: '#33c3ff', name: 'blue' },
+  { color: '#7ee04a', name: 'green' },
+  { color: '#c77dff', name: 'purple' },
+];
 
 const $ = (id) => document.getElementById(id);
 const video = $('video'), canvas = $('canvas'), ctx = canvas.getContext('2d');
+const DPR = () => window.devicePixelRatio || 1;
 let landmarker = null;
-let wristHist = [];       // {t, x, y} in screen pixels (already mirrored)
-let pad = null;           // {x, y, r, born, touchSince}
-let score = 0, hits = 0, best = 0, playing = false, endAt = 0;
-let effects = [];         // burst animations
-let level = 0, lastPhoneMsg = 0;
+let wristHist = [];        // {t, x, y} for every tracked fist, screen pixels (mirrored)
+let playing = false, endAt = 0;
+let effects = [], shards = [];
+const players = new Map(); // pid -> player
 
 function say(text, ms = 900) {
   $('msg').textContent = text;
@@ -20,26 +28,70 @@ function say(text, ms = 900) {
   say.t = setTimeout(() => ($('msg').textContent = ''), ms);
 }
 
+// ---------- players ----------
+function resetStats(p) { Object.assign(p, { score: 0, hits: 0, best: 0, combo: 0, bestCombo: 0, pad: null }); }
+function addPlayer(pid) {
+  let p = players.get(pid);
+  if (p) { p.gone = false; return p; }
+  const used = new Set([...players.values()].filter((q) => !q.gone).map((q) => q.n));
+  let n = 1; while (used.has(n)) n++;
+  if (n > MAX_PLAYERS) return null;
+  // Reuse the slot of a player who left, so colors stay unique.
+  for (const [k, q] of players) if (q.gone && q.n === n) players.delete(k);
+  p = { pid, n, ...COLORS[n - 1], level: 0, lastMsg: 0, gone: false };
+  resetStats(p);
+  players.set(pid, p);
+  tellPhone(p);
+  renderRoster();
+  if (playing) newPad(p);
+  say(`Player ${n} joined`, 1200);
+  return p;
+}
+function active() { return [...players.values()].filter((p) => !p.gone).sort((a, b) => a.n - b.n); }
+function tellPhone(p) { if (p.pid !== 'kbd') send({ type: 'you', to: p.pid, n: p.n, color: p.color, name: p.name, score: p.score }); }
+
+function renderRoster() {
+  const list = active();
+  $('board').innerHTML = list.length
+    ? list.map((p) => `<div class="pl" style="--c:${p.color}"><span class="sw"></span>P${p.n} <b>${p.score}</b></div>`).join('')
+    : '<div class="pl">Waiting for phones…</div>';
+  $('roster').textContent = list.length
+    ? `${list.length} player${list.length > 1 ? 's' : ''} ready: ` + list.map((p) => `P${p.n} ${p.name}`).join(', ')
+    : 'Scan the QR code with each phone to join (up to 4 players).';
+}
+
 // ---------- phone link ----------
-window.PunchLink.host((m) => {
-  lastPhoneMsg = performance.now();
-  if (m.type === 'level') level = m.v;
-  if (m.type === 'punch') onPunch(m.peak);
+const send = window.PunchLink.host((m) => {
+  if (m.type === 'ping') return;
+  const pid = m.pid || 'solo';
+  if (m.type === 'bye') {
+    const p = players.get(m.pid);
+    if (p) { p.gone = true; p.pad = null; renderRoster(); say(`Player ${p.n} left`); }
+    return;
+  }
+  const p = players.get(pid) || addPlayer(pid);
+  if (!p) return; // room full
+  p.lastMsg = performance.now();
+  if (m.type === 'level') p.level = m.v;
+  if (m.type === 'punch') onPunch(p, m.peak);
 }, (code) => {
   if (!code) return; // USB mode: no pairing needed
   const url = new URL('phone.html#' + code, location.href).href;
   $('room').style.display = 'flex';
   $('roomCode').textContent = code;
   $('qr').innerHTML = '';
-  new QRCode($('qr'), { text: url, width: 160, height: 160 });
+  new QRCode($('qr'), { text: url, width: 280, height: 280, correctLevel: QRCode.CorrectLevel.M });
 });
-setInterval(() => { // phone status, independent of the camera loop
-  const connected = performance.now() - lastPhoneMsg < 1500;
-  $('dot').className = connected ? 'on' : '';
-  $('phoneState').textContent = connected ? 'Phone connected: punch power' : 'Phone not connected';
-  $('meterFill').style.width = Math.min(100, (level / 40) * 100) + '%';
-}, 100);
-document.addEventListener('keydown', (e) => { if (e.key === 'p') onPunch(25); }); // test without a phone
+setInterval(() => { // connection status, independent of the camera loop
+  const now = performance.now();
+  const n = active().filter((p) => now - p.lastMsg < 3000 && p.pid !== 'kbd').length;
+  $('dot').className = n ? 'on' : '';
+  $('phoneState').textContent = n ? `${n} phone${n > 1 ? 's' : ''} connected` : 'No phone connected';
+}, 250);
+document.addEventListener('keydown', (e) => { // test without a phone: p punches as player "kbd"
+  if (e.key === 'p') { const p = players.get('kbd') || addPlayer('kbd'); if (p) onPunch(p, 25); }
+});
+renderRoster();
 
 // ---------- camera + pose ----------
 async function init() {
@@ -54,14 +106,14 @@ async function init() {
   try {
     const vision = await import(CDN + '/vision_bundle.mjs');
     const files = await vision.FilesetResolver.forVisionTasks(CDN + '/wasm');
-    const opts = (delegate) => ({ baseOptions: { modelAssetPath: MODEL, delegate }, runningMode: 'VIDEO', numPoses: 1 });
+    const opts = (delegate) => ({ baseOptions: { modelAssetPath: MODEL, delegate }, runningMode: 'VIDEO', numPoses: MAX_PLAYERS });
     try { landmarker = await vision.PoseLandmarker.createFromOptions(files, opts('GPU')); }
     catch (e) { landmarker = await vision.PoseLandmarker.createFromOptions(files, opts('CPU')); }
   } catch (e) {
     $('loadState').textContent = 'Body tracking failed to load (needs internet): ' + e.message;
     return;
   }
-  $('loadState').textContent = 'Ready. Stand back so the camera sees you from the waist up.';
+  $('loadState').textContent = 'Ready. Players stand side by side, two or three steps back.';
   $('start').disabled = false;
   requestAnimationFrame(loop);
 }
@@ -113,62 +165,100 @@ const sfx = {
 
 // ---------- round ----------
 let countdownUntil = 0, lastBeep = -1, lastTick = -1;
-let combo = 0, bestCombo = 0, shake = { until: 0, amp: 0 }, missFlash = 0, lastPeak = 0, lastPeakAt = 0;
-let shards = [];
+let shake = { until: 0, amp: 0 }, missFlash = { t: 0, color: '#f00' }, lastPeak = 0, lastPeakAt = 0, lastPeakColor = '#fff';
+let banner = null; // latest combo banner {p, until}
 
 $('start').addEventListener('click', () => {
   audioOn();
-  score = 0; hits = 0; best = 0; combo = 0; bestCombo = 0; pad = null; effects = []; shards = [];
+  for (const p of active()) { resetStats(p); tellPhone(p); }
+  effects = []; shards = []; banner = null;
+  renderRoster();
   countdownUntil = performance.now() + 3000; lastBeep = -1;
   $('center').style.display = 'none';
 });
 
-function newPad() {
-  const W = canvas.width, H = canvas.height, r = PAD_R * W;
-  // Upper-middle area, where a punch at shoulder height lands.
-  pad = { x: W * (0.2 + Math.random() * 0.6), y: H * (0.2 + Math.random() * 0.4), r, born: performance.now(), touchSince: 0 };
+function padRadius() {
+  const n = Math.max(1, active().length);
+  return canvas.width * (n <= 1 ? 0.075 : n === 2 ? 0.068 : 0.06);
+}
+function newPad(p) {
+  const W = canvas.width, H = canvas.height, r = padRadius();
+  const others = active().filter((q) => q !== p && q.pad).map((q) => q.pad);
+  let best = null;
+  for (let i = 0; i < 12; i++) { // upper-middle area, away from other players' pads
+    const c = { x: W * (0.12 + Math.random() * 0.76), y: H * (0.2 + Math.random() * 0.42) };
+    const gap = Math.min(Infinity, ...others.map((o) => Math.hypot(o.x - c.x, o.y - c.y)));
+    if (!best || gap > best.gap) best = { ...c, gap };
+    if (gap > r * 3) break;
+  }
+  p.pad = { x: best.x, y: best.y, r, born: performance.now(), touchSince: 0 };
   sfx.pad();
 }
 
-function onPunch(peak) {
+function onPunch(p, peak) {
   const now = performance.now();
-  lastPeak = peak; lastPeakAt = now;
-  if (!playing || !pad) { say(`Punch ${Math.round(peak)} m/s²`); sfx.hit(peak, 0); return; }
+  lastPeak = peak; lastPeakAt = now; lastPeakColor = p.color;
+  if (!playing || !p.pad) { say(`P${p.n} punch ${(peak / 9.81).toFixed(1)} g`); sfx.hit(peak, 0); return; }
+  const pad = p.pad;
   const onPad = wristHist.some((w) => now - w.t < HIT_WINDOW_MS && Math.hypot(w.x - pad.x, w.y - pad.y) < pad.r * 1.25);
   if (onPad) {
-    combo++; bestCombo = Math.max(bestCombo, combo);
-    const mult = 1 + Math.floor(combo / 3) * 0.5;
+    p.combo++; p.bestCombo = Math.max(p.bestCombo, p.combo);
+    const mult = 1 + Math.floor(p.combo / 3) * 0.5;
     const pts = Math.round(peak * 4 * mult);
-    score += pts; hits++; best = Math.max(best, peak);
-    effects.push({ x: pad.x, y: pad.y, t: now, text: `+${pts}`, sub: `${(peak / 9.81).toFixed(1)} g` });
-    const W = canvas.width, n = 18 + Math.round(peak);
+    p.score += pts; p.hits++; p.best = Math.max(p.best, peak);
+    effects.push({ x: pad.x, y: pad.y, t: now, text: `+${pts}`, sub: `${(peak / 9.81).toFixed(1)} g`, color: p.color });
+    const n = 18 + Math.round(peak);
     for (let i = 0; i < n; i++) {
-      const a = Math.random() * Math.PI * 2, v = (0.4 + Math.random()) * (6 + peak / 3) * devicePixelRatio;
-      shards.push({ x: pad.x, y: pad.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, t: now, s: (6 + Math.random() * 12) * devicePixelRatio, r: Math.random() * 6 });
+      const a = Math.random() * Math.PI * 2, v = (0.4 + Math.random()) * (6 + peak / 3) * DPR();
+      shards.push({ x: pad.x, y: pad.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, t: now, s: (6 + Math.random() * 12) * DPR(), r: Math.random() * 6, color: p.color });
     }
-    shake = { until: now + 120 + peak * 6, amp: Math.min(28, 4 + peak * 0.6) * devicePixelRatio };
-    sfx.hit(peak, combo);
-    say(peak > 30 ? 'HUGE!' : peak > 20 ? 'Nice hit!' : 'Hit', 700);
-    newPad();
+    shake = { until: now + 120 + peak * 6, amp: Math.min(28, 4 + peak * 0.6) * DPR() };
+    sfx.hit(peak, p.combo);
+    if (p.combo >= 2) banner = { p, until: now + 1500 };
+    if (p.pid !== 'kbd') send({ type: 'scored', to: p.pid, pts, score: p.score });
+    renderRoster();
+    newPad(p);
   } else {
-    if (combo >= 3) say(`Combo broken (${combo})`); else say('Missed the pad');
-    combo = 0; missFlash = now; sfx.miss();
+    if (p.combo >= 3) say(`P${p.n} combo broken (${p.combo})`); else say(`P${p.n} missed`);
+    p.combo = 0; missFlash = { t: now, color: p.color }; sfx.miss();
   }
 }
 
 function bigText(text, x, y, size, color, alpha = 1) {
   ctx.save();
-  ctx.globalAlpha = alpha; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `900 ${size * devicePixelRatio}px system-ui`;
-  ctx.lineWidth = size * 0.12 * devicePixelRatio; ctx.strokeStyle = '#000'; ctx.strokeText(text, x, y);
+  ctx.globalAlpha = Math.max(0, alpha); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `900 ${size * DPR()}px system-ui`;
+  ctx.lineWidth = size * 0.12 * DPR(); ctx.strokeStyle = '#000'; ctx.lineJoin = 'round'; ctx.strokeText(text, x, y);
   ctx.fillStyle = color; ctx.fillText(text, x, y);
   ctx.restore();
 }
 
-let lastVideoTime = -1;
+function endRound() {
+  playing = false;
+  const list = active().sort((a, b) => b.score - a.score);
+  for (const p of list) p.pad = null;
+  sfx.fanfare();
+  $('center').style.display = 'flex';
+  if (list.length > 1) {
+    $('center').querySelector('h1').textContent = `P${list[0].n} wins!`;
+    $('loadState').innerHTML = list.map((p, i) =>
+      `<span style="color:${p.color};font-weight:800">${i + 1}. Player ${p.n}</span>: ${p.score} points, ${p.hits} pads, hardest ${(p.best / 9.81).toFixed(1)} g`).join('<br>');
+  } else if (list.length === 1) {
+    const p = list[0];
+    $('center').querySelector('h1').textContent = `Score ${p.score}`;
+    $('loadState').textContent = `${p.hits} pads broken · best combo ${p.bestCombo} · hardest punch ${(p.best / 9.81).toFixed(1)} g (${Math.round(p.best)} m/s²)`;
+  } else {
+    $('center').querySelector('h1').textContent = 'Time!';
+    $('loadState').textContent = 'No phones joined. Scan the QR code to play.';
+  }
+  $('start').textContent = 'Play again';
+}
+
+let lastVideoTime = -1, fists = [];
 function loop() {
-  const W = (canvas.width = canvas.clientWidth * devicePixelRatio);
-  const H = (canvas.height = canvas.clientHeight * devicePixelRatio);
+  const d = DPR();
+  const W = (canvas.width = canvas.clientWidth * d);
+  const H = (canvas.height = canvas.clientHeight * d);
   const now = performance.now();
 
   // Screen shake on hits.
@@ -183,24 +273,21 @@ function loop() {
   ctx.restore();
   ctx.fillStyle = '#0005'; ctx.fillRect(0, 0, W, H);
 
-  // Pose: wrists 15 and 16.
-  let wrists = [];
+  // Pose: wrists 15 and 16 of every body.
   if (landmarker && video.currentTime !== lastVideoTime) {
     lastVideoTime = video.currentTime;
-    const res = landmarker.detectForVideo(video, now);
-    const lm = res.landmarks && res.landmarks[0];
-    if (lm) {
-      for (const i of [15, 16]) {
-        const p = lm[i];
-        if (p.visibility != null && p.visibility < 0.4) continue;
-        const x = W - (ox + p.x * dw), y = oy + p.y * dh; // mirror
-        wrists.push({ t: now, x, y });
+    fists = [];
+    try {
+      for (const lm of landmarker.detectForVideo(video, now).landmarks || []) {
+        for (const i of [15, 16]) {
+          const p = lm[i];
+          if (p.visibility != null && p.visibility < 0.4) continue;
+          fists.push({ t: now, x: W - (ox + p.x * dw), y: oy + p.y * dh });
+        }
       }
-      loop.lastWrists = wrists;
-    } else loop.lastWrists = [];
+    } catch (e) {}
+    wristHist.push(...fists);
   }
-  wrists = loop.lastWrists || [];
-  wristHist.push(...wrists.filter((w) => w.t === now));
   wristHist = wristHist.filter((w) => now - w.t < 1000);
 
   // Countdown 3-2-1-GO.
@@ -213,38 +300,39 @@ function loop() {
     } else {
       countdownUntil = 0; playing = true; endAt = now + ROUND_S * 1000; lastTick = -1;
       effects.push({ x: W / 2, y: H / 2, t: now, text: 'GO!', big: true });
-      newPad();
+      for (const p of active()) newPad(p);
     }
   }
 
-  // Pad.
-  if (playing && pad) {
-    const touching = wrists.some((w) => Math.hypot(w.x - pad.x, w.y - pad.y) < pad.r * 1.25);
-    if (touching && !pad.touchSince) pad.touchSince = now;
-    if (!touching) pad.touchSince = 0;
-    if (pad.touchSince && now - pad.touchSince > 700) { say('Touching is not punching: hit it!', 700); pad.touchSince = now; }
-    const grow = Math.max(0.05, Math.min(1, (now - pad.born) / 150));
-    const pulse = (1 + 0.05 * Math.sin(now / 120)) * grow;
-    ctx.beginPath(); ctx.arc(pad.x, pad.y, pad.r * pulse, 0, Math.PI * 2);
-    ctx.fillStyle = touching ? '#ffcc33dd' : '#ff5a36dd'; ctx.fill();
-    ctx.lineWidth = 8 * devicePixelRatio; ctx.strokeStyle = '#fff'; ctx.stroke();
-    ctx.beginPath(); ctx.arc(pad.x, pad.y, pad.r * pulse * 0.55, 0, Math.PI * 2);
-    ctx.lineWidth = 4 * devicePixelRatio; ctx.stroke();
+  // Pads, one per player, in the player's color with their number.
+  if (playing) {
+    for (const p of active()) {
+      const pad = p.pad; if (!pad) continue;
+      const touching = fists.some((w) => Math.hypot(w.x - pad.x, w.y - pad.y) < pad.r * 1.25);
+      if (touching && !pad.touchSince) pad.touchSince = now;
+      if (!touching) pad.touchSince = 0;
+      if (pad.touchSince && now - pad.touchSince > 900) { say(`P${p.n}: touching is not punching, hit it!`, 700); pad.touchSince = now; }
+      const grow = Math.max(0.05, Math.min(1, (now - pad.born) / 150));
+      const pulse = (1 + 0.05 * Math.sin(now / 120 + p.n)) * grow;
+      ctx.beginPath(); ctx.arc(pad.x, pad.y, pad.r * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = p.color; ctx.globalAlpha = touching ? 1 : 0.85; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.lineWidth = (touching ? 12 : 8) * d; ctx.strokeStyle = '#fff'; ctx.stroke();
+      bigText(`P${p.n}`, pad.x, pad.y, 40 * grow, '#fff');
+    }
   }
 
   // Fists.
-  for (const w of wrists) {
-    ctx.beginPath(); ctx.arc(w.x, w.y, 26 * devicePixelRatio, 0, Math.PI * 2);
-    ctx.fillStyle = '#3cf'; ctx.fill(); ctx.lineWidth = 5 * devicePixelRatio; ctx.strokeStyle = '#fff'; ctx.stroke();
+  for (const w of fists) {
+    ctx.beginPath(); ctx.arc(w.x, w.y, 24 * d, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 5 * d; ctx.strokeStyle = '#111'; ctx.stroke();
   }
 
   // Shattered pad pieces.
   shards = shards.filter((p) => now - p.t < 900);
   for (const p of shards) {
-    p.x += p.vx; p.y += p.vy; p.vy += 0.5 * devicePixelRatio; p.r += 0.2;
-    const a = 1 - (now - p.t) / 900;
-    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = a;
-    ctx.fillStyle = '#ff5a36'; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+    p.x += p.vx; p.y += p.vy; p.vy += 0.5 * d; p.r += 0.2;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = 1 - (now - p.t) / 900;
+    ctx.fillStyle = p.color; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
     ctx.restore();
   }
 
@@ -253,53 +341,54 @@ function loop() {
   for (const e of effects) {
     if (e.big) { const k = (now - e.t) / 600; bigText(e.text, e.x, e.y, 200 * (1 + k * 0.4), '#3c6', 1 - k); continue; }
     const k = (now - e.t) / 900;
-    ctx.beginPath(); ctx.arc(e.x, e.y, PAD_R * W * (1 + k * 2), 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(255,204,51,${1 - k})`; ctx.lineWidth = 14 * devicePixelRatio * (1 - k); ctx.stroke();
-    bigText(e.text, e.x, e.y - 60 * devicePixelRatio * (1 + k), 72, '#fff', 1 - k * k);
-    if (e.sub) bigText(e.sub, e.x, e.y + 10 * devicePixelRatio - 60 * devicePixelRatio * k, 40, '#ffcc33', 1 - k * k);
+    ctx.beginPath(); ctx.arc(e.x, e.y, padRadius() * (1 + k * 2), 0, Math.PI * 2);
+    ctx.strokeStyle = e.color; ctx.globalAlpha = 1 - k; ctx.lineWidth = 14 * d * (1 - k); ctx.stroke(); ctx.globalAlpha = 1;
+    bigText(e.text, e.x, e.y - 60 * d * (1 + k), 72, '#fff', 1 - k * k);
+    if (e.sub) bigText(e.sub, e.x, e.y + 10 * d - 60 * d * k, 40, e.color, 1 - k * k);
   }
 
-  // Combo.
-  if (playing && combo >= 2) {
-    const mult = 1 + Math.floor(combo / 3) * 0.5;
-    bigText(`${combo} COMBO${mult > 1 ? `  ×${mult}` : ''}`, W / 2, 130 * devicePixelRatio, 56, combo >= 6 ? '#ff5a36' : '#ffcc33');
+  // Combo banner for whoever is on a streak.
+  if (playing && banner && now < banner.until && banner.p.combo >= 2) {
+    const mult = 1 + Math.floor(banner.p.combo / 3) * 0.5;
+    bigText(`P${banner.p.n}  ${banner.p.combo} COMBO${mult > 1 ? `  ×${mult}` : ''}`, W / 2, 130 * d, 56, banner.p.color);
   }
 
-  // Power gauge on the left: live phone motion, with the last punch marked.
-  const gx = 24 * devicePixelRatio, gh = H * 0.5, gy = H * 0.3, gw = 34 * devicePixelRatio;
-  ctx.fillStyle = '#000a'; ctx.fillRect(gx, gy, gw, gh);
-  const lv = Math.min(1, level / 40);
-  ctx.fillStyle = lv > 0.6 ? '#ff5a36' : '#ffcc33'; ctx.fillRect(gx, gy + gh * (1 - lv), gw, gh * lv);
-  if (now - lastPeakAt < 2500) {
-    const py = gy + gh * (1 - Math.min(1, lastPeak / 40));
-    ctx.fillStyle = '#fff'; ctx.fillRect(gx - 6 * devicePixelRatio, py - 3 * devicePixelRatio, gw + 12 * devicePixelRatio, 6 * devicePixelRatio);
-    ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `800 ${26 * devicePixelRatio}px system-ui`;
-    ctx.fillStyle = '#fff'; ctx.fillText(`${(lastPeak / 9.81).toFixed(1)} g`, gx + gw + 14 * devicePixelRatio, py);
+  // Power gauges on the left, one per player: live phone motion, last punch marked.
+  const list = active();
+  const gh = H * 0.5, gy = H * 0.3, gw = 26 * d;
+  list.forEach((p, i) => {
+    const gx = 20 * d + i * (gw + 10 * d);
+    ctx.fillStyle = '#000a'; ctx.fillRect(gx, gy, gw, gh);
+    const lv = Math.min(1, p.level / 40);
+    ctx.fillStyle = p.color; ctx.fillRect(gx, gy + gh * (1 - lv), gw, gh * lv);
+  });
+  if (list.length && now - lastPeakAt < 2500) {
+    const py = gy + gh * (1 - Math.min(1, lastPeak / 40)), gx = 20 * d, x1 = gx + list.length * (gw + 10 * d);
+    ctx.fillStyle = '#fff'; ctx.fillRect(gx - 6 * d, py - 3 * d, x1 - gx + 2 * d, 6 * d);
+    ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `800 ${26 * d}px system-ui`;
+    ctx.fillStyle = lastPeakColor; ctx.lineWidth = 4 * d; ctx.strokeStyle = '#000';
+    ctx.strokeText(`${(lastPeak / 9.81).toFixed(1)} g`, x1 + 8 * d, py); ctx.fillText(`${(lastPeak / 9.81).toFixed(1)} g`, x1 + 8 * d, py);
     ctx.restore();
   }
-  ctx.save(); ctx.textAlign = 'center'; ctx.font = `700 ${16 * devicePixelRatio}px system-ui`; ctx.fillStyle = '#fff';
-  ctx.fillText('POWER', gx + gw / 2, gy + gh + 22 * devicePixelRatio); ctx.restore();
+  if (list.length) {
+    ctx.save(); ctx.textAlign = 'left'; ctx.font = `700 ${16 * d}px system-ui`; ctx.fillStyle = '#fff';
+    ctx.fillText('POWER', 20 * d, gy + gh + 24 * d); ctx.restore();
+  }
 
   ctx.restore(); // end shake
 
-  // Red flash on a miss.
-  if (now - missFlash < 250) { ctx.fillStyle = `rgba(255,40,40,${0.35 * (1 - (now - missFlash) / 250)})`; ctx.fillRect(0, 0, W, H); }
+  // Flash in the missing player's color.
+  if (now - missFlash.t < 250) {
+    ctx.globalAlpha = 0.35 * (1 - (now - missFlash.t) / 250); ctx.fillStyle = missFlash.color; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+  }
 
-  // HUD.
-  $('score').textContent = score;
+  // Timer.
   if (playing) {
     const left = Math.max(0, Math.ceil((endAt - now) / 1000));
     $('time').textContent = left;
     $('time').style.color = left <= 5 ? '#ff5a36' : '';
     if (left <= 5 && left > 0 && left !== lastTick) { lastTick = left; sfx.tick(); }
-    if (left === 0) {
-      playing = false; pad = null; combo = 0;
-      sfx.fanfare();
-      $('center').style.display = 'flex';
-      $('center').querySelector('h1').textContent = `Score ${score}`;
-      $('loadState').textContent = `${hits} pads broken · best combo ${bestCombo} · hardest punch ${(best / 9.81).toFixed(1)} g (${Math.round(best)} m/s²)`;
-      $('start').textContent = 'Play again';
-    }
+    if (left === 0) endRound();
   }
   requestAnimationFrame(loop);
 }

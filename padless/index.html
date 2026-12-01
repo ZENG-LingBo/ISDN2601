@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padless: play</title>
+<style>
+  :root { --bg: #111; --card: #1d1d1d; --text: #fff; --muted: #bbb; --accent: #ff5a36; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { margin: 0; font-size: clamp(44px, 9vw, 84px); letter-spacing: -1px; }
+  h1 span { color: var(--accent); }
+  .lead { margin: 8px 0 28px; font-size: clamp(17px, 2.6vw, 22px); color: var(--muted); max-width: 640px; line-height: 1.45; }
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  a.game { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: var(--card); color: var(--text); text-decoration: none; border: 2px solid transparent; transition: transform .12s, border-color .12s; }
+  a.game:hover, a.game:focus-visible { transform: translateY(-3px); border-color: var(--accent); outline: none; }
+  .icon { font-size: 64px; line-height: 1; }
+  .name { font-size: 30px; font-weight: 800; }
+  .how { color: var(--muted); font-size: 17px; line-height: 1.45; flex: 1; }
+  .needs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #333; }
+  .tag.phone { background: #ffcc33; color: #111; }
+  .play { margin-top: 6px; align-self: flex-start; background: var(--accent); color: #fff; font-weight: 800; padding: 10px 22px; border-radius: 10px; font-size: 18px; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pad<span>less</span></h1>
+  <p class="lead">No controller needed. The camera and the phone already in your pocket are the controller. Pick a game.</p>
+  <div class="games">
+    <a class="game" href="box/">
+      <div class="icon">🥊</div>
+      <div class="name">Boxing</div>
+      <div class="how">The camera finds your fist, your phone feels the punch. Break your pads before your friends do.</div>
+      <div class="needs"><span class="tag">Laptop camera</span><span class="tag phone">Phones as gloves</span><span class="tag">Multiplayer</span></div>
+      <span class="play">Play</span>
+    </a>
+    <a class="game" href="fly/">
+      <div class="icon">🕊️</div>
+      <div class="name">Flying</div>
+      <div class="how">Arms out like wings. Tip them to turn, raise them to climb, and fly through the rings.</div>
+      <div class="needs"><span class="tag">Camera only</span></div>
+      <span class="play">Play</span>
+    </a>
+    <a class="game" href="goal/">
+      <div class="icon">🧤</div>
+      <div class="name">Goalkeeper</div>
+      <div class="how">Ten shots at your goal. Reach, jump and dive to get your hands on the ball.</div>
+      <div class="needs"><span class="tag">Camera only</span></div>
+      <span class="play">Play</span>
+    </a>
+  </div>
+  <footer>Best on a laptop or a TV with a webcam, standing two or three steps back. Scanned this on a phone? Open Boxing to use the phone as a glove, or try Flying and Goalkeeper with the front camera.</footer>
+</main>
+</body>
+</html>
