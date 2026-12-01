@@ -3,29 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>Punch Pads: phone</title>
+<title>Padless: Boxing glove</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #111; color: #fff; font-family: system-ui, sans-serif; }
-  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 16px; box-sizing: border-box; }
-  button { font-size: 28px; padding: 24px 40px; border-radius: 16px; border: 0; background: #ff5a36; color: #fff; font-weight: 700; }
-  #big { font-size: 96px; font-weight: 800; line-height: 1; }
-  #status { color: #aaa; font-size: 18px; }
-  #bar { width: 80%; height: 24px; background: #333; border-radius: 12px; overflow: hidden; }
-  #fill { height: 100%; width: 0; background: #ffcc33; }
-  body.hit { background: var(--me, #ff5a36); }
-  #who { display: none; font-size: 30px; font-weight: 900; padding: 10px 26px; border-radius: 99px; color: #111; background: var(--me, #ff5a36); }
-  #mine { font-size: 22px; color: #ddd; min-height: 1.2em; }
+  :root { --me: #ff5a36; }
+  html, body { margin: 0; height: 100%; background: #111; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 16px; box-sizing: border-box; transition: background .25s; }
+  button { font-size: 28px; padding: 22px 40px; border-radius: 16px; border: 0; background: var(--me); color: #fff; font-weight: 800; }
+  #code { font-size: 32px; width: 220px; text-align: center; padding: 10px; border-radius: 12px; border: 0; }
+  #who { display: none; font-size: 28px; font-weight: 900; padding: 8px 24px; border-radius: 99px; color: #111; background: var(--me); }
+  #score { font-size: 22px; color: #ddd; font-weight: 700; }
+  #score b { font-size: 44px; color: #fff; }
+  #big { font-size: 110px; font-weight: 900; line-height: 1; min-height: 1em; }
+  #sub { font-size: 30px; font-weight: 800; min-height: 1.2em; }
+  #bar { width: 80%; height: 22px; background: #333; border-radius: 11px; overflow: hidden; }
+  #fill { height: 100%; width: 0; background: var(--me); }
+  #status { color: #aaa; font-size: 17px; }
+  #testbuzz { display: none; font-size: 16px; padding: 10px 18px; background: #333; }
+  /* Feedback states */
+  body.hit { background: var(--me); animation: pop .35s ease-out; }
+  body.hit #big, body.hit #sub, body.hit #score, body.hit #score b { color: #111; }
+  body.miss { background: #2a2a2a; animation: shake .3s; }
+  body.go { background: #1f9d4b; }
+  body.win { background: #c99a00; }
+  @keyframes pop { 0% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-14px); } 40% { transform: translateX(12px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(5px); } }
 </style>
 </head>
 <body>
-  <input id="code" inputmode="numeric" maxlength="4" placeholder="Laptop code" style="font-size:32px;width:220px;text-align:center;padding:10px;border-radius:12px;border:0">
+  <input id="code" inputmode="numeric" maxlength="4" placeholder="Laptop code">
   <button id="go">Tap to start</button>
   <label id="haptic" style="position:absolute;left:-9999px;opacity:0"><input type="checkbox" switch>hit</label>
   <div id="who"></div>
-  <div id="big">0</div>
-  <div id="mine"></div>
+  <div id="score"></div>
+  <div id="big"></div>
+  <div id="sub"></div>
   <div id="bar"><div id="fill"></div></div>
-  <div id="status">Hold the phone in your punching hand, screen facing in.</div>
+  <div id="status">Hold the phone tight in your punching hand.</div>
+  <div id="safe" style="background:#ffcc33;color:#111;font-weight:700;padding:10px 16px;border-radius:10px;max-width:320px;font-size:16px">⚠️ Punch the air, not the screen or people. Grip the phone tight.</div>
+  <button id="testbuzz">Test vibration</button>
 <script src="link.js"></script>
 <script>
 'use strict';
@@ -34,18 +49,76 @@
 const THRESH = 14;      // m/s², about 1.4 g
 const PEAK_MS = 120;
 const COOLDOWN_MS = 350;
-const big = document.getElementById('big');
-const fill = document.getElementById('fill');
-const statusEl = document.getElementById('status');
+const $ = (id) => document.getElementById(id);
+const big = $('big'), sub = $('sub'), fill = $('fill'), statusEl = $('status');
 let capturing = false, peak = 0, lastPunch = 0, count = 0, live = 0, samples = 0;
+let myScore = 0, joined = false;
 
 let sendFn = () => {};
 const send = (obj) => sendFn(obj);
-const codeIn = document.getElementById('code');
+const codeIn = $('code');
 const hashCode = location.hash.replace('#', '');
 if (PunchLink.LOCAL) codeIn.remove();
 else if (/^\d{4}$/.test(hashCode)) codeIn.value = hashCode;
 
+// ---------- feedback: vibration, sound, screen ----------
+// Vibration needs a tap on the page first (the Start tap). Short buzzes are hard to feel
+// while the arm is moving, so hits use longer, stronger patterns that grow with power.
+// iPhone has no vibration API: the hidden iOS 18 "switch" gives a light tick, and sound + screen do the rest.
+const canVibrate = typeof navigator.vibrate === 'function';
+const hapticLabel = $('haptic');
+function vibrate(pattern) {
+  if (canVibrate) { try { navigator.vibrate(pattern); } catch (e) {} }
+  else { try { hapticLabel.click(); } catch (e) {} }
+}
+let audio = null;
+function tone(freq, dur, { type = 'sine', vol = 0.4, slide = 0, delay = 0 } = {}) {
+  if (!audio) return;
+  const t = audio.currentTime + delay, o = audio.createOscillator(), g = audio.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(20, freq * slide), t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+let flashT = 0;
+function flash(cls, ms) {
+  document.body.classList.remove('hit', 'miss', 'go', 'win');
+  void document.body.offsetWidth; // restart the animation
+  document.body.classList.add(cls);
+  clearTimeout(flashT);
+  if (ms) flashT = setTimeout(() => document.body.classList.remove(cls), ms);
+}
+function show(bigText, subText) { big.textContent = bigText; sub.textContent = subText || ''; }
+function setScore(s) { myScore = s; $('score').innerHTML = 'score <b>' + s + '</b>'; }
+
+const fb = {
+  // The phone felt a punch (before the laptop says hit or miss): a quick tick.
+  punch(p) { vibrate(25); tone(140, 0.08, { vol: 0.3, slide: 0.5 }); },
+  hit(pts, combo, g) {
+    const strength = Math.min(1, g / 4);
+    const pattern = [70 + Math.round(strength * 130)];
+    for (let i = 1; i < Math.min(combo, 5); i++) pattern.push(40, 50); // one extra pulse per combo step
+    vibrate(pattern);
+    tone(180, 0.2, { vol: 0.7, slide: 0.4 }); tone(880 * Math.pow(1.06, Math.min(combo, 10)), 0.18, { type: 'triangle', vol: 0.35, delay: 0.04 });
+    flash('hit', 450);
+    show('+' + pts, combo >= 2 ? combo + ' COMBO!' : g.toFixed(1) + ' g');
+  },
+  miss() {
+    vibrate([30, 60, 30]);
+    tone(160, 0.25, { type: 'sawtooth', vol: 0.2, slide: 0.6 });
+    flash('miss', 350);
+    show('MISS', 'hit your color');
+  },
+  beep(hi) { vibrate(hi ? 300 : 80); tone(hi ? 1320 : 660, hi ? 0.35 : 0.15, { type: 'square', vol: 0.2 }); },
+  end(rank, of) {
+    const won = rank === 1 && of > 1;
+    vibrate(won ? [120, 60, 120, 60, 400] : [200]);
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, i === 3 ? 0.5 : 0.14, { type: 'square', vol: 0.18, delay: i * 0.12 }));
+    flash(won ? 'win' : 'go');
+  },
+};
+
+// ---------- motion ----------
 function onMotion(e) {
   const a = e.acceleration;
   let m;
@@ -65,46 +138,36 @@ function onMotion(e) {
     setTimeout(() => {
       capturing = false;
       count++;
-      big.textContent = Math.round(peak);
       send({ type: 'punch', peak: +peak.toFixed(1) });
-      buzz(peak);
-      document.body.classList.add('hit');
-      setTimeout(() => document.body.classList.remove('hit'), 120);
+      fb.punch(peak);
+      if (!joined) show((peak / 9.81).toFixed(1) + ' g', 'punch');
     }, PEAK_MS);
   }
 }
 
-// Hit feedback. Android: vibrate. iPhone has no vibrate API, so: (1) toggle a hidden iOS 18+
-// "switch" checkbox, which gives a light haptic tick (Safari may only allow it in some cases), and
-// (2) play a short thump sound through Web Audio, unlocked by the Start tap. Plus the red flash.
-const hapticLabel = document.getElementById('haptic');
-let audio = null;
-function thump(peak) {
-  if (!audio) return;
-  const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
-  o.type = 'sine';
-  o.frequency.setValueAtTime(160, t);
-  o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
-  g.gain.setValueAtTime(Math.min(1, 0.3 + peak / 50), t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-  o.connect(g).connect(audio.destination);
-  o.start(t); o.stop(t + 0.16);
-}
-function buzz(peak) {
-  if (navigator.vibrate) { navigator.vibrate(40); return; }
-  try { hapticLabel.click(); } catch (e) {}
-  thump(peak);
-}
-
-// Messages from the laptop: which player this phone is, and its score.
+// ---------- messages from the laptop ----------
+let countdownT = [];
 function onLaptop(m) {
   if (m.type === 'you') {
+    joined = true;
     document.documentElement.style.setProperty('--me', m.color);
-    const who = document.getElementById('who');
-    who.style.display = 'block'; who.textContent = 'Player ' + m.n;
-    document.getElementById('mine').textContent = 'Hit the ' + m.name + ' pads · score ' + m.score;
+    $('who').style.display = 'block'; $('who').textContent = 'Player ' + m.n;
+    setScore(m.score);
+    show('', 'Hit the ' + m.name + ' pads');
   }
-  if (m.type === 'scored') { document.getElementById('mine').textContent = '+' + m.pts + ' · score ' + m.score; buzz(30); }
+  if (m.type === 'scored') { setScore(m.score); fb.hit(m.pts, m.combo || 1, m.g || 2); }
+  if (m.type === 'missed') { setScore(m.score); fb.miss(); }
+  if (m.type === 'round' && m.state === 'countdown') {
+    countdownT.forEach(clearTimeout); setScore(0);
+    [3, 2, 1].forEach((n, i) => countdownT.push(setTimeout(() => { show(String(n), 'get ready'); fb.beep(false); }, i * 1000)));
+  }
+  if (m.type === 'round' && m.state === 'go') { countdownT.forEach(clearTimeout); show('GO!', 'punch your pads'); fb.beep(true); flash('go', 600); }
+  if (m.type === 'round' && m.state === 'end') {
+    setScore(m.score);
+    const place = m.of > 1 ? ['1st', '2nd', '3rd', '4th'][m.rank - 1] + ' of ' + m.of : 'Time!';
+    show(m.of > 1 && m.rank === 1 ? 'WIN!' : place, m.score + ' points · hardest ' + m.best + ' g');
+    fb.end(m.rank, m.of);
+  }
 }
 
 // Live level for the laptop's meter, 15 times a second.
@@ -113,20 +176,22 @@ setInterval(() => {
   if (samples) send({ type: 'level', v: +live.toFixed(1) });
 }, 66);
 
-document.getElementById('go').addEventListener('click', async () => {
+$('testbuzz').addEventListener('click', () => { vibrate([200, 100, 200]); tone(440, 0.2); });
+
+$('go').addEventListener('click', async () => {
   try {
     if (!PunchLink.LOCAL && !/^\d{4}$/.test(codeIn.value)) { statusEl.textContent = 'Type the 4-digit code shown on the laptop.'; return; }
-    if (!navigator.vibrate) { // iPhone: unlock sound and the haptic switch inside this tap
-      try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); thump(10); } catch (e) {}
-      try { hapticLabel.click(); } catch (e) {}
-    }
+    // Unlock sound, vibration and the iPhone haptic switch inside this tap.
+    try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+    vibrate(60); tone(660, 0.12, { vol: 0.25 });
     if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) {
       const r = await DeviceMotionEvent.requestPermission();
       if (r !== 'granted') { statusEl.textContent = 'Motion permission was refused.'; return; }
     }
     window.addEventListener('devicemotion', onMotion);
     try { await navigator.wakeLock.request('screen'); } catch (e) {}
-    document.getElementById('go').remove();
+    $('go').remove();
+    $('testbuzz').style.display = 'inline-block';
     statusEl.textContent = 'Connecting…';
     const code = codeIn && codeIn.isConnected ? codeIn.value : null;
     if (codeIn) codeIn.remove();

@@ -4,7 +4,8 @@
 const CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
 const ROUND_S = 45;
-const HIT_WINDOW_MS = 450; // a punch counts if a fist was on the pad in the last 450 ms
+const HIT_WINDOW_MS = 600; // a punch counts if a fist was on the pad in the last 600 ms
+const REACH = 1.6;         // a fist counts as on the pad within 1.6 pad radii (forgiving)
 const MAX_PLAYERS = 4;
 const COLORS = [
   { color: '#ff5a36', name: 'orange' },
@@ -174,19 +175,26 @@ $('start').addEventListener('click', () => {
   effects = []; shards = []; banner = null;
   renderRoster();
   countdownUntil = performance.now() + 3000; lastBeep = -1;
+  send({ type: 'round', state: 'countdown', ms: 3000 });
   $('center').style.display = 'none';
 });
 
 function padRadius() {
   const n = Math.max(1, active().length);
-  return canvas.width * (n <= 1 ? 0.075 : n === 2 ? 0.068 : 0.06);
+  return canvas.width * (n <= 1 ? 0.085 : n === 2 ? 0.075 : 0.065);
 }
 function newPad(p) {
   const W = canvas.width, H = canvas.height, r = padRadius();
   const others = active().filter((q) => q !== p && q.pad).map((q) => q.pad);
   let best = null;
   for (let i = 0; i < 12; i++) { // upper-middle area, away from other players' pads
-    const c = { x: W * (0.12 + Math.random() * 0.76), y: H * (0.2 + Math.random() * 0.42) };
+    // Put the pad within arm's reach of a tracked person (near their shoulders), so it's always
+    // reachable; with nobody tracked, keep it in the middle of the screen.
+    const b = bodiesNow.length ? bodiesNow[(p.n - 1) % bodiesNow.length] : null;
+    const c = b
+      ? { x: b.cx + (Math.random() * 2 - 1) * b.sw * 1.2, y: b.sy + (Math.random() * 1.1 - 0.7) * b.sw }
+      : { x: W * (0.3 + Math.random() * 0.4), y: H * (0.3 + Math.random() * 0.25) };
+    c.x = Math.max(W * 0.12, Math.min(W * 0.88, c.x)); c.y = Math.max(H * 0.15, Math.min(H * 0.75, c.y));
     const gap = Math.min(Infinity, ...others.map((o) => Math.hypot(o.x - c.x, o.y - c.y)));
     if (!best || gap > best.gap) best = { ...c, gap };
     if (gap > r * 3) break;
@@ -200,7 +208,7 @@ function onPunch(p, peak) {
   lastPeak = peak; lastPeakAt = now; lastPeakColor = p.color;
   if (!playing || !p.pad) { say(`P${p.n} punch ${(peak / 9.81).toFixed(1)} g`); sfx.hit(peak, 0); return; }
   const pad = p.pad;
-  const onPad = wristHist.some((w) => now - w.t < HIT_WINDOW_MS && Math.hypot(w.x - pad.x, w.y - pad.y) < pad.r * 1.25);
+  const onPad = wristHist.some((w) => now - w.t < HIT_WINDOW_MS && Math.hypot(w.x - pad.x, w.y - pad.y) < pad.r * REACH);
   if (onPad) {
     p.combo++; p.bestCombo = Math.max(p.bestCombo, p.combo);
     const mult = 1 + Math.floor(p.combo / 3) * 0.5;
@@ -215,12 +223,13 @@ function onPunch(p, peak) {
     shake = { until: now + 120 + peak * 6, amp: Math.min(28, 4 + peak * 0.6) * DPR() };
     sfx.hit(peak, p.combo);
     if (p.combo >= 2) banner = { p, until: now + 1500 };
-    if (p.pid !== 'kbd') send({ type: 'scored', to: p.pid, pts, score: p.score });
+    if (p.pid !== 'kbd') send({ type: 'scored', to: p.pid, pts, score: p.score, combo: p.combo, g: +(peak / 9.81).toFixed(1) });
     renderRoster();
     newPad(p);
   } else {
     if (p.combo >= 3) say(`P${p.n} combo broken (${p.combo})`); else say(`P${p.n} missed`);
     p.combo = 0; missFlash = { t: now, color: p.color }; sfx.miss();
+    if (p.pid !== 'kbd') send({ type: 'missed', to: p.pid, score: p.score });
   }
 }
 
@@ -237,6 +246,7 @@ function endRound() {
   playing = false;
   const list = active().sort((a, b) => b.score - a.score);
   for (const p of list) p.pad = null;
+  list.forEach((p, i) => { if (p.pid !== 'kbd') send({ type: 'round', state: 'end', to: p.pid, rank: i + 1, of: list.length, score: p.score, hits: p.hits, best: +(p.best / 9.81).toFixed(1) }); });
   sfx.fanfare();
   $('center').style.display = 'flex';
   if (list.length > 1) {
@@ -254,7 +264,7 @@ function endRound() {
   $('start').textContent = 'Play again';
 }
 
-let lastVideoTime = -1, fists = [];
+let lastVideoTime = -1, fists = [], bodiesNow = []; // bodiesNow: {cx, sy, sw} per person
 function loop() {
   const d = DPR();
   const W = (canvas.width = canvas.clientWidth * d);
@@ -278,14 +288,19 @@ function loop() {
     lastVideoTime = video.currentTime;
     fists = [];
     try {
+      bodiesNow = [];
       for (const lm of landmarker.detectForVideo(video, now).landmarks || []) {
-        for (const i of [15, 16]) {
+        const ls = lm[11], rs = lm[12];
+        const lx = W - (ox + ls.x * dw), rx = W - (ox + rs.x * dw);
+        bodiesNow.push({ cx: (lx + rx) / 2, sy: oy + ((ls.y + rs.y) / 2) * dh, sw: Math.max(40, Math.hypot(lx - rx, (ls.y - rs.y) * dh)) });
+        for (const i of [15, 16, 19, 20]) { // wrists and index knuckles
           const p = lm[i];
-          if (p.visibility != null && p.visibility < 0.4) continue;
-          fists.push({ t: now, x: W - (ox + p.x * dw), y: oy + p.y * dh });
+          if (p.visibility != null && p.visibility < 0.3) continue;
+          fists.push({ t: now, x: W - (ox + p.x * dw), y: oy + p.y * dh, k: i > 16 });
         }
       }
     } catch (e) {}
+    bodiesNow.sort((a, b) => a.cx - b.cx);
     wristHist.push(...fists);
   }
   wristHist = wristHist.filter((w) => now - w.t < 1000);
@@ -299,6 +314,7 @@ function loop() {
       bigText(String(left), W / 2, H / 2, 220 * (1.3 - 0.3 * k), '#ffcc33', 1 - k * 0.6);
     } else {
       countdownUntil = 0; playing = true; endAt = now + ROUND_S * 1000; lastTick = -1;
+      send({ type: 'round', state: 'go', seconds: ROUND_S });
       effects.push({ x: W / 2, y: H / 2, t: now, text: 'GO!', big: true });
       for (const p of active()) newPad(p);
     }
@@ -308,7 +324,7 @@ function loop() {
   if (playing) {
     for (const p of active()) {
       const pad = p.pad; if (!pad) continue;
-      const touching = fists.some((w) => Math.hypot(w.x - pad.x, w.y - pad.y) < pad.r * 1.25);
+      const touching = fists.some((w) => Math.hypot(w.x - pad.x, w.y - pad.y) < pad.r * REACH);
       if (touching && !pad.touchSince) pad.touchSince = now;
       if (!touching) pad.touchSince = 0;
       if (pad.touchSince && now - pad.touchSince > 900) { say(`P${p.n}: touching is not punching, hit it!`, 700); pad.touchSince = now; }
@@ -322,7 +338,7 @@ function loop() {
   }
 
   // Fists.
-  for (const w of fists) {
+  for (const w of fists.filter((f) => !f.k)) {
     ctx.beginPath(); ctx.arc(w.x, w.y, 24 * d, 0, Math.PI * 2);
     ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 5 * d; ctx.strokeStyle = '#111'; ctx.stroke();
   }

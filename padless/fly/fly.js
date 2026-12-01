@@ -60,7 +60,7 @@
     sky.addColorStop(0, '#2a6fdb'); sky.addColorStop(1, '#9fd3ff');
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H * 0.45);
     ctx.fillStyle = '#3f8f3a'; ctx.fillRect(0, H * 0.45, W, H * 0.55);
-    groundOff = (groundOff + dt * (playing ? 1.4 : 0.4)) % 1;
+    groundOff = (groundOff + dt * (playing ? 0.9 : 0.3)) % 1;
     ctx.strokeStyle = '#ffffff22'; ctx.lineWidth = 3 * d;
     for (let i = 0; i < 12; i++) {
       const z = 1 - ((i / 12 + groundOff) % 1);
@@ -98,23 +98,27 @@
     plane.wings = !!(wings && wings.span > 2.2);
     if (wings) {
       const tilt = Math.max(-0.7, Math.min(0.7, wings.tilt));
-      plane.bank += (tilt - plane.bank) * Math.min(1, dt * 8);
+      const t2 = Math.abs(tilt) < 0.08 ? 0 : tilt; // small dead zone: level arms fly straight
+      plane.bank += (t2 - plane.bank) * Math.min(1, dt * 6);
       if (playing || cd.active) {
-        plane.x += plane.bank * dt * 1.3;
-        const targetY = 0.5 - Math.max(-1, Math.min(1, wings.lift)) * 0.4;
-        plane.y += (targetY - plane.y) * Math.min(1, dt * 3);
+        plane.x += plane.bank * dt * 1.0;
+        // Arm height sets altitude, gently: a dead zone around shoulder height, and a narrow range
+        // that matches where the rings are, so small arm moves are enough.
+        const lift = Math.abs(wings.lift) < 0.2 ? 0 : wings.lift - Math.sign(wings.lift) * 0.2;
+        const targetY = 0.475 - Math.max(-1, Math.min(1, lift * 1.4)) * 0.25;
+        plane.y += (targetY - plane.y) * Math.min(1, dt * 1.8);
       }
     }
-    if (playing && !plane.wings) plane.y += dt * 0.25; // folded wings: you sink
-    plane.x = Math.max(0.05, Math.min(0.95, plane.x)); plane.y = Math.max(0.1, Math.min(0.9, plane.y));
+    if (playing && !plane.wings) plane.y += dt * 0.1; // folded wings: you sink
+    plane.x = Math.max(0.08, Math.min(0.92, plane.x)); plane.y = Math.max(0.2, Math.min(0.75, plane.y));
 
     // Rings.
     if (playing && now > nextRing) {
       const hard = 1 - Math.max(0, (endAt - now) / (ROUND_S * 1000));
-      rings.push({ x: (Math.random() * 0.8 - 0.4), y: (Math.random() * 0.75 - 0.35), z: 1, gold: Math.random() < 0.2 });
-      nextRing = now + 1700 - hard * 700;
+      rings.push({ x: (Math.random() * 0.7 - 0.35), y: (Math.random() * 0.45 - 0.2), z: 1, gold: Math.random() < 0.2 });
+      nextRing = now + 2600 - hard * 800;
     }
-    const speed = playing ? 0.45 + 0.25 * (1 - Math.max(0, (endAt - now) / (ROUND_S * 1000))) : 0.3;
+    const speed = playing ? 0.28 + 0.12 * (1 - Math.max(0, (endAt - now) / (ROUND_S * 1000))) : 0.3;
     rings.sort((a, b) => b.z - a.z);
     const planeSX = plane.x * W, planeSY = plane.y * H;
     for (const r of rings) {
@@ -123,7 +127,7 @@
       const R = 42 * p.s * d;
       if (r.z <= 0.05 && !r.done) {
         r.done = true;
-        if (Math.hypot(p.x - planeSX, p.y - planeSY) < R * 1.1) {
+        if (Math.hypot(p.x - planeSX, p.y - planeSY) < R * 1.5) {
           streak++; bestStreak = Math.max(bestStreak, streak);
           const pts = r.gold ? 3 : 1; score += pts;
           effects.push({ x: p.x, y: p.y, t: now, text: r.gold ? '+3 GOLD' : '+1' });
@@ -136,6 +140,13 @@
       }
     }
     rings = rings.filter((r) => r.z > 0.02);
+    // Guide: a dashed circle where the next ring will pass, so you know where to steer.
+    const next = rings.filter((r) => !r.done).sort((a, b) => a.z - b.z)[0];
+    if (playing && next && next.z < 0.8) {
+      const g = project(next.x, next.y, 0.05, W, H);
+      ctx.save(); ctx.setLineDash([12 * d, 10 * d]); ctx.lineWidth = 4 * d; ctx.strokeStyle = next.gold ? '#ffcc33aa' : '#ffffffaa';
+      ctx.beginPath(); ctx.arc(g.x, g.y, 42 * g.s * d * 0.6, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
 
     // The plane.
     ctx.save(); ctx.translate(planeSX, planeSY); ctx.rotate(plane.bank);
