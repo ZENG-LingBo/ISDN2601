@@ -265,7 +265,7 @@ def st3():
 if __name__ == "__main__":
     write("hero.svg", hero())
     for n, fn in (("s-phone", s_phone), ("s-camera", s_camera), ("s-earbuds", s_earbuds), ("s-watch", s_watch),
-                  ("g-boxing", lambda: tile(g_boxing)), ("g-flying", lambda: tile(g_flying)), ("g-keeper", lambda: tile(g_keeper)),
+                  ("g-boxing", g_boxing), ("g-flying", g_flying), ("g-keeper", g_keeper),
                   ("story-1", st1), ("story-2", st2), ("story-3", st3)):
         write(n + ".svg", fn())
     print("written to", os.path.abspath(OUT))

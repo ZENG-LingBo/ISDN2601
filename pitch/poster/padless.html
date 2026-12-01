@@ -48,9 +48,13 @@ img { display: block; }
 .brand-row { display: flex; align-items: baseline; gap: 6mm; }
 .brand { font-family: var(--cond); font-size: 50pt; font-weight: 800; line-height: 1; background: var(--purple); color: var(--yellow); padding: 1.2mm 5mm 1.6mm; border-radius: 3mm; letter-spacing: 1pt; }
 .course { font-family: var(--cond); font-size: 26pt; font-weight: 700; }
-.top-grid { display: grid; grid-template-columns: 1fr 268mm; column-gap: 4mm; align-items: center; margin-top: 4mm; }
-h1 { font-family: var(--cond); font-size: 124pt; font-weight: 800; line-height: 0.84; letter-spacing: -1pt; margin-left: -2mm; }
-.sub { font-family: var(--cond); font-size: 33pt; font-weight: 700; line-height: 1.08; margin-top: 6mm; }
+.top-grid { display: grid; grid-template-columns: 1fr 205mm 104mm; column-gap: 6mm; align-items: center; }
+.qr-panel { background: var(--purple); color: var(--white); border: var(--bw) solid var(--ink); border-radius: 5mm; padding: 4mm 5mm 4.5mm; text-align: center; }
+.qr-head { font-family: var(--cond); font-size: 40pt; font-weight: 800; line-height: 1; color: var(--yellow); margin-bottom: 3mm; }
+.qr-url { font-family: var(--cond); font-size: 25pt; font-weight: 800; line-height: 1; color: var(--yellow); margin-top: 3mm; }
+.qr-games { font-size: 17pt; margin-top: 1.5mm; }
+h1 { font-family: var(--cond); font-size: 112pt; font-weight: 800; line-height: 0.84; letter-spacing: -1pt; margin: 5mm 0 0 -2mm; }
+.sub { font-family: var(--cond); font-size: 30pt; font-weight: 700; line-height: 1.08; margin-top: 6mm; }
 .hero img { width: 100%; height: auto; }
 
 /* 2. problem + HMW */
@@ -63,7 +67,7 @@ h1 { font-family: var(--cond); font-size: 124pt; font-weight: 800; line-height: 
 .cite { font-size: 15pt; opacity: 0.85; margin-top: 1.5mm; }
 .hmw-box { margin-top: 5mm; background: var(--yellow); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 5mm; padding: 4mm 9mm 5mm; }
 .hmw-label { font-family: var(--cond); font-size: 30pt; font-weight: 800; color: var(--purple); line-height: 1; margin-bottom: 1.5mm; }
-.hmw { font-family: var(--cond); font-size: 47pt; font-weight: 800; line-height: 0.98; text-wrap: balance; }
+.hmw { font-family: var(--cond); font-size: 52pt; font-weight: 800; line-height: 0.98; text-wrap: balance; }
 
 /* 3. sensors + games */
 .light { padding-top: 6mm; padding-bottom: 5mm; }
@@ -74,7 +78,7 @@ h1 { font-family: var(--cond); font-size: 124pt; font-weight: 800; line-height: 
 .sensor span { font-size: 19pt; line-height: 1.15; display: block; margin-top: 1mm; }
 .sensor .tag { display: inline-block; margin: 1.5mm 0 0; vertical-align: 0; }
 .games { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 7mm; }
-.game img { width: 100%; aspect-ratio: 420 / 184; object-fit: cover; border: var(--bw) solid var(--ink); border-radius: 4mm; }
+.game img { width: 100%; aspect-ratio: 420 / 250; object-fit: cover; object-position: center 70%; border: var(--bw) solid var(--ink); border-radius: 4mm; }
 .game.live img { border-width: 1.8mm; }
 .game figcaption { margin-top: 2.5mm; font-size: 21pt; line-height: 1.2; }
 .game figcaption b { font-family: var(--cond); font-size: 32pt; font-weight: 800; line-height: 1; display: block; margin-bottom: 0.5mm; }
@@ -91,8 +95,8 @@ h1 { font-family: var(--cond); font-size: 124pt; font-weight: 800; line-height: 
 /* 5. AI */
 .ai-band { padding-top: 3mm; padding-bottom: 3mm; flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .flow { display: grid; grid-template-columns: 1fr 9mm 1fr 9mm 1fr 9mm 1.35fr 9mm 1fr; align-items: stretch; }
-.box { border: var(--bw) solid var(--ink); border-radius: 4mm; padding: 2.5mm 4mm 3mm; font-size: 19pt; line-height: 1.2; }
-.box b { font-family: var(--cond); font-size: 27pt; font-weight: 800; line-height: 1; display: block; margin-bottom: 1mm; }
+.box { border: var(--bw) solid var(--ink); border-radius: 4mm; padding: 3mm 4.5mm 4mm; font-size: 22pt; line-height: 1.2; }
+.box b { font-family: var(--cond); font-size: 31pt; font-weight: 800; line-height: 1; display: block; margin-bottom: 1mm; }
 .box.ai { background: var(--yellow); }
 .box.code { background: var(--purple); color: var(--white); }
 .box.code b { color: var(--yellow); }
@@ -100,7 +104,13 @@ h1 { font-family: var(--cond); font-size: 124pt; font-weight: 800; line-height: 
 .not { margin-top: 3.5mm; font-size: 21pt; }
 .not b { font-family: var(--cond); font-size: 28pt; font-weight: 800; margin-right: 2mm; }
 
-/* 6. footer */
+/* 6. how to play strip */
+.steps { background: var(--purple); color: var(--white); padding-top: 9mm; padding-bottom: 9mm; display: flex; align-items: center; gap: 8mm; }
+.steps-head { font-family: var(--cond); font-size: 36pt; font-weight: 800; color: var(--yellow); white-space: nowrap; }
+.steps ol { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 6mm; font-size: 22pt; line-height: 1.15; }
+.steps li { display: flex; align-items: center; gap: 3mm; }
+.steps .n { flex: none; display: inline-grid; place-items: center; width: 11mm; height: 11mm; border-radius: 50%; background: var(--yellow); color: var(--ink); font-family: var(--cond); font-weight: 800; font-size: 24pt; }
+/* old footer (unused) */
 .foot { background: var(--purple); color: var(--white); padding-top: 5mm; padding-bottom: 5mm; display: grid; grid-template-columns: 1fr 94mm; column-gap: 8mm; align-items: center; }
 .play { font-family: var(--cond); font-size: 64pt; font-weight: 800; line-height: 0.95; }
 .play span { color: var(--yellow); }
@@ -117,13 +127,19 @@ h1 { font-family: var(--cond); font-size: 124pt; font-weight: 800; line-height: 
 
   <!-- 1. Hook -->
   <header class="band top">
-    <div class="brand-row"><span class="brand">PADLESS</span><span class="course">ISDN 1001 · Leisure, Entertainment and Culture in 2030</span></div>
     <div class="top-grid">
       <div>
+        <div class="brand-row"><span class="brand">PADLESS</span></div>
         <h1>Your phone is the controller.</h1>
         <p class="sub">A game platform for 2030 that plays with the sensors you already carry. No joystick. No gamepad.</p>
       </div>
       <figure class="hero"><img src="assets/padless/hero.svg" alt="Mandy punches toward a laptop with her phone in her hand, and a pad on the screen bursts. Kai cheers. An old controller sleeps on the floor."></figure>
+      <div class="qr-panel">
+        <p class="qr-head">Scan to play</p>
+        <div class="qr"><img src="assets/padless/qr-imu.svg" alt="QR code to isdn1001.lbzeng.com/play"></div>
+        <p class="qr-url">isdn1001.lbzeng.com/play</p>
+        <p class="qr-games">Box · Fly · Save the shot</p>
+      </div>
     </div>
   </header>
 
@@ -190,17 +206,13 @@ h1 { font-family: var(--cond); font-size: 124pt; font-weight: 800; line-height: 
   </section>
 
   <!-- 6. Try it -->
-  <footer class="band foot">
-    <div>
-      <p class="play">Play now: <span>isdn1001.lbzeng.com/play</span></p>
-      <ol class="how">
-        <li><span class="n">1</span>Laptop: open the link and allow the camera.</li>
-        <li><span class="n">2</span>Phone: scan the code on the laptop screen.</li>
-        <li><span class="n">3</span>Pick a game: box, fly or save the shot.</li>
-      </ol>
-      <p class="scan">Scan this code to open the demo →</p>
-    </div>
-    <div class="qr"><img src="assets/padless/qr-imu.svg" alt="QR code to isdn1001.lbzeng.com/play"></div>
+  <footer class="band steps">
+    <p class="steps-head">How to play</p>
+    <ol>
+      <li><span class="n">1</span>Laptop: open the link and allow the camera.</li>
+      <li><span class="n">2</span>Phone: scan the code on the laptop screen.</li>
+      <li><span class="n">3</span>Pick a game: box, fly or save the shot.</li>
+    </ol>
   </footer>
 
 </main>
