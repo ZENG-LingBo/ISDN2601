@@ -27,7 +27,7 @@
 
   --m: 24mm;      /* side margin */
   --g: 11mm;      /* gutter */
-  --sec: 4mm;    /* space between rows */
+  --sec: 2.6mm;    /* space between rows */
 
   --arrow-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 8h18M13 2l7 6-7 6' fill='none' stroke='%23B3470E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
@@ -81,14 +81,16 @@ h1 {
   grid-column: 8 / 13;
   background: var(--night-2);
   border-radius: 6mm;
-  padding: 0.6mm 8mm;
+  padding: 0.6mm 8mm 3mm;
 }
 .age { padding: 3.2mm 0; }
 .age + .age { border-top: 0.6mm solid #3A4856; }
 .age-label { font-weight: 700; color: var(--accent-light); margin-right: 1mm; }
+.persona-note { font-size: 17pt; line-height: 1.25; color: #C4CDD5; margin-top: 1.5mm; }
+.low-tag { display: inline-block; font-size: 15pt; font-weight: 700; background: var(--accent); color: #F1EDE4; padding: 0.3mm 2mm; border-radius: 3mm; margin: 0 1.5mm 0 1.5mm; vertical-align: 2pt; }
 .age-text { font-size: 24pt; line-height: 1.22; color: var(--cream); }
 /* 2. stat and survey */
-.row.pb { grid-template-columns: 158mm 1fr; }
+.row.pb { grid-template-columns: 192mm 1fr; }
 .stat { grid-column: 1; align-self: center; }
 .stat-kind, .survey-kind { font-size: 20pt; font-weight: 700; line-height: 1.2; color: var(--body); margin-bottom: 2mm; }
 .stat-num { font-size: 84pt; font-weight: 700; line-height: 0.95; letter-spacing: -2.5pt; color: var(--accent); }
@@ -103,12 +105,12 @@ h1 {
   padding: 3mm 6mm 3mm;
 }
 .survey-head { font-size: 24pt; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: 1.5mm; }
-.survey li { font-size: 22pt; line-height: 1.22; padding: 0.6mm 0 0.6mm 6mm; position: relative; }
+.survey li { font-size: 24pt; line-height: 1.22; padding: 0.6mm 0 0.6mm 6mm; position: relative; }
 .survey li::before { content: ''; position: absolute; left: 0; top: 3.2mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--accent); }
-.survey q { quotes: '“' '”'; font-weight: 700; color: var(--accent); }
+.survey q { quotes: '“' '”'; font-weight: 700; color: var(--accent); white-space: nowrap; }
 
 /* ---------- body rows ---------- */
-.main { flex: 1; padding: 2mm var(--m) 1mm; display: flex; flex-direction: column; }
+.main { flex: 1; padding: 2mm var(--m) 4mm; display: flex; flex-direction: column; justify-content: space-between; }
 .row { margin-top: var(--sec); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: start; }
 .h {
   font-size: 32pt;
@@ -124,18 +126,19 @@ h1 {
 
 
 /* 3. reframe, problem statement, how might we */
-.reframe-col { grid-column: 1 / 5; }
-.ps-col { grid-column: 5 / 13; }
-.reframe { font-size: 26pt; font-weight: 500; line-height: 1.22; color: var(--ink); }
-.ps { color: var(--body); }
+.reframe-col { grid-column: 10 / 13; grid-row: 1; }
+.ps-col { grid-column: 1 / 10; grid-row: 1; }
+.reframe { font-size: 23pt; font-weight: 500; line-height: 1.22; color: var(--ink); }
+.ps { color: var(--ink); font-size: 23pt; }
+.insight-label { margin-top: 3mm; }
 .hmw-box {
   grid-column: 1 / 13;
-  margin-top: 4.5mm;
+  margin-top: 2.5mm;
   border-left: 2.6mm solid var(--accent);
   padding: 0.5mm 0 1mm 8mm;
 }
 .hmw-label { font-size: 28pt; font-weight: 700; color: var(--accent); line-height: 1.1; margin-bottom: 2mm; }
-.hmw { font-size: 46pt; font-weight: 700; line-height: 1.1; letter-spacing: -1pt; color: var(--ink); }
+.hmw { font-size: 38pt; font-weight: 700; line-height: 1.1; letter-spacing: -1pt; color: var(--ink); }
 
 /* 4. Freeze */
 .shot { grid-column: 1; border-radius: 3mm; overflow: hidden; line-height: 0; background: var(--night); }
@@ -144,7 +147,7 @@ h1 {
 .games li { padding: 2.6mm 0; border-bottom: 0.4mm solid var(--line); }
 .games li:first-child { padding-top: 0; }
 .games b { color: var(--accent); }
-.then { font-weight: 700; margin-top: 4mm; }
+.then { font-weight: 700; font-size: 28pt; line-height: 1.15; margin-top: 4mm; padding: 1.5mm 0 1.5mm 5mm; border-left: 2.6mm solid var(--accent); }
 .facts { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 5mm; }
 .chip { background: var(--cream); border: 0.4mm solid var(--line); border-radius: 20mm; padding: 1mm 4mm; font-size: 20pt; line-height: 1.2; }
 
@@ -168,7 +171,7 @@ h1 {
 .not .label { margin: 0; white-space: nowrap; }
 
 /* 6. redesign */
-.change li { padding: 1.8mm 0; border-bottom: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
+.change li { padding: 2.2mm 0; border-bottom: 0.4mm solid var(--line); font-size: 22pt; line-height: 1.22; }
 .change li:first-child { border-top: 0.4mm solid var(--line); }
 .change b { color: var(--accent); margin-right: 1.5mm; }
 .change .new { font-weight: 500; color: var(--ink); }
@@ -176,7 +179,7 @@ h1 {
 
 /* 7. storyboard */
 .rs { grid-template-columns: 192mm 1fr; }
-.fz { grid-template-columns: 220mm 1fr; }
+.fz { grid-template-columns: 192mm 1fr; }
 .redesign { grid-column: 1; }
 .story { grid-column: 2; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm 7mm; }
@@ -209,8 +212,10 @@ h1 {
 .fail-grid li:nth-child(n+4) { border-bottom: 0.4mm solid var(--line); }
 .fail-grid .n { color: var(--accent); font-weight: 700; }
 .fail-grid .new { font-weight: 700; color: var(--ink); }
-.risks { margin-top: 2.5mm; display: flex; gap: 4mm; align-items: baseline; font-size: 20pt; line-height: 1.22; }
-.risks .label { font-size: 20pt; margin: 0; white-space: nowrap; }
+.fail-grid li > span:last-child, .stat-text, .cap, .then, .survey li, .reframe, .hmw { text-wrap: balance; }
+.step p { text-wrap: pretty; }
+.risks { margin-top: 2.5mm; display: flex; gap: 5mm; align-items: baseline; font-size: 20pt; line-height: 1.22; }
+.risks .label { margin: 0; white-space: nowrap; }
 .risks .new { font-weight: 700; }
 .risks .sep { color: var(--accent); font-weight: 700; margin: 0 1.5mm; }
 
@@ -223,7 +228,7 @@ h1 {
   justify-content: space-between;
   align-items: baseline;
 }
-.play { font-size: 36pt; font-weight: 700; line-height: 1.1; }
+.play { font-size: 42pt; font-weight: 700; line-height: 1.1; letter-spacing: -0.5pt; }
 .play span { color: var(--accent-light); }
 .req { font-size: 24pt; color: var(--mist); }
 </style>
@@ -244,11 +249,12 @@ h1 {
           <p class="age-text"><span class="age-label">Mandy at 8</span> Plays red light, green light in the playground every break.</p>
         </div>
         <div class="age">
-          <p class="age-text"><span class="age-label">Mandy at 15</span> Plays basketball 3 times a week. School sets the time, the team, the court and the coach.</p>
+          <p class="age-text"><span class="age-label">Mandy at 15</span> Plays basketball 3 times a week. School sets the time, team, court and coach.</p>
         </div>
         <div class="age">
-          <p class="age-text"><span class="age-label">Mandy at 20</span> Sits with her friends most evenings. Everyone is on their phone.</p>
+          <p class="age-text"><span class="age-label">Mandy at 20</span><span class="low-tag">Low point</span> Sits with her friends most evenings. Everyone is on their phone.</p>
         </div>
+        <p class="persona-note">Mandy is a persona built from published research.</p>
       </div>
     </div>
   </header>
@@ -259,15 +265,14 @@ h1 {
     <section class="row pb">
       <div class="stat">
         <p class="stat-num">53.8%</p>
-        <p class="stat-text">of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason (LCSD, 2023).</p>
+        <p class="stat-text">of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason for adults (LCSD, 2023). My 5&nbsp;pilot answers had the time, but no game.</p>
       </div>
       <div class="survey">
-        <p class="survey-head">First survey answer (friend group, 29 Nov)</p>
+        <p class="survey-head">Pilot survey (5 friends, 29–30 Nov)</p>
         <ul>
-          <li>Was with 3 or more friends with 10 free minutes: 1 or 2 times last week.</li>
+          <li>Had 10 free minutes with 3 or more friends: about 1 or 2 times last week.</li>
           <li>Mostly talked and ate.</li>
           <li>What stopped a game: <q>No equipment or space</q>, <q>Feels awkward</q>, <q>Nobody suggests it</q>.</li>
-          <li>Played red light, green light as a child, and would play a 2-minute laptop game with friends in hall.</li>
         </ul>
       </div>
     </section>
@@ -276,15 +281,15 @@ h1 {
     <section class="row">
       <div class="reframe-col">
         <p class="label">Reframe</p>
-        <p class="reframe">From “find a time when everyone’s free” to “use the time friends already share.”</p>
+        <p class="reframe">From “find a time when everyone’s free” to “start a game in the time friends already share.”</p>
       </div>
       <div class="ps-col">
         <p class="label">Problem statement</p>
-        <p class="ps">University friends already spend short breaks together, in hall, after a group meeting or waiting for food. In those moments, they often reach for their phones. Most games they know need people to organise, rules to learn or equipment to buy. Many also risk injury.</p>
+        <p class="ps">Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, and equipment or a court. Some games cause injuries. And nobody wants to look bad. So nobody suggests one, and they reach for their phones. <b>Insight:</b> They don’t lack time together. They lack a game that starts easily, where nobody is singled out.</p>
       </div>
       <div class="hmw-box">
         <p class="hmw-label">How might we</p>
-        <p class="hmw">turn shared free minutes into play for university friend groups in order to help them laugh and move together more often?</p>
+        <p class="hmw">make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?</p>
       </div>
     </section>
 
@@ -322,7 +327,7 @@ h1 {
         <div class="flow ai-cols" role="img" aria-label="Flow from left to right. The camera picture goes into the AI model. The AI model gives body points. Normal code checks the rules. Players see and hear the result.">
           <div class="step s-io">
             <p class="step-k">In</p>
-            <p>The camera picture, 480 × 270 pixels, many times a second. It stays on the laptop.</p>
+            <p>The camera picture, 480&nbsp;×&nbsp;270 pixels, many times a second. It stays on the laptop.</p>
           </div>
           <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#16202A"/></svg></div>
           <div class="step s-ai">
@@ -336,19 +341,19 @@ h1 {
           </div>
           <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#16202A"/></svg></div>
           <div class="step s-code">
-            <p class="step-k">Rules (normal code, not AI)</p>
+            <p class="step-k">Rules</p>
             <ul>
               <li>Is the outline filled?</li>
               <li>Are hands above heads?</li>
               <li>Does each pose match?</li>
               <li>Who moved during the freeze?</li>
-              <li>Is anyone rushing?</li>
+              <li>Is anyone moving too fast?</li>
             </ul>
           </div>
           <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#16202A"/></svg></div>
           <div class="step s-io">
             <p class="step-k">Players see and hear</p>
-            <p>Name tags, the team score, and a voice tip, such as “P3 moved”.</p>
+            <p>Name tags, the team score, and a voice tip, such as “Someone moved.”</p>
           </div>
         </div>
         <div class="not">
@@ -361,12 +366,12 @@ h1 {
     <!-- 6. Redesign and 7. Storyboard -->
     <section class="row rs">
       <div class="redesign">
-        <h2 class="h">An adaptive redesign of two ideas that already work</h2>
-        <p class="change-head">We change ___ to ___</p>
+        <h2 class="h">Adaptive redesign</h2>
+        <p class="change-head">From red light, green light and console games:</p>
         <ul class="change">
           <li><b>The caller</b>one child watches and doesn’t play <span class="to"></span><span class="new">the laptop calls, so everyone plays.</span></li>
           <li><b>The judge</b>players argue about who moved <span class="to"></span><span class="new">the camera measures it the same way for everyone.</span></li>
-          <li><b>The hardware</b>a console with a hand-held remote or a depth camera <span class="to"></span><span class="new">a laptop webcam, in a browser, with nothing to install.</span></li>
+          <li><b>The hardware</b>a console with a handheld remote or a depth camera <span class="to"></span><span class="new">a laptop webcam, in a browser, with nothing to install.</span></li>
           <li><b>Losing</b>caught players are out <span class="to"></span><span class="new">the team loses points, and nobody sits out.</span></li>
           <li><b>The place</b>a playground or a living room <span class="to"></span><span class="new">any room with 2 to 4 metres of floor.</span></li>
         </ul>
@@ -374,14 +379,14 @@ h1 {
       <div class="story">
         <h2 class="h">Hong Kong, 2030: how a Tuesday night in hall could look</h2>
         <div class="board">
-          <figure class="panel"><img src="assets/storyboard-1.svg" alt="Four friends sit on a sofa in the common room at 9 pm, each looking at a phone."><figcaption class="cap"><span class="num">1</span><span class="sh">Wide shot, common room, 9 pm.</span> <em>Nobody talks.</em></figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-2.svg" alt="Kai opens Freeze on the common-room screen."><figcaption class="cap"><span class="num">2</span><span class="sh">Close-up.</span> <em>“One round?”</em></figcaption></figure>
+          <figure class="panel"><img src="assets/storyboard-1.svg" alt="Four friends sit on a sofa in the common room at 9 pm, each looking at a phone."><figcaption class="cap"><span class="num">1</span><span class="sh">Wide shot, common room, 9&nbsp;pm.</span> Nobody talks.</figcaption></figure>
+          <figure class="panel"><img src="assets/storyboard-2.svg" alt="Kai starts Freeze on the common-room screen."><figcaption class="cap"><span class="num">2</span><span class="sh">Close-up.</span> <em>“One round?”</em></figcaption></figure>
           <figure class="panel"><img src="assets/storyboard-3.svg" alt="Name tags appear over every head, Mandy’s too."><figcaption class="cap"><span class="num">3</span><span class="sh">Medium shot.</span> <em>“It sees me.”</em></figcaption></figure>
           <figure class="panel"><img src="assets/storyboard-4.svg" alt="A wall shape appears on the screen, and everyone steps in to fill it."><figcaption class="cap"><span class="num">4</span><span class="sh">Wide shot.</span> <em>“Fill the shape!”</em></figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-5.svg" alt="Mandy wobbles on one foot during the freeze, and her friends laugh."><figcaption class="cap"><span class="num">5</span><span class="sh">Close-up.</span> “Freeze!” Mandy wobbles on one foot. Everyone laughs.</figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-6.svg" alt="The screen shows a team score of 82, and the voice says P3 moved."><figcaption class="cap"><span class="num">6</span><span class="sh">Screen.</span> <em>“Again!”</em></figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-7.svg" alt="Two friends from next door join halfway, and the phones lie on the sofa."><figcaption class="cap"><span class="num">7</span><span class="sh">Wide shot.</span> Two friends from next door join halfway. Phones lie on the sofa.</figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-8.svg" alt="Three small scenes of friends who could play Freeze on screens in a hall, a library and a canteen."><figcaption class="cap"><span class="num">8</span><span class="sh">Montage.</span> <em>Play could start wherever friends already are.</em></figcaption></figure>
+          <figure class="panel"><img src="assets/storyboard-5.svg" alt="Mandy wobbles on one foot during the freeze, and her friends laugh."><figcaption class="cap"><span class="num">5</span><span class="sh">Close-up.</span> <em>“Freeze!”</em> Mandy wobbles on one foot. She laughs hardest.</figcaption></figure>
+          <figure class="panel"><img src="assets/storyboard-6.svg" alt="The screen shows a team score of 82, and the voice says someone moved."><figcaption class="cap"><span class="num">6</span><span class="sh">Screen.</span> <em>“Someone moved.”</em> Mandy: <em>“Again!”</em></figcaption></figure>
+          <figure class="panel"><img src="assets/storyboard-7.svg" alt="Neighbours join halfway, and the phones lie on the sofa."><figcaption class="cap"><span class="num">7</span><span class="sh">Wide shot.</span> Neighbours join halfway. Phones lie on the sofa.</figcaption></figure>
+          <figure class="panel"><img src="assets/storyboard-8.svg" alt="Three small scenes of friends who could play Freeze on screens in a hall, a library and a canteen."><figcaption class="cap"><span class="num">8</span><span class="sh">Montage.</span> Next Tuesday, Mandy asks first. By 2030, any screen with a camera could run it.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -392,14 +397,14 @@ h1 {
       <div class="failed">
         <h2 class="h">What failed, and what changed</h2>
         <ol class="fail-grid">
-          <li><span class="n">1</span><span>Topic 1, Minibus, planned games but didn’t start them <span class="to"></span><span class="new">a new topic</span></span></li>
+          <li><span class="n">1</span><span>My first topic, Minibus, planned games but didn’t start them <span class="to"></span><span class="new">a new topic</span></span></li>
           <li><span class="n">2</span><span>Version 1 compared each picture with an empty-room photo and kept pausing <span class="to"></span><span class="new">an AI pose model</span></span></li>
           <li><span class="n">3</span><span>Version 1 had only one game <span class="to"></span><span class="new">three games and a mix</span></span></li>
           <li><span class="n">4</span><span>Name tags swapped when players passed each other <span class="to"></span><span class="new">Freeze predicts where each player goes</span></span></li>
           <li><span class="n">5</span><span>Two poses failed <span class="to"></span><span class="new">5 poses the camera reads well</span></span></li>
           <li><span class="n">6</span><span>Raised hands restarted the game by accident <span class="to"></span><span class="new">hands down, then up again for 2 seconds</span></span></li>
         </ol>
-        <p class="risks"><span class="label">Risks</span><span>a camera in a shared room <span class="to"></span><span class="new">nothing is recorded, and the picture stays on the laptop</span><span class="sep">·</span>shy players <span class="to"></span><span class="new">one team score, and nobody is ranked.</span></span></p>
+        <p class="risks"><span class="label">Risks</span><span>a camera in a shared room <span class="to"></span><span class="new">the picture stays on the laptop and nothing is recorded</span><span class="sep">·</span>shy players <span class="to"></span><span class="new">one team score, and nobody is ranked.</span></span></p>
       </div>
     </section>
 

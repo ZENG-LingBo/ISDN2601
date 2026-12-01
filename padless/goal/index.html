@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padless: Goalkeeper</title>
+<link rel="stylesheet" href="../game.css">
+</head>
+<body>
+<div id="stage">
+  <video id="video" playsinline muted style="display:none"></video>
+  <canvas id="canvas"></canvas>
+  <div id="hud">
+    <div>Saves <span id="score">0</span></div>
+    <div>Shot <span id="shot">0</span>/10</div>
+  </div>
+  <div id="msg"></div>
+  <div id="center">
+    <h1>Goalkeeper</h1>
+    <p>You're in goal. Ten shots are coming at you. <b>Get your hands to the ball</b>:
+       reach, jump, or dive. Shots get faster.</p>
+    <p id="loadState">Loading body tracking…</p>
+    <button id="start" disabled>Start 10 shots</button>
+  </div>
+  <a class="back" href="../">← All games</a>
+</div>
+<script src="../common.js"></script>
+<script src="goal.js"></script>
+</body>
+</html>

@@ -9,6 +9,12 @@ Theme: Leisure, Entertainment and Culture in 2030 · 2-minute live pitch
 
 The pitch covers the problem and background study only. It doesn't pitch a solution.
 
+**Final presentation (30 Nov) version.** The final deck sharpens both after review against the Week 11 and 12 briefings. The drafts and the rule check are in [`research/sport-background.md`](research/sport-background.md), section 6.
+
+- **Problem statement:** Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, and equipment or a court. Some games cause injuries. And nobody wants to look bad. So nobody suggests one, and they reach for their phones.
+- **Insight:** They don't lack time together. They lack a game that starts easily, where nobody is singled out.
+- **HMW:** How might we make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?
+
 This is the second topic. The professor turned down the first one (friend groups whose plans never happen), and asked for a new activity or game that is easy to gather people for, easy to learn, needs no expensive equipment and has a low risk of injury. The first topic's files are kept below as a record.
 
 ## The pitch

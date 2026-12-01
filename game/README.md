@@ -32,7 +32,7 @@ Freeze uses a laptop, not a phone, because a laptop camera on a table can see a 
 2. Put the laptop on a table and stand back: about 2 metres for 1 or 2 players, about 3 metres for 3 to 5, and 3 to 4 metres for 6. Each player gets a name tag, P1, P2 and so on, and the screen shows how many players Freeze can see. Freeze can follow up to 6 players.
 3. Pick a game. Then choose **Start the game**, or have everyone raise both hands for a second.
 4. **Get in place:** you have 5 seconds to stand back. Freeze counts the players at the end and plans the rounds for that many.
-5. Each round: do what the screen says, then **Freeze!** Hold still for 3 seconds. Then see your points. The host's voice says what went wrong, for example "P2 didn't have the pose" or "1 hand too many". The same note shows on the result card.
+5. Each round: do what the screen says, then **Freeze!** Hold still for 3 seconds. Then see your points. The host's voice says what went wrong, for example "One pose missing." or "1 hand too many". It never names a player. The same note shows on the result card.
 
 More than 6 of you? Freeze can follow 6 players at a time, so swap players between games. After a game, wait a few seconds, then everyone can raise both hands for 2 seconds to play again. The wait means a group cheering with both arms up doesn't start a new game by accident.
 
