@@ -1,0 +1,339 @@
+<title>Padless Teleprompter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: fixed timing bar on top, one scrolling column of slide cues, big controls pinned to the bottom. Dark stage look, committed on purpose. */
+:root{
+  --bg:#0d1116; --panel:#151b22; --line:#26303b; --fg:#eef3f7; --dim:#7d8a97; --faint:#3a4651;
+  --ice:#7fd4ff; --ok:#5fd38d; --warn:#ffc34d; --bad:#ff6b6b;
+  --f-text:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --fs:34px;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-text);overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.app{display:flex;flex-direction:column;height:100%}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+button:active{transform:translateY(1px)}
+
+/* top bar */
+.top{background:var(--panel);border-bottom:1px solid var(--line);padding-block:10px 10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:auto 1fr auto;gap:6px 18px;align-items:center}
+.clock{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:44px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.clock small{font-size:18px;color:var(--dim);font-weight:500;margin-left:6px}
+.mid{min-width:0;display:flex;flex-direction:column;gap:6px}
+.now{font-size:15px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now b{color:var(--fg)}
+.pill{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:20px;font-weight:600;padding:8px 14px;border-radius:999px;border:2px solid currentColor;white-space:nowrap;text-align:center;min-width:9.5em}
+.pill.ok{color:var(--ok)} .pill.warn{color:var(--warn)} .pill.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)} .pill.idle{color:var(--dim)}
+.tl{position:relative;height:14px;display:flex;gap:2px;border-radius:4px;overflow:visible}
+.tl i{display:block;height:100%;background:var(--faint);border-radius:2px;position:relative;cursor:pointer}
+.tl i.done{background:color-mix(in srgb,var(--ice) 45%,var(--faint))}
+.tl i.cur{background:var(--ice)}
+.tl i.demo{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.12) 4px 8px)}
+.tl .mark{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--fg);border-radius:2px;pointer-events:none}
+.tl .limit{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--bad);right:0}
+.sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--dim);font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.sub b{color:var(--fg);font-weight:600}
+
+/* script */
+.stage{position:relative;flex:1;overflow-y:auto;scroll-behavior:smooth;padding-block:24px 50vh;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stage.mirror{transform:scaleX(-1)}
+.col{max-width:30em;margin:0 auto;display:flex;flex-direction:column;gap:28px;font-size:var(--fs)}
+.cue{opacity:.32;transition:opacity .25s;min-width:0}
+.cue.cur{opacity:1}
+.cue.past{opacity:.2}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:16px;color:var(--dim);margin-bottom:8px;font-family:var(--f-num)}
+.head .num{color:var(--ice);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.head .ttl{font-family:var(--f-text);color:var(--fg);font-size:18px;font-weight:700;flex:1 1 12em;min-width:0}
+.head .tgt{font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--faint);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.bar span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s linear}
+.bar.warn span{background:var(--warn)} .bar.bad span{background:var(--bad)}
+.txt{line-height:1.45;overflow-wrap:break-word}
+.txt .dir{color:var(--dim);font-style:italic;font-size:.82em}
+.txt w{transition:color .3s}
+.guide .cur .txt w.past{color:color-mix(in srgb,var(--fg) 55%,var(--bg))}
+.guide .cur .txt w.here{color:var(--ice);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.over{display:none;margin-top:10px;font-size:18px;font-weight:700;color:var(--bad);font-family:var(--f-num)}
+.cue.cur.late .over{display:block}
+.skip{font-size:.6em;color:var(--warn);margin-top:10px}
+
+/* bottom controls */
+.ctl{background:var(--panel);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl .big{flex:1 1 0;min-width:0;font-size:20px;font-weight:700;padding:16px 10px}
+.ctl .go{background:var(--ice);color:#06131c;border-color:var(--ice);flex:2 1 0}
+.ctl .go.paused{background:var(--warn);border-color:var(--warn)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button{padding:8px 11px;font-size:15px}
+.tools button[aria-pressed="true"]{border-color:var(--ice);color:var(--ice)}
+.danger{color:var(--bad)}
+
+/* panels */
+.sheet{position:fixed;inset:auto 0 0 0;max-height:80%;overflow-y:auto;background:var(--panel);border-top:1px solid var(--line);z-index:20;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-shadow:0 -20px 50px rgba(0,0,0,.5)}
+.sheet h2{margin:0 0 12px;font-size:20px}
+.sheet .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:16px}
+.sheet label{min-width:13em;color:var(--dim)}
+.sheet input{font:inherit;font-family:var(--f-num);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:6.5em}
+.sheet p{color:var(--dim);font-size:14px;max-width:44em;line-height:1.5}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:14px;min-width:100%}
+td,th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:nth-child(2),th:nth-child(2){text-align:left;font-family:var(--f-text);white-space:normal;min-width:10em}
+.pos{color:var(--bad)} .neg{color:var(--ok)}
+@media (max-width:640px){
+  :root{--fs:26px}
+  .clock{font-size:34px} .pill{font-size:16px;min-width:0;padding:6px 10px}
+  .top{grid-template-columns:auto auto;justify-content:space-between}
+  .mid{grid-column:1/-1;grid-row:2}
+  .tools{width:100%;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){.stage{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="clock" id="clock" aria-live="off">0:00<small id="lim">/ 10:00</small></div>
+    <div class="mid">
+      <div class="now" id="now">Press Start, or the → key, when you say the first word.</div>
+      <div class="tl" id="tl" aria-label="Timeline of slides"></div>
+    </div>
+    <div class="pill idle" id="pill">Ready</div>
+    <div class="sub">
+      <span>Slide <b id="sEl">0:00</b> of <b id="sTg">0:00</b></span>
+      <span>Plan says you should be at <b id="planAt">0:00</b></span>
+      <span>Time left <b id="left">10:00</b></span>
+      <span>Spoken pace <b id="wpm">0</b> wpm</span>
+    </div>
+  </header>
+
+  <main class="stage guide" id="stage"><div class="col" id="col"></div></main>
+
+  <footer class="ctl">
+    <button class="big" id="prev" aria-label="Previous slide">← Back</button>
+    <button class="big go" id="go">Start</button>
+    <button class="big" id="next" aria-label="Next slide">Next →</button>
+    <div class="tools">
+      <button id="smaller" aria-label="Smaller text">A−</button>
+      <button id="bigger" aria-label="Bigger text">A+</button>
+      <button id="guideBtn" aria-pressed="true">Pace guide</button>
+      <button id="mirrorBtn" aria-pressed="false">Mirror</button>
+      <button id="splitsBtn">Splits</button>
+      <button id="setBtn">Timing</button>
+      <button id="reset" class="danger">Reset</button>
+    </div>
+  </footer>
+</div>
+
+<section class="sheet" id="setSheet" hidden>
+  <h2>Timing plan</h2>
+  <div class="row"><label for="limitIn">Hard time limit (min)</label><input id="limitIn" type="number" min="3" max="30" step="0.5" value="10"></div>
+  <div class="row"><label for="paceIn">Talk up to “Stand up” (m:ss)</label><input id="paceIn" type="text" value="5:40" inputmode="numeric"></div>
+  <div class="row"><label for="demoIn">Live demo round (s)</label><input id="demoIn" type="number" min="15" max="300" step="5" value="60"></div>
+  <p>Each slide gets a share of the talk time based on how many words it has, so a slide with more words gets longer. The live demo gets a fixed time (1 minute by default). The dashed space at the end of the timeline is your spare time before the limit. A slide bar turns amber at 15% over its target and red at 40% over. The pill at the top compares you with the plan: green is on time or ahead, amber is 10 s behind, red is 25 s behind.</p>
+  <p>Keys: → Space PageDown = next, ← PageUp = back, P = pause, F = full screen. A presentation clicker works too.</p>
+  <p>Script version: </p>
+  <button id="setClose">Done</button>
+</section>
+
+<section class="sheet" id="splitSheet" hidden>
+  <h2>Splits for this run</h2>
+  <div class="tblwrap"><table><thead><tr><th>#</th><th>Slide</th><th>Target</th><th>Actual</th><th>±</th><th>Ended at</th></tr></thead><tbody id="splitBody"></tbody></table></div>
+  <p>Over on a slide? The script says cut the notes on slides 3 and 11 first.</p>
+  <button id="splitClose">Close</button>
+</section>
+
+<script>
+const SLIDES = [{"n": 1, "title": "Your phone is the controller.", "text": "Hands up if you own a game controller. Keep it up if you played on it with friends this month. (Pause.) Now hands up if your phone is in your pocket. That’s everyone. So what if the controller is the thing already in your pocket? This is Padless."}, {"n": 2, "title": "Meet Mandy: Year 2, lives off campus", "text": "This is Mandy, a persona I built from published research. She’s in Year 2, and she shares a flat near campus. Her friends hang out in one living room most evenings. She misses playing, but she thinks, “I don’t want to hold the team back.” So she says, “We should play sometime,” and opens her phone."}, {"n": 3, "title": "Why Mandy’s group never plays", "text": "It’s not only Mandy. 53.8% of Hong Kong adults don’t get enough activity, and the top reason is lack of time. But Mandy’s group has time. They spend it together, on their phones. Three things stop a game. A court has to be booked. Sport needs gear and skill, and nobody wants to be the weakest. And a console has two controllers, so two play and the rest scroll. I asked five friends what stopped them. They said, “No equipment or space,” “It feels awkward,” and “Nobody suggests it.”"}, {"n": 4, "title": "Problem statement", "text": "So the problem isn’t time, and it isn’t friends. It’s that every way to play needs something extra. My question is: how might we let Year 2 friends who live off campus play active games together wherever they are, with nothing extra to buy or set up, so that moving and laughing together becomes part of an ordinary evening?"}, {"n": 5, "title": "How I got here: four tries", "text": "I didn’t get here on the first try. My first idea, Minibus, planned games, but nobody actually started playing. Then I built Freeze, a party game where the laptop camera is the controller. It worked, but a camera can’t feel how hard you move. So I added the phone’s motion sensor in a boxing demo, Punch Pads. That’s when I saw the bigger idea. The controller is already in our pockets."}, {"n": 6, "title": "By 2030, the controller is already in your pocket", "text": "96.8% of people in Hong Kong have a smartphone, and more than half of people own wireless earbuds. Every phone has a motion sensor. Every laptop has a camera. Earbuds and watches can already feel a head turn or a wrist flick. By 2030, these are the gamepad."}, {"n": 7, "title": "Padless: one platform, many games", "text": "Padless is one platform with many games. Boxing works today. Next comes flying, where you put your arms out like wings, and goalkeeper, where you dive for the shot. You open a link on any screen, scan in with your phone, and play. There’s nothing to install, buy or book."}, {"n": 8, "title": "How boxing works: interaction design", "text": "Here’s how boxing works. Open the link on a laptop and allow the camera. Scan the code with your phone, and hold it in your punching hand. The camera sees where your fist is, and the phone feels how hard you hit. The pad breaks only when both agree. If you just touch the pad, nothing happens. If you punch the air, you miss."}, {"n": 9, "title": "The AI: what goes in and what comes out", "text": "The AI is only one part. The camera picture goes into Google’s MediaPipe pose model, running in the browser. It gives back 33 body points, and I use the wrists. The rest is normal code. Was a fist on the pad, and did the phone feel more than 1.4 g? It doesn’t record anything, and the picture never leaves the laptop."}, {"n": 10, "title": "An adaptive redesign of motion games", "text": "This is an adaptive redesign of motion games you may know, like the Wii and Kinect. They needed a remote for every player, or a special camera, and a lot of that gear now sits in a drawer. Padless keeps the fun of playing with your whole body, but swaps the gear for what’s already in your pocket and on your desk."}, {"n": 11, "title": "What Padless changes, good and bad", "text": "The good part is that everyone with a phone can play, and it’s free. But there are risks. A camera in a shared room is the biggest, so the picture never leaves the laptop. A phone could slip out of a hand, so a light punch is enough. And the pads stay within arm’s reach, so nobody steps into anyone else. Next, flatmates and societies could run Padless nights."}, {"n": 12, "title": "Hong Kong, 2030: a Tuesday night in Mandy’s flat", "text": "Back to Mandy, in 2030. It’s Tuesday night. One console, two controllers. Two play, two scroll. Then Kai opens Padless and says, “Scan in!” Every phone becomes a controller. Now everyone boxes at once, each with their own pad, and Mandy’s bursts first. And next Tuesday, she’s the one who asks first."}, {"n": 13, "title": "Your turn: box with your phone", "text": "Now it’s your turn. On a laptop, open isdn1001.lbzeng.com/imu and allow the camera. Then scan the code on the screen with your phone. Hold your phone and punch the pads. Who wants to go first? (Live demo.) No controller, just what’s already in your bag. That’s Padless. Thank you."}];
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("fzt-"+k); return v==null ? d : JSON.parse(v) }catch(e){ return d } },
+  set(k, v){ try{ localStorage.setItem("fzt-"+k, JSON.stringify(v)) }catch(e){} }
+};
+const fmt = s => { const neg = s < 0; s = Math.abs(Math.round(s)); return (neg?"−":"") + Math.floor(s/60) + ":" + String(s%60).padStart(2,"0") };
+const parseMS = v => { const m = String(v).trim().match(/^(\d+)(?::(\d{1,2}))?$/); return m ? (+m[1])*60 + (+(m[2]||0)) : null };
+
+let cfg = Object.assign({limit:10, pace:"5:40", demo:60, fs:34, guide:true, mirror:false}, store.get("cfg17", {}));
+// run state: acc = ms counted before the current run segment; t0 = performance-like wall time when started (null when paused)
+let st = Object.assign({cur:-1, acc:0, t0:null, enter:[]}, store.get("st17", {}));
+
+const words = SLIDES.map(s => s.demo ? 0 : s.text.replace(/\([^)]*\)/g,"").split(/\s+/).filter(Boolean).length);
+let target = [], start = [];
+function plan(){
+  const toStand = parseMS(cfg.pace) || 320;
+  const standIdx = SLIDES.findIndex(s => /stand up/i.test(s.title));
+  const before = words.slice(0, standIdx < 0 ? words.length : standIdx).reduce((a,b)=>a+b,0) || 1;
+  const sps = toStand / before; // seconds per word, from your own measured pace
+  target = SLIDES.map((s,i) => s.demo ? 0 : words[i]*sps);
+  SLIDES.forEach((s,i) => { if (/your turn/i.test(s.title)) target[i] = Math.max(target[i], 40) }); // hands-on: give the room time to try
+  const di = SLIDES.findIndex(s => s.demo);
+  if (di >= 0) target[di] = Math.max(15, +cfg.demo || 60);
+  start = []; let c = 0; target.forEach((t,i)=>{ start[i] = c; c += t });
+}
+
+function elapsed(){ return (st.acc + (st.t0 ? Date.now() - st.t0 : 0)) / 1000 }
+function save(){ store.set("st17", st) }
+
+function build(){
+  plan();
+  const col = $("col"); col.innerHTML = "";
+  SLIDES.forEach((s,i) => {
+    const d = document.createElement("article"); d.className = "cue"; d.id = "c"+i;
+    const label = s.demo ? "Demo" : "Slide " + s.n;
+    let html = "";
+    let wi = 0;
+    s.text.split(/(\([^)]*\))/).forEach(part => {
+      if (!part) return;
+      if (/^\(.*\)$/.test(part)) { html += ' <span class="dir">' + esc(part) + '</span> '; return }
+      part.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) html += " "; else html += '<w data-i="'+(wi++)+'">' + esc(tok) + '</w>' });
+    });
+    d.innerHTML =
+      '<div class="head"><span class="num">'+label+'</span><span class="ttl">'+esc(s.title)+'</span><span class="tgt">'+fmt(start[i])+'–'+fmt(start[i]+target[i])+' · '+fmt(target[i])+'</span></div>'+
+      '<div class="bar"><span></span></div><div class="txt">'+html+'</div>'+
+      (s.skip ? '<div class="skip">Out of time? Say: '+esc(s.skip)+'</div>' : '')+
+      '<div class="over">Over time. Wrap up and go to the next slide.</div>';
+    d.addEventListener("dblclick", () => jump(i));
+    col.appendChild(d);
+  });
+  const tl = $("tl"); tl.innerHTML = "";
+  const total = cfg.limit*60;
+  SLIDES.forEach((s,i) => { const b = document.createElement("i"); b.style.flex = String(target[i]); b.title = (s.demo?"Demo":"Slide "+s.n)+": "+s.title; if (s.demo) b.classList.add("demo"); b.onclick = () => jump(i); tl.appendChild(b) });
+  const spare = Math.max(0, total - start[start.length-1] - target[target.length-1]);
+  if (spare) { const b = document.createElement("i"); b.style.flex = String(spare); b.style.background = "transparent"; b.style.outline = "1px dashed var(--faint)"; b.title = "Safety margin"; tl.appendChild(b) }
+  const mk = document.createElement("div"); mk.className = "mark"; mk.id = "mark"; tl.appendChild(mk);
+  $("lim").textContent = "/ " + fmt(total);
+  applyCfg(); render(true);
+}
+function esc(s){ return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])) }
+
+function applyCfg(){
+  document.documentElement.style.setProperty("--fs", cfg.fs + "px");
+  $("stage").classList.toggle("guide", cfg.guide); $("guideBtn").setAttribute("aria-pressed", cfg.guide);
+  $("stage").classList.toggle("mirror", cfg.mirror); $("mirrorBtn").setAttribute("aria-pressed", cfg.mirror);
+  store.set("cfg17", cfg);
+}
+
+function jump(i){
+  i = Math.max(0, Math.min(SLIDES.length-1, i));
+  if (st.cur < 0) { st.acc = 0; st.t0 = Date.now(); st.enter = [] }
+  if (st.done) { st.done = false; st.enter.length = SLIDES.length; st.t0 = Date.now() }
+  const e = elapsed();
+  if (i > st.cur) { for (let k = st.cur+1; k <= i; k++) st.enter[k] = e }
+  else { st.enter.length = i+1; st.enter[i] = st.enter[i] ?? e }
+  st.cur = i; save(); wake(); render(true);
+}
+function next(){ if (st.cur < 0) return jump(0); if (st.cur >= SLIDES.length-1) return finish(); jump(st.cur+1) }
+function prev(){ if (st.cur > 0) jump(st.cur-1) }
+function finish(){
+  if (st.t0) { st.acc += Date.now() - st.t0; st.t0 = null }
+  st.enter[SLIDES.length] = elapsed(); st.done = true; save(); render(true); showSplits();
+}
+function toggle(){
+  if (st.cur < 0) return jump(0);
+  if (st.done) return;
+  if (st.t0) { st.acc += Date.now() - st.t0; st.t0 = null } else { st.t0 = Date.now(); wake() }
+  save(); render();
+}
+let resetArm = 0;
+function reset(){
+  const b = $("reset");
+  if (Date.now() - resetArm > 2500) { resetArm = Date.now(); b.textContent = "Tap again"; setTimeout(()=>{ b.textContent = "Reset" }, 2500); return }
+  resetArm = 0; b.textContent = "Reset";
+  st = {cur:-1, acc:0, t0:null, enter:[]}; save(); render(true); $("stage").scrollTop = 0;
+}
+
+let lastCur = null;
+function render(scroll){
+  const e = elapsed(), i = st.cur, total = cfg.limit*60;
+  $("clock").firstChild.nodeValue = fmt(e);
+  $("left").textContent = fmt(total - e);
+  $("clock").style.color = e > total ? "var(--bad)" : e > total - 60 ? "var(--warn)" : "";
+  const go = $("go");
+  go.textContent = st.cur < 0 ? "Start" : st.done ? "Finished" : st.t0 ? "Pause" : "Resume";
+  go.classList.toggle("paused", st.cur >= 0 && !st.t0 && !st.done);
+
+  const cues = $("col").children, bars = $("tl").children;
+  for (let k = 0; k < SLIDES.length; k++) {
+    cues[k].classList.toggle("cur", k === i && !st.done);
+    cues[k].classList.toggle("past", k < i || !!st.done);
+    bars[k].classList.toggle("cur", k === i && !st.done);
+    bars[k].classList.toggle("done", k < i || !!st.done);
+  }
+  $("mark").style.left = "calc(" + Math.min(100, e/total*100) + "% - 1px)";
+
+  const pill = $("pill");
+  if (i < 0) { pill.className = "pill idle"; pill.textContent = "Ready"; $("now").innerHTML = "Press <b>Start</b>, or the → key, when you say the first word."; $("sEl").textContent = "0:00"; $("sTg").textContent = fmt(target[0]); $("planAt").textContent = "0:00"; $("wpm").textContent = "0"; return }
+  if (st.done) { pill.className = "pill " + (e <= total ? "ok" : "bad"); pill.textContent = e <= total ? "Done in time" : "Over by " + fmt(e - total); $("now").innerHTML = "<b>Finished</b> at " + fmt(e) + ". Open Splits to see each slide."; return }
+
+  const se = e - (st.enter[i] ?? e), tg = target[i];
+  const delta = (st.enter[i] - start[i]) + Math.max(0, se - tg); // + means behind plan
+  $("sEl").textContent = fmt(se); $("sTg").textContent = fmt(tg);
+  // which slide the plan expects right now
+  let pk = 0; while (pk < SLIDES.length-1 && start[pk+1] <= e) pk++;
+  $("planAt").textContent = SLIDES[pk].demo ? "the demo" : "slide " + SLIDES[pk].n;
+  const said = words.slice(0, i).reduce((a,b)=>a+b,0);
+  $("wpm").textContent = st.enter[i] > 10 && said ? Math.round(said / st.enter[i] * 60) : "–";
+  let cls = "ok", txt;
+  if (delta > 25) cls = "bad"; else if (delta > 10) cls = "warn";
+  txt = Math.abs(delta) < 3 ? "On time" : delta > 0 ? fmt(delta) + " behind" : fmt(-delta) + " ahead";
+  if (!st.t0) { txt = "Paused · " + txt }
+  pill.className = "pill " + cls; pill.textContent = txt;
+  $("now").innerHTML = "<b>" + (SLIDES[i].demo ? "Demo" : "Slide " + SLIDES[i].n) + "</b> · " + esc(SLIDES[i].title) + (i < SLIDES.length-1 ? " &nbsp;→ next: " + (SLIDES[i+1].demo ? "Demo" : "Slide " + SLIDES[i+1].n) : "");
+
+  const cue = cues[i], bar = cue.querySelector(".bar"), r = tg ? se/tg : 0;
+  bar.querySelector("span").style.width = Math.min(100, r*100) + "%";
+  bar.className = "bar" + (r > 1.4 ? " bad" : r > 1.15 ? " warn" : "");
+  cue.classList.toggle("late", r > 1.4);
+  // pace guide: the word you should be on if you keep to the plan
+  if (cfg.guide && words[i]) {
+    const at = Math.min(words[i]-1, Math.floor(words[i] * Math.min(1, r)));
+    cue.querySelectorAll("w").forEach(w => { const n = +w.dataset.i; w.className = n < at ? "past" : n === at ? "here" : "" });
+  }
+  if (scroll || lastCur !== i) { lastCur = i; const s = $("stage"); s.scrollTo({top: cue.offsetTop - 16, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}) }
+}
+
+function showSplits(){
+  const tb = $("splitBody"); tb.innerHTML = "";
+  SLIDES.forEach((s,i) => {
+    const a = st.enter[i] != null && st.enter[i+1] != null ? st.enter[i+1] - st.enter[i] : (i === st.cur && st.enter[i] != null ? elapsed() - st.enter[i] : null);
+    const d = a == null ? null : a - target[i];
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>"+(s.demo?"D":s.n)+"</td><td>"+esc(s.title)+"</td><td>"+fmt(target[i])+"</td><td>"+(a==null?"–":fmt(a))+"</td><td class='"+(d==null?"":d>2?"pos":"neg")+"'>"+(d==null?"–":(d>0?"+":"")+fmt(d))+"</td><td>"+(st.enter[i+1]!=null?fmt(st.enter[i+1]):"–")+"</td>";
+    tb.appendChild(tr);
+  });
+  $("splitSheet").hidden = false;
+}
+
+let lock = null;
+async function wake(){ try{ if (!lock && navigator.wakeLock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => lock = null) } }catch(e){} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && st.t0) wake() });
+
+$("go").onclick = toggle; $("next").onclick = next; $("prev").onclick = prev; $("reset").onclick = reset;
+$("smaller").onclick = () => { cfg.fs = Math.max(16, cfg.fs - 3); applyCfg() };
+$("bigger").onclick = () => { cfg.fs = Math.min(72, cfg.fs + 3); applyCfg() };
+$("guideBtn").onclick = () => { cfg.guide = !cfg.guide; applyCfg(); render() };
+$("mirrorBtn").onclick = () => { cfg.mirror = !cfg.mirror; applyCfg() };
+$("splitsBtn").onclick = showSplits; $("splitClose").onclick = () => $("splitSheet").hidden = true;
+$("setBtn").onclick = () => { $("limitIn").value = cfg.limit; $("paceIn").value = cfg.pace; $("demoIn").value = cfg.demo; $("setSheet").hidden = false };
+$("setClose").onclick = () => {
+  cfg.limit = Math.max(3, +$("limitIn").value || 10);
+  cfg.pace = parseMS($("paceIn").value) ? $("paceIn").value.trim() : "5:40";
+  cfg.demo = Math.max(15, +$("demoIn").value || 60);
+  $("setSheet").hidden = true; applyCfg(); build();
+};
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT") return;
+  const k = ev.key;
+  if (["ArrowRight","PageDown"," ","ArrowDown","Enter"].includes(k)) { ev.preventDefault(); next() }
+  else if (["ArrowLeft","PageUp","ArrowUp"].includes(k)) { ev.preventDefault(); prev() }
+  else if (k === "p" || k === "P" || k === "b" || k === ".") { ev.preventDefault(); toggle() }
+  else if (k === "f" || k === "F") { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}) }catch(e){} }
+  else if (k === "Escape") { $("setSheet").hidden = true; $("splitSheet").hidden = true }
+});
+
+build();
+setInterval(() => { if (st.t0) render() }, 250);
+</script>

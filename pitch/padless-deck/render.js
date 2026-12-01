@@ -15,7 +15,7 @@ const {chromium} = require('playwright');
       if (q.width && (q.bottom > r.bottom - 70 || q.right > r.right - 60)) over = Math.max(over, Math.round(Math.max(q.bottom - r.bottom + 70, q.right - r.right + 60)));
     });
     const notes = (s.querySelector('aside') || {}).textContent || '';
-    const title = (s.querySelector('h1, .title') || {}).textContent || '';
+    const title = (s.querySelector('h1, .title') || {}).innerText || '';
     return {i: i + 1, over, title: title.replace(/\s+/g, ' ').trim(), notes: notes.trim()};
   }));
   fs.writeFileSync(path.join(dir, 'notes.json'), JSON.stringify(info, null, 1));
