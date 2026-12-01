@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Padless deck</title>
+<style>
+@font-face { font-family: 'DM Sans'; font-weight: 400; src: url('../poster/fonts/dm-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: italic; font-weight: 400; src: url('../poster/fonts/dm-sans-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 500; src: url('../poster/fonts/dm-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 700; src: url('../poster/fonts/dm-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('../poster/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; src: url('../poster/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2'); }
+@page { size: 1920px 1080px; margin: 0; }
+:root { --y: #FFD21F; --p: #2E2152; --k: #111111; --w: #FFFFFF; --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif; --bw: 5px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #888; }
+body { font-family: 'DM Sans', Arial, sans-serif; color: var(--k); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p, h1, h2, h3, ul, ol, figure, figcaption { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; }
+aside { display: none; }
+section {
+  width: 1920px; height: 1080px; overflow: hidden; position: relative;
+  padding: 88px 112px 96px; display: flex; flex-direction: column;
+  background: var(--w); font-size: 34px; line-height: 1.25;
+  page-break-after: always; break-after: page;
+}
+section.yel { background: var(--y); }
+section.pur { background: var(--p); color: var(--w); }
+.title { font-family: var(--cond); font-size: 92px; font-weight: 800; line-height: 0.95; letter-spacing: -0.5px; padding-top: 18px; border-top: 8px solid var(--k); margin-bottom: 40px; }
+.pur .title { border-color: var(--y); color: var(--y); }
+.fill { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.foot { position: absolute; left: 112px; bottom: 36px; font-size: 22px; }
+.pnum { position: absolute; right: 112px; bottom: 36px; font-family: var(--cond); font-weight: 800; font-size: 26px; }
+.brand { display: inline-block; font-family: var(--cond); font-size: 58px; font-weight: 800; line-height: 1; background: var(--p); color: var(--y); padding: 6px 22px 8px; border-radius: 14px; letter-spacing: 1px; }
+.card { border: var(--bw) solid var(--k); border-radius: 22px; padding: 26px 30px; background: var(--w); color: var(--k); }
+.card b, .lab { font-family: var(--cond); font-size: 46px; font-weight: 800; line-height: 1; display: block; margin-bottom: 8px; }
+.tag { display: inline-block; font-family: var(--cond); font-size: 26px; font-weight: 800; letter-spacing: 1px; padding: 2px 12px 4px; border-radius: 9px; background: var(--p); color: var(--y); vertical-align: 6px; margin-left: 10px; }
+.tag.soon { background: var(--w); color: var(--k); border: 3px solid var(--k); }
+.big { font-family: var(--cond); font-size: 170px; font-weight: 800; line-height: 0.85; letter-spacing: -2px; }
+.cite { font-size: 22px; opacity: 0.8; margin-top: 8px; }
+.num { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--k); color: var(--y); font-family: var(--cond); font-weight: 800; font-size: 34px; margin-right: 12px; vertical-align: 4px; flex: none; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.pic { width: 100%; height: auto; border: var(--bw) solid var(--k); border-radius: 22px; background: var(--w); }
+.cap { margin-top: 16px; font-size: 31px; line-height: 1.22; }
+.cap b { font-family: var(--cond); font-size: 46px; font-weight: 800; display: block; line-height: 1; margin-bottom: 4px; }
+q { quotes: '“' '”'; }
+.hl { background: var(--y); color: var(--k); padding: 0 8px; font-weight: 700; }
+
+/* cover */
+.cover { padding-top: 80px; }
+.cover h1 { font-family: var(--cond); font-size: 210px; font-weight: 800; line-height: 0.82; letter-spacing: -2px; margin: 40px 0 0 -6px; }
+.cover .sub { font-family: var(--cond); font-size: 52px; font-weight: 700; line-height: 1.05; margin-top: 30px; max-width: 760px; }
+.cover .hero { position: absolute; right: 60px; bottom: 210px; width: 900px; }
+
+/* empathy map */
+.emp { display: grid; grid-template-columns: 560px 1fr; gap: 48px; align-items: center; }
+.emp .who { font-size: 30px; }
+.emp .who img { width: 100%; margin-bottom: 18px; }
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.quad .card { min-height: 220px; }
+.quad .card p { font-size: 31px; }
+
+/* barriers */
+.bar { display: grid; grid-template-columns: 520px 1fr; gap: 60px; align-items: center; }
+.bars li { display: flex; align-items: flex-start; padding: 22px 0; border-bottom: 3px solid var(--k); }
+.bars li:first-child { border-top: 3px solid var(--k); }
+.bars b { font-family: var(--cond); font-size: 48px; font-weight: 800; line-height: 1; display: block; margin-bottom: 4px; }
+.survey { margin-top: 36px; font-size: 30px; }
+
+/* HMW */
+.ps { font-size: 34px; max-width: 1600px; }
+.ps b { color: var(--y); }
+.hmw-box { margin-top: 44px; background: var(--y); color: var(--k); border: var(--bw) solid var(--k); border-radius: 26px; padding: 30px 48px 40px; }
+.hmw-box .lab { color: var(--p); font-size: 44px; }
+.hmw { font-family: var(--cond); font-size: 82px; font-weight: 800; line-height: 0.98; text-wrap: balance; }
+
+/* journey */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; align-items: stretch; }
+.step { position: relative; padding: 0 26px 0 0; }
+.step .card { height: 100%; }
+.step .card p { font-size: 29px; }
+.step .card .learn { margin-top: 16px; padding-top: 14px; border-top: 3px solid var(--k); font-weight: 700; }
+.step.now .card { background: var(--p); color: var(--w); }
+.step.now .card b { color: var(--y); }
+.step.now .card .learn { border-color: var(--y); }
+
+/* sensors */
+.sens { display: grid; grid-template-columns: 1fr 520px; gap: 60px; align-items: center; }
+.sens .grid2 .card { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; }
+.sens .grid2 img { width: 150px; }
+.sens .grid2 p { font-size: 29px; }
+.sens .grid2 .tag { display: table; margin: 6px 0 8px; }
+.stat + .stat { margin-top: 40px; }
+
+/* how it works */
+.how { display: grid; grid-template-columns: 860px 1fr; gap: 60px; align-items: center; }
+.how ol li { display: flex; align-items: flex-start; padding: 20px 0; border-bottom: 3px solid var(--k); font-size: 33px; }
+.how ol li:first-child { border-top: 3px solid var(--k); }
+.how ol b { font-family: var(--cond); font-size: 46px; font-weight: 800; display: block; line-height: 1; margin-bottom: 4px; }
+.both { margin-top: 30px; background: var(--p); color: var(--y); font-family: var(--cond); font-weight: 800; font-size: 46px; line-height: 1.02; border-radius: 20px; padding: 18px 28px 22px; }
+.edge { margin-top: 18px; font-size: 29px; }
+
+/* AI */
+.flow { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr 50px 1.3fr 50px 1fr; align-items: stretch; }
+.flow .card { font-size: 28px; line-height: 1.22; padding: 22px 22px; }
+.flow .card b { font-size: 40px; }
+.flow .ai { background: var(--y); }
+.flow .code { background: var(--p); color: var(--w); }
+.flow .code b { color: var(--y); }
+.arr { display: grid; place-items: center; font-size: 36px; }
+.grp { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr 50px 1.3fr 50px 1fr; font-family: var(--cond); font-weight: 800; font-size: 34px; margin-bottom: 10px; }
+.grp span { border-bottom: 5px solid var(--k); padding-bottom: 4px; }
+.not { margin-top: 40px; font-size: 32px; }
+.not .lab { display: inline; font-size: 44px; margin-right: 14px; }
+
+/* redesign */
+.rd li { display: grid; grid-template-columns: 300px 1fr 70px 1fr; align-items: center; padding: 22px 0; border-bottom: 3px solid var(--k); font-size: 32px; }
+.rd li:first-child { border-top: 3px solid var(--k); }
+.rd li.head { font-family: var(--cond); font-weight: 800; font-size: 38px; border-top: 0; padding-top: 0; }
+.rd .k { font-family: var(--cond); font-weight: 800; font-size: 46px; }
+.rd .to { text-align: center; font-size: 40px; }
+.rd .new { font-weight: 700; }
+.tradeoff { margin-top: 28px; font-size: 29px; }
+
+/* effects */
+.eff { display: grid; grid-template-columns: 1fr 1.6fr; gap: 36px; }
+.eff ul li { padding: 12px 0 12px 40px; position: relative; font-size: 31px; }
+.eff ul li::before { content: ''; position: absolute; left: 4px; top: 24px; width: 18px; height: 18px; border-radius: 50%; background: var(--p); }
+.eff .bad li::before { display: none; }
+.eff .bad li { padding-left: 0; border-bottom: 3px solid var(--k); }
+.eff .bad li:last-child { border-bottom: 0; }
+.eff .bad span { font-weight: 700; }
+.next { margin-top: 30px; font-size: 30px; }
+
+/* try it */
+.try { display: grid; grid-template-columns: 1fr 360px; gap: 70px; align-items: center; }
+.try .url { font-family: var(--cond); font-size: 128px; white-space: nowrap; font-weight: 800; color: var(--y); line-height: 1; margin: 10px 0 34px; }
+.try ol li { display: flex; align-items: flex-start; padding: 14px 0; font-size: 34px; }
+.try .qr { background: var(--w); border: var(--bw) solid var(--k); border-radius: 18px; padding: 14px; }
+.try .qr img { width: 100%; }
+.stand { font-family: var(--cond); font-size: 140px; font-weight: 800; line-height: 0.85; color: var(--y); }
+
+/* refs */
+.refs li { font-size: 25px; line-height: 1.3; padding: 7px 0 7px 40px; text-indent: -40px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="yel cover">
+  <p><span class="brand">PADLESS</span></p>
+  <h1>Your phone<br>is the<br>controller.</h1>
+  <p class="sub">A game platform for 2030 that plays with the sensors you already carry. No joystick. No gamepad.</p>
+  <img class="hero" src="../poster/assets/padless/hero.svg" alt="Mandy punches toward a laptop with her phone in her hand. Kai cheers. An old controller sleeps on the floor.">
+  <p class="foot">[Your name] · ISDN 1001 · Leisure, Entertainment and Culture in 2030</p>
+  <aside>0:00–0:25.
+Hands up if you own a game controller. Keep it up if you played on it with friends this month. (Pause.) Now hands up if your phone is in your pocket. That’s everyone. So what if the controller is the thing already in your pocket? This is Padless.</aside>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2 class="title">Meet Mandy: Year 2, lives off campus</h2>
+  <div class="fill">
+    <div class="emp">
+      <div class="who">
+        <img src="../poster/assets/cartoon/age-20.svg" alt="Mandy and a friend sit on a purple sofa, each looking at a phone.">
+        <p><b>Mandy, 20.</b> She and 5 friends rent flats near campus and hang out in one living room most evenings. She played sport at school.</p>
+      </div>
+      <div class="quad">
+        <div class="card"><b>Says</b><p><q>We should play sometime.</q><br><q>I’m so out of shape.</q></p></div>
+        <div class="card"><b>Thinks</b><p><q>I don’t want to hold the team back.</q><br><q>If nobody wants to play, it’s awkward.</q></p></div>
+        <div class="card"><b>Does</b><p>Waits for someone else to suggest a game. Scrolls her phone next to her friends.</p></div>
+        <div class="card"><b>Feels</b><p>Misses the team and the fun. Nervous about playing badly in front of friends.</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="pnum">2</p>
+  <aside>0:25–0:50.
+This is Mandy, a persona I built from published research. She’s in Year 2, and she shares a flat near campus. Her friends hang out in one living room most evenings. She misses playing, but she thinks, “I don’t want to hold the team back.” So she says, “We should play sometime,” and opens her phone.</aside>
+</section>
+
+<!-- 3 -->
+<section class="yel">
+  <h2 class="title">Why Mandy’s group never plays</h2>
+  <div class="fill">
+    <div class="bar">
+      <div>
+        <p class="big">53.8%</p>
+        <p style="margin-top:14px">of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason.</p>
+        <p class="cite">LCSD, 2023</p>
+      </div>
+      <div>
+        <ol class="bars">
+          <li><span class="num">1</span><div><b>A court or a space.</b>Courts need booking, and bots take public bookings (LCSD, 2025).</div></li>
+          <li><span class="num">2</span><div><b>Gear and skill.</b>Equipment costs money, and nobody wants to be the weakest player.</div></li>
+          <li><span class="num">3</span><div><b>Not enough controllers.</b>A console has two controllers, so two play and the rest scroll.</div></li>
+        </ol>
+        <p class="survey"><b>Pilot survey, 5 friends:</b> what stopped a game? <span class="hl"><q>No equipment or space</q></span> <span class="hl"><q>Feels awkward</q></span> <span class="hl"><q>Nobody suggests it</q></span></p>
+      </div>
+    </div>
+  </div>
+  <p class="pnum">3</p>
+  <aside>0:50–1:20.
+It’s not only Mandy. 53.8% of Hong Kong adults don’t get enough activity, and the top reason is lack of time. But Mandy’s group has time. They spend it together, on their phones. Three things stop a game. A court has to be booked. Sport needs gear and skill, and nobody wants to be the weakest. And a console has two controllers, so two play and the rest scroll. I asked five friends what stopped them. They said, “No equipment or space,” “It feels awkward,” and “Nobody suggests it.”</aside>
+</section>
+
+<!-- 4 -->
+<section class="pur">
+  <h2 class="title">Problem statement</h2>
+  <div class="fill">
+    <p class="ps">Year 2 friends who live off campus spend most evenings in one flat, but rarely play anything active. Every way to play needs something extra: a court, gear, skill, or one more controller. So they reach for their phones. <b>Insight:</b> they have the time and the people. They lack a way to play that needs nothing extra.</p>
+    <div class="hmw-box">
+      <p class="lab">How might we</p>
+      <p class="hmw">let Year 2 friends who live off campus play active games together wherever they are, with nothing extra to buy or set up, so that moving and laughing together becomes part of an ordinary evening?</p>
+    </div>
+  </div>
+  <p class="pnum">4</p>
+  <aside>1:20–1:45.
+So the problem isn’t time, and it isn’t friends. It’s that every way to play needs something extra. My question is: how might we let Year 2 friends who live off campus play active games together wherever they are, with nothing extra to buy or set up, so that moving and laughing together becomes part of an ordinary evening?</aside>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2 class="title">How I got here: four tries</h2>
+  <div class="fill">
+    <div class="steps">
+      <div class="step"><div class="card"><b>1 Minibus</b><p>An app that found a time when everyone was free.</p><p class="learn">It planned games, but nobody started playing.</p></div></div>
+      <div class="step"><div class="card"><b>2 Freeze</b><p>A party game where the laptop camera is the controller.</p><p class="learn">It worked, but a camera can’t feel how hard you move.</p></div></div>
+      <div class="step"><div class="card"><b>3 Punch Pads</b><p>Boxing with the camera plus the phone’s motion sensor.</p><p class="learn">Two everyday sensors together beat one.</p></div></div>
+      <div class="step now"><div class="card"><b>4 Padless</b><p>One platform where everyday sensors are the controller.</p><p class="learn">Three games to play, nothing new to buy.</p></div></div>
+    </div>
+  </div>
+  <p class="pnum">5</p>
+  <aside>1:45–2:15.
+I didn’t get here on the first try. My first idea, Minibus, planned games, but nobody actually started playing. Then I built Freeze, a party game where the laptop camera is the controller. It worked, but a camera can’t feel how hard you move. So I added the phone’s motion sensor in a boxing demo, Punch Pads. That’s when I saw the bigger idea. The controller is already in our pockets.</aside>
+</section>
+
+<!-- 6 -->
+<section class="yel">
+  <h2 class="title">By 2030, the controller is already in your pocket</h2>
+  <div class="fill">
+    <div class="sens">
+      <div class="grid2">
+        <div class="card"><img src="../poster/assets/padless/s-phone.svg" alt=""><div><b>Phone <span class="tag">NOW</span></b><p>Its motion sensor feels how hard and fast you move.</p></div></div>
+        <div class="card"><img src="../poster/assets/padless/s-camera.svg" alt=""><div><b>Laptop camera <span class="tag">NOW</span></b><p>Sees where your body and hands are.</p></div></div>
+        <div class="card"><img src="../poster/assets/padless/s-earbuds.svg" alt=""><div><b>Earbuds <span class="tag soon">2030</span></b><p>Feel a head turn or a nod.</p></div></div>
+        <div class="card"><img src="../poster/assets/padless/s-watch.svg" alt=""><div><b>Watch <span class="tag soon">2030</span></b><p>Feels a wrist flick and reads heart rate.</p></div></div>
+      </div>
+      <div>
+        <div class="stat"><p class="big">96.8%</p><p>of people in Hong Kong have a smartphone.</p><p class="cite">C&amp;SD, 2026</p></div>
+        <div class="stat"><p class="big">58%</p><p>own wireless earbuds.</p><p class="cite">5-country survey, Futuresource, 2023</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="pnum">6</p>
+  <aside>2:15–2:35.
+96.8% of people in Hong Kong have a smartphone, and more than half of people own wireless earbuds. Every phone has a motion sensor. Every laptop has a camera. Earbuds and watches can already feel a head turn or a wrist flick. By 2030, these are the gamepad.</aside>
+</section>
+
+<!-- 7 -->
+<section>
+  <h2 class="title">Padless: one platform, many games</h2>
+  <div class="fill">
+    <div class="grid3">
+      <figure><img class="pic" style="border-width:9px" src="../poster/assets/padless/g-boxing.svg" alt="Mandy punches at a pad on a laptop with her phone in her hand."><figcaption class="cap"><b>Boxing <span class="tag">PLAY NOW</span></b>Punch the pads on screen with your phone in your hand.</figcaption></figure>
+      <figure><img class="pic" src="../poster/assets/padless/g-flying.svg" alt="Jess leans with her arms out like wings, and a bird on the screen banks."><figcaption class="cap"><b>Flying <span class="tag">PLAY NOW</span></b>Arms out like wings. Lean to turn.</figcaption></figure>
+      <figure><img class="pic" src="../poster/assets/padless/g-keeper.svg" alt="Kai dives with his arms up to save a ball on the screen."><figcaption class="cap"><b>Goalkeeper <span class="tag">PLAY NOW</span></b>Dive with your hands up to save the shot.</figcaption></figure>
+    </div>
+    <p style="margin-top:44px; font-size:36px"><b>Open a link on any screen. Scan in with your phone. Play.</b> Nothing to install, buy or book.</p>
+  </div>
+  <p class="pnum">7</p>
+  <aside>2:35–2:55.
+Padless is one platform with many games. You can play three today. Boxing, flying, where you put your arms out like wings, and goalkeeper, where you dive for the shot. You open a link on any screen, scan in with your phone, and play. There’s nothing to install, buy or book.</aside>
+</section>
+
+<!-- 8 -->
+<section class="yel">
+  <h2 class="title">How boxing works: interaction design</h2>
+  <div class="fill">
+    <div class="how">
+      <div>
+        <ol>
+          <li><span class="num">1</span><div><b>Open the link on a laptop.</b>Allow the camera. A pad appears near you on screen.</div></li>
+          <li><span class="num">2</span><div><b>Scan the code with your phone.</b>Now the phone is your glove. Hold it in your punching hand.</div></li>
+          <li><span class="num">3</span><div><b>Punch the pad.</b>It bursts with a sound, and your score goes up.</div></li>
+        </ol>
+      </div>
+      <div>
+        <img class="pic" style="aspect-ratio: 420 / 210; object-fit: cover; object-position: center 70%" src="../poster/assets/padless/g-boxing.svg" alt="Mandy punches at a pad on a laptop with her phone in her hand.">
+        <p class="both">The camera sees where your fist is. The phone feels how hard you hit. The pad breaks only when both agree.</p>
+        <p class="edge">Touch the pad without punching: nothing happens. Punch the air: you miss.</p>
+      </div>
+    </div>
+  </div>
+  <p class="pnum">8</p>
+  <aside>2:55–3:20.
+Here’s how boxing works. Open the link on a laptop and allow the camera. Scan the code with your phone, and hold it in your punching hand. The camera sees where your fist is, and the phone feels how hard you hit. The pad breaks only when both agree. If you just touch the pad, nothing happens. If you punch the air, you miss.</aside>
+</section>
+
+<!-- 9 -->
+<section>
+  <h2 class="title">The AI: what goes in and what comes out</h2>
+  <div class="fill">
+    <div class="grp"><span style="border:0"></span><span></span><span style="grid-column: 3 / 6">AI</span><span></span><span>Normal code</span><span></span><span style="border:0"></span></div>
+    <div class="flow">
+      <div class="card"><b>In</b>The laptop camera picture, many times a second, and the phone’s motion readings.</div>
+      <div class="arr">▶</div>
+      <div class="card ai"><b>AI model</b>MediaPipe Pose Landmarker (lite), running in the browser.</div>
+      <div class="arr">▶</div>
+      <div class="card ai"><b>AI out</b>33 body points. Padless uses the wrists to find each fist.</div>
+      <div class="arr">▶</div>
+      <div class="card code"><b>Rules</b>Was a fist on the pad in the last 0.45&nbsp;s? Did the phone feel a punch over 1.4&nbsp;g? Both: the pad breaks.</div>
+      <div class="arr">▶</div>
+      <div class="card"><b>You see and hear</b>The pad bursts, a punch sound, your score.</div>
+    </div>
+  </div>
+  <p class="pnum">9</p>
+  <aside>3:20–3:45.
+The AI is only one part. The camera picture goes into Google’s MediaPipe pose model, running in the browser. It gives back 33 body points, and I use the wrists. The rest is normal code. Was a fist on the pad, and did the phone feel more than 1.4 g? The other games work the same way, with different rules.</aside>
+</section>
+
+<!-- 10 -->
+<section class="yel">
+  <h2 class="title">An adaptive redesign of motion games</h2>
+  <div class="fill">
+    <ul class="rd">
+      <li class="head"><span></span><span>Motion consoles (Wii, Kinect)</span><span></span><span>Padless</span></li>
+      <li><span class="k">Controller</span><span>One remote per player, bought with the console</span><span class="to">→</span><span class="new">The phone you already own</span></li>
+      <li><span class="k">Camera</span><span>A special depth camera you plug into the TV</span><span class="to">→</span><span class="new">The laptop camera, in a browser</span></li>
+      <li><span class="k">Who plays</span><span>As many people as there are remotes</span><span class="to">→</span><span class="new">Everyone with a phone</span></li>
+      <li><span class="k">Where</span><span>In front of one console</span><span class="to">→</span><span class="new">Any screen with a camera</span></li>
+    </ul>
+    <p class="tradeoff"><b>Kept:</b> playing with your whole body. <b>Trade-off:</b> a normal webcam has no depth sensor, so the phone adds the strength the camera can’t see.</p>
+  </div>
+  <p class="pnum">10</p>
+  <aside>3:45–4:05.
+This is an adaptive redesign of motion games you may know, like the Wii and Kinect. They needed a remote for every player, or a special camera, and a lot of that gear now sits in a drawer. Padless keeps the fun of playing with your whole body, but swaps the gear for what’s already in your pocket and on your desk.</aside>
+</section>
+
+<!-- 11 -->
+<section>
+  <h2 class="title">What Padless changes, good and bad</h2>
+  <div class="fill">
+    <div class="eff">
+      <div class="card"><b>Good</b><ul><li>Everyone with a phone can play</li><li>Nothing to buy or book</li><li>Short play breaks between study sessions</li><li>New games are just new links</li></ul></div>
+      <div class="card bad"><b>Bad, and what Padless does about it</b><ul>
+        <li>A camera in a shared room → <span>the picture stays on the laptop, and nothing is recorded.</span></li>
+        <li>A phone slips out of a hand → <span>a light punch is enough (1.4 g), and the pad sits within arm’s reach.</span></li>
+        <li>Hitting someone nearby → <span>pads stay within arm’s reach, so you never step into anyone.</span></li>
+        <li>Still a screen → <span>rounds are short, and the sound tells you when you hit.</span></li>
+      </ul></div>
+    </div>
+    <p class="next"><b>Who runs it:</b> today, anyone can open a free link. Next, flatmates and student societies could run Padless nights. The AI runs on each laptop, so hosting costs almost nothing.</p>
+  </div>
+  <p class="pnum">11</p>
+  <aside>4:05–4:30.
+The good part is that everyone with a phone can play, and it’s free. But there are risks. A camera in a shared room is the biggest, so the picture never leaves the laptop. A phone could slip out of a hand, so a light punch is enough. And the pads stay within arm’s reach, so nobody steps into anyone else. Next, flatmates and societies could run Padless nights.</aside>
+</section>
+
+<!-- 12 -->
+<section class="yel">
+  <h2 class="title">Hong Kong, 2030: a Tuesday night in Mandy’s flat</h2>
+  <div class="fill">
+    <div class="grid3">
+      <figure><img class="pic" src="../poster/assets/padless/story-1.svg" alt="Two friends hold the only two controllers. Mandy and Ben scroll on their phones."><figcaption class="cap"><span class="num">1</span>One console, two controllers. Two play, two scroll.</figcaption></figure>
+      <figure><img class="pic" src="../poster/assets/padless/story-2.svg" alt="The laptop shows a code. Friends hold up their phones to scan in."><figcaption class="cap"><span class="num">2</span>Kai opens Padless. <q>Scan in!</q> Each phone becomes a controller.</figcaption></figure>
+      <figure><img class="pic" src="../poster/assets/padless/story-3.svg" alt="Mandy, Kai and Ben punch at the same time, each with a phone and their own pad on screen."><figcaption class="cap"><span class="num">3</span>Everyone punches at once. Next Tuesday, Mandy asks first.</figcaption></figure>
+    </div>
+  </div>
+  <p class="pnum">12</p>
+  <aside>4:30–4:55.
+Back to Mandy, in 2030. It’s Tuesday night. One console, two controllers. Two play, two scroll. Then Kai opens Padless and says, “Scan in!” Every phone becomes a controller. Now everyone boxes at once, each with their own pad, and Mandy’s bursts first. And next Tuesday, she’s the one who asks first.</aside>
+</section>
+
+<!-- 13 -->
+<section class="pur">
+  <h2 class="title">Your turn: play with your phone</h2>
+  <div class="fill">
+    <div class="try">
+      <div>
+        <p>On a laptop, open</p>
+        <p class="url">isdn1001.lbzeng.com/play</p>
+        <ol>
+          <li><span class="num">1</span>Laptop: open the link in Chrome or Edge, and allow the camera.</li>
+          <li><span class="num">2</span>Phone: scan the code on the laptop screen.</li>
+          <li><span class="num">3</span>Pick a game: box, fly or save the shot.</li>
+        </ol>
+      </div>
+      <div class="qr"><img src="../poster/assets/padless/qr-imu.svg" alt="QR code to isdn1001.lbzeng.com/play"></div>
+    </div>
+  </div>
+  <p class="pnum">13</p>
+  <aside>4:55–5:30.
+Now it’s your turn. On a laptop, open isdn1001.lbzeng.com/play and allow the camera. Then scan the code on the screen with your phone. Then pick a game: box, fly, or save the shot. Who wants to go first? (Live demo.) No controller, just what’s already in your bag. That’s Padless. Thank you.</aside>
+</section>
+
+<!-- 14 -->
+<section>
+  <h2 class="title">References</h2>
+  <ul class="refs">
+    <li>Census and Statistics Department (2026, 25 June). Thematic Household Survey Report No. 86 [press release]. Hong Kong Government.</li>
+    <li>Futuresource Consulting (2023, 29 August). TWS remains a firm consumer favourite while open-ear audio gains traction.</li>
+    <li>Google (2024). MediaPipe Pose Landmarker. Google AI Edge documentation.</li>
+    <li>Leisure and Cultural Services Department (2023, 16 June). Territory-wide Physical Fitness Survey for the Community [press release]. Hong Kong Government.</li>
+    <li>Leisure and Cultural Services Department (2025, 22 December). Measures against bot bookings on SmartPLAY [press release]. Hong Kong Government.</li>
+    <li>Winpenny, E. M., Smith, M., Penney, T., et al. (2020). Changes in physical activity, diet, and body weight across the education and employment transitions of early adulthood. <i>Obesity Reviews, 21</i>(4), e12962.</li>
+  </ul>
+  <p class="foot">Not presented. Keep this slide for questions and for the submitted file.</p>
+  <aside></aside>
+</section>
+
+</body>
+</html>

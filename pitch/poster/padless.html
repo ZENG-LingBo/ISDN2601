@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padless poster</title>
+<style>
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; src: url('fonts/dm-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: italic; font-weight: 400; src: url('fonts/dm-sans-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; src: url('fonts/dm-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 700; src: url('fonts/dm-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; src: url('fonts/barlow-condensed-latin-800-normal.woff2') format('woff2'); }
+
+/* A1 portrait: 594 x 841 mm. Six blocks, big type, read from 2 m at a roadshow. */
+@page { size: 594mm 841mm; margin: 0; }
+:root {
+  --yellow: #FFD21F; --purple: #2E2152; --ink: #111111; --white: #FFFFFF;
+  --m: 24mm; --g: 10mm; --bw: 1.1mm;
+  --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  width: 594mm; height: 841mm; overflow: hidden;
+  background: var(--white); color: var(--ink);
+  font-family: 'DM Sans', Arial, sans-serif; font-size: 23pt; line-height: 1.22;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+p, h1, h2, ul, ol, figure, figcaption { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; }
+.poster { width: 594mm; height: 841mm; display: flex; flex-direction: column; }
+.band { padding-left: var(--m); padding-right: var(--m); }
+.h {
+  font-family: var(--cond); font-size: 46pt; font-weight: 800; line-height: 1;
+  padding-top: 3mm; border-top: 1.6mm solid var(--ink); margin-bottom: 4mm;
+}
+.tag {
+  display: inline-block; font-family: var(--cond); font-size: 19pt; font-weight: 800; letter-spacing: 0.8pt;
+  padding: 0.3mm 2.6mm 0.6mm; border-radius: 2mm; vertical-align: 3pt; margin-left: 2mm;
+  background: var(--purple); color: var(--yellow);
+}
+.tag.soon { background: var(--white); color: var(--ink); border: 0.6mm solid var(--ink); }
+
+/* 1. header */
+.top { background: var(--yellow); padding-top: 8mm; padding-bottom: 4mm; }
+.brand-row { display: flex; align-items: baseline; gap: 6mm; }
+.brand { font-family: var(--cond); font-size: 50pt; font-weight: 800; line-height: 1; background: var(--purple); color: var(--yellow); padding: 1.2mm 5mm 1.6mm; border-radius: 3mm; letter-spacing: 1pt; }
+.course { font-family: var(--cond); font-size: 26pt; font-weight: 700; }
+.top-grid { display: grid; grid-template-columns: 1fr 205mm 104mm; column-gap: 6mm; align-items: center; }
+.qr-panel { background: var(--purple); color: var(--white); border: var(--bw) solid var(--ink); border-radius: 5mm; padding: 4mm 5mm 4.5mm; text-align: center; }
+.qr-head { font-family: var(--cond); font-size: 40pt; font-weight: 800; line-height: 1; color: var(--yellow); margin-bottom: 3mm; }
+.qr-url { font-family: var(--cond); font-size: 25pt; font-weight: 800; line-height: 1; color: var(--yellow); margin-top: 3mm; }
+.qr-games { font-size: 17pt; margin-top: 1.5mm; }
+h1 { font-family: var(--cond); font-size: 112pt; font-weight: 800; line-height: 0.84; letter-spacing: -1pt; margin: 5mm 0 0 -2mm; }
+.sub { font-family: var(--cond); font-size: 30pt; font-weight: 700; line-height: 1.08; margin-top: 6mm; }
+.hero img { width: 100%; height: auto; }
+
+/* 2. problem + HMW */
+.dark { background: var(--purple); color: var(--white); padding-top: 5mm; padding-bottom: 5mm; }
+.pb { display: grid; grid-template-columns: 1fr 150mm; column-gap: var(--g); align-items: start; }
+.label { font-family: var(--cond); font-size: 30pt; font-weight: 800; line-height: 1; margin-bottom: 2mm; color: var(--yellow); }
+.ps b { color: var(--yellow); }
+.stat-num { font-family: var(--cond); font-size: 86pt; font-weight: 800; line-height: 0.85; color: var(--yellow); letter-spacing: -1pt; }
+.stat-text { margin-top: 2mm; font-size: 22pt; }
+.cite { font-size: 15pt; opacity: 0.85; margin-top: 1.5mm; }
+.hmw-box { margin-top: 5mm; background: var(--yellow); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 5mm; padding: 4mm 9mm 5mm; }
+.hmw-label { font-family: var(--cond); font-size: 30pt; font-weight: 800; color: var(--purple); line-height: 1; margin-bottom: 1.5mm; }
+.hmw { font-family: var(--cond); font-size: 52pt; font-weight: 800; line-height: 0.98; text-wrap: balance; }
+
+/* 3. sensors + games */
+.light { padding-top: 6mm; padding-bottom: 5mm; }
+.sensors { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 6mm; margin-bottom: 3mm; }
+.sensor { display: grid; grid-template-columns: 36mm 1fr; column-gap: 3mm; align-items: center; border: var(--bw) solid var(--ink); border-radius: 4mm; padding: 2.5mm 3mm; }
+.sensor img { width: 36mm; height: auto; }
+.sensor b { font-family: var(--cond); font-size: 28pt; font-weight: 800; line-height: 1; display: block; }
+.sensor span { font-size: 19pt; line-height: 1.15; display: block; margin-top: 1mm; }
+.sensor .tag { display: inline-block; margin: 1.5mm 0 0; vertical-align: 0; }
+.games { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 7mm; }
+.game img { width: 100%; aspect-ratio: 420 / 250; object-fit: cover; object-position: center 70%; border: var(--bw) solid var(--ink); border-radius: 4mm; }
+.game.live img { border-width: 1.8mm; }
+.game figcaption { margin-top: 2.5mm; font-size: 21pt; line-height: 1.2; }
+.game figcaption b { font-family: var(--cond); font-size: 32pt; font-weight: 800; line-height: 1; display: block; margin-bottom: 0.5mm; }
+
+/* 4. story */
+.story { background: var(--yellow); padding-top: 4mm; padding-bottom: 5mm; }
+.frames { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 7mm; }
+.frame img { width: 100%; aspect-ratio: 480 / 290; object-fit: cover; object-position: center 70%; border: var(--bw) solid var(--ink); border-radius: 4mm; background: var(--white); }
+.frame figcaption { margin-top: 2.5mm; font-size: 21pt; line-height: 1.2; }
+.num { display: inline-grid; place-items: center; width: 9mm; height: 9mm; border-radius: 50%; background: var(--ink); color: var(--yellow); font-family: var(--cond); font-weight: 800; font-size: 20pt; margin-right: 1.5mm; vertical-align: 1pt; }
+.story .h { display: flex; justify-content: space-between; align-items: baseline; }
+.persona-note { font-family: 'DM Sans', Arial, sans-serif; font-size: 16pt; font-weight: 400; }
+
+/* 5. AI */
+.ai-band { padding-top: 3mm; padding-bottom: 3mm; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.flow { display: grid; grid-template-columns: 1fr 9mm 1fr 9mm 1fr 9mm 1.35fr 9mm 1fr; align-items: stretch; }
+.box { border: var(--bw) solid var(--ink); border-radius: 4mm; padding: 3mm 4.5mm 4mm; font-size: 22pt; line-height: 1.2; }
+.box b { font-family: var(--cond); font-size: 31pt; font-weight: 800; line-height: 1; display: block; margin-bottom: 1mm; }
+.box.ai { background: var(--yellow); }
+.box.code { background: var(--purple); color: var(--white); }
+.box.code b { color: var(--yellow); }
+.arrow { display: grid; place-items: center; font-size: 26pt; font-weight: 700; }
+.not { margin-top: 3.5mm; font-size: 21pt; }
+.not b { font-family: var(--cond); font-size: 28pt; font-weight: 800; margin-right: 2mm; }
+
+/* 6. how to play strip */
+.steps { background: var(--purple); color: var(--white); padding-top: 6mm; padding-bottom: 7mm; display: grid; grid-template-columns: auto 1fr; column-gap: 10mm; align-items: center; }
+.type-head { font-family: var(--cond); font-size: 32pt; font-weight: 800; line-height: 1; color: var(--white); }
+.type-url { font-family: var(--cond); font-size: 92pt; font-weight: 800; line-height: 0.95; color: var(--yellow); letter-spacing: 0.5pt; white-space: nowrap; }
+.steps ol { display: grid; gap: 2.5mm; font-size: 21pt; line-height: 1.15; }
+.steps li { display: flex; align-items: center; gap: 3mm; }
+.steps .n { flex: none; display: inline-grid; place-items: center; width: 10mm; height: 10mm; border-radius: 50%; background: var(--yellow); color: var(--ink); font-family: var(--cond); font-weight: 800; font-size: 22pt; }
+/* old footer (unused) */
+.foot { background: var(--purple); color: var(--white); padding-top: 5mm; padding-bottom: 5mm; display: grid; grid-template-columns: 1fr 94mm; column-gap: 8mm; align-items: center; }
+.play { font-family: var(--cond); font-size: 64pt; font-weight: 800; line-height: 0.95; }
+.play span { color: var(--yellow); }
+.how { font-size: 24pt; margin-top: 3mm; }
+.how li { display: flex; align-items: center; gap: 3mm; padding: 1mm 0; }
+.how .n { flex: none; display: inline-grid; place-items: center; width: 11mm; height: 11mm; border-radius: 50%; background: var(--yellow); color: var(--ink); font-family: var(--cond); font-weight: 800; font-size: 24pt; }
+.scan { font-family: var(--cond); font-size: 30pt; font-weight: 800; color: var(--yellow); margin-top: 3mm; }
+.qr { background: var(--white); border: var(--bw) solid var(--ink); border-radius: 4mm; padding: 3mm; }
+.qr img { width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <!-- 1. Hook -->
+  <header class="band top">
+    <div class="top-grid">
+      <div>
+        <div class="brand-row"><span class="brand">PADLESS</span></div>
+        <h1>Your phone is the controller.</h1>
+        <p class="sub">A game platform for 2030 that plays with the sensors you already carry. No joystick. No gamepad.</p>
+      </div>
+      <figure class="hero"><img src="assets/padless/hero.svg" alt="Mandy punches toward a laptop with her phone in her hand, and a pad on the screen bursts. Kai cheers. An old controller sleeps on the floor."></figure>
+      <div class="qr-panel">
+        <p class="qr-head">Scan to play</p>
+        <div class="qr"><img src="assets/padless/qr-imu.svg" alt="QR code to isdn1001.lbzeng.com/play"></div>
+        <p class="qr-url">isdn1001.lbzeng.com/play</p>
+        <p class="qr-games">Box · Fly · Save the shot</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Problem statement as HMW -->
+  <section class="band dark">
+    <div class="pb">
+      <div class="ps">
+        <p class="label">The problem</p>
+        <p>Year 2 friends who live off campus spend most evenings in one flat, but rarely play anything active. A court needs booking, sport needs gear, and a console has two controllers, so two play and the rest scroll. <b>Insight:</b> they have the time and the people. They lack a way to play that needs nothing extra.</p>
+      </div>
+      <div>
+        <p class="stat-num">96.8%</p>
+        <p class="stat-text">of people in Hong Kong already have a smartphone.</p>
+        <p class="cite">C&amp;SD, 2026</p>
+      </div>
+    </div>
+    <div class="hmw-box">
+      <p class="hmw-label">How might we</p>
+      <p class="hmw">let Year 2 friends who live off campus play active games together wherever they are, with nothing extra to buy or set up, so that moving and laughing together becomes part of an ordinary evening?</p>
+    </div>
+  </section>
+
+  <!-- 3. Platform: sensors and games -->
+  <section class="band light">
+    <h2 class="h">Sensors you already carry</h2>
+    <ul class="sensors">
+      <li class="sensor"><img src="assets/padless/s-phone.svg" alt=""><div><b>Phone</b><span>feels how hard you move</span><span class="tag">NOW</span></div></li>
+      <li class="sensor"><img src="assets/padless/s-camera.svg" alt=""><div><b>Laptop camera</b><span>sees where your body is</span><span class="tag">NOW</span></div></li>
+      <li class="sensor"><img src="assets/padless/s-earbuds.svg" alt=""><div><b>Earbuds</b><span>feel a head turn</span><span class="tag soon">2030</span></div></li>
+      <li class="sensor"><img src="assets/padless/s-watch.svg" alt=""><div><b>Watch</b><span>feels a wrist flick</span><span class="tag soon">2030</span></div></li>
+    </ul>
+    <h2 class="h">One platform, many games</h2>
+    <div class="games">
+      <figure class="game live"><img src="assets/padless/g-boxing.svg" alt="Mandy punches at a pad on a laptop with her phone in her hand."><figcaption><b>Boxing <span class="tag">PLAY NOW</span></b></figcaption></figure>
+      <figure class="game"><img src="assets/padless/g-flying.svg" alt="Jess leans with her arms out like wings, and a bird on the screen banks."><figcaption><b>Flying <span class="tag">PLAY NOW</span></b></figcaption></figure>
+      <figure class="game"><img src="assets/padless/g-keeper.svg" alt="Kai dives with his arms up to save a ball on the screen."><figcaption><b>Goalkeeper <span class="tag">PLAY NOW</span></b></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 4. Story -->
+  <section class="band story">
+    <h2 class="h">Hong Kong, 2030: a Tuesday night in Mandy's flat</h2>
+    <div class="frames">
+      <figure class="frame"><img src="assets/padless/story-1.svg" alt="Two friends hold the only two controllers. Mandy and Ben scroll on their phones."><figcaption><span class="num">1</span>One console, two controllers. Two play, two scroll.</figcaption></figure>
+      <figure class="frame"><img src="assets/padless/story-2.svg" alt="The laptop shows a code. Friends hold up their phones to scan in."><figcaption><span class="num">2</span>Kai opens Padless. Everyone scans in, and each phone becomes a controller.</figcaption></figure>
+      <figure class="frame"><img src="assets/padless/story-3.svg" alt="Mandy, Kai and Ben punch at the same time, each with a phone and their own pad on screen."><figcaption><span class="num">3</span>Everyone punches at once, each with their own pad. Mandy's bursts first.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 5. AI in and out -->
+  <section class="band ai-band">
+    <h2 class="h">The AI in boxing: what goes in and what comes out</h2>
+    <div class="flow">
+      <div class="box"><b>In</b>The laptop camera picture, many times a second, and the phone's motion readings.</div>
+      <div class="arrow">▶</div>
+      <div class="box ai"><b>AI model</b>MediaPipe Pose Landmarker (lite), in the browser.</div>
+      <div class="arrow">▶</div>
+      <div class="box ai"><b>AI out</b>33 body points. Padless uses the wrists to find each fist.</div>
+      <div class="arrow">▶</div>
+      <div class="box code"><b>Rules (normal code)</b>Was a fist on the pad in the last 0.45&nbsp;s? Did the phone feel a punch over 1.4&nbsp;g? Both: the pad breaks.</div>
+      <div class="arrow">▶</div>
+      <div class="box"><b>You see and hear</b>The pad bursts, a punch sound, your score.</div>
+    </div>
+  </section>
+
+  <!-- 6. Try it -->
+  <footer class="band steps">
+    <div>
+      <p class="type-head">On your laptop, type</p>
+      <p class="type-url">isdn1001.lbzeng.com/play</p>
+    </div>
+    <ol>
+      <li><span class="n">1</span>Allow the camera.</li>
+      <li><span class="n">2</span>Scan the code on the laptop with your phone.</li>
+      <li><span class="n">3</span>Pick a game: box, fly or save the shot.</li>
+    </ol>
+  </footer>
+
+</main>
+</body>
+</html>
