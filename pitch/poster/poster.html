@@ -9,27 +9,28 @@
 @font-face { font-family: 'DM Sans'; font-style: italic; font-weight: 400; src: url('fonts/dm-sans-latin-400-italic.woff2') format('woff2'); }
 @font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; src: url('fonts/dm-sans-latin-500-normal.woff2') format('woff2'); }
 @font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 700; src: url('fonts/dm-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; src: url('fonts/barlow-condensed-latin-800-normal.woff2') format('woff2'); }
 
 /* A1 portrait: 594 x 841 mm */
 @page { size: 594mm 841mm; margin: 0; }
 
+/* Four colours only, like a flat cartoon flyer: yellow, deep purple, black, white. */
 :root {
-  --ink: #16202A;
-  --paper: #F6F4EF;
-  --body: #3C4650;
-  --accent: #B3470E;
-  --accent-light: #F2A36B;
-  --line: #CFC9BD;
-  --night: #16202A;
-  --night-2: #222E3A;
-  --cream: #F1EDE4;
-  --mist: #C4CDD5;
+  --yellow: #FFD21F;
+  --purple: #2E2152;
+  --purple-line: #54457F;
+  --ink: #111111;
+  --white: #FFFFFF;
 
   --m: 24mm;      /* side margin */
-  --g: 11mm;      /* gutter */
-  --sec: 2.6mm;    /* space between rows */
+  --g: 10mm;      /* gutter */
+  --bw: 1.1mm;    /* thick black outline */
 
-  --arrow-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 8h18M13 2l7 6-7 6' fill='none' stroke='%23B3470E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 8h18M13 2l7 6-7 6' fill='none' stroke='%23111111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --arrow-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M1 8h18M13 2l7 6-7 6' fill='none' stroke='%23FFD21F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
@@ -38,231 +39,224 @@ body {
   width: 594mm;
   height: 841mm;
   overflow: hidden;
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
   font-family: 'DM Sans', Arial, sans-serif;
-  font-size: 24pt;
-  line-height: 1.26;
+  font-size: 21pt;
+  line-height: 1.22;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-p, h1, h2, h3, ul, ol, figure, figcaption, table { margin: 0; padding: 0; }
+p, h1, h2, h3, ul, ol, figure, figcaption { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
+img { display: block; }
 
 .poster { width: 594mm; height: 841mm; display: flex; flex-direction: column; }
+.band { padding-left: var(--m); padding-right: var(--m); }
 
 .to {
   display: inline-block;
-  width: 0.95em;
-  height: 0.62em;
+  width: 0.95em; height: 0.62em;
   margin: 0 0.18em 0 0.1em;
-  background: var(--arrow-accent) center / contain no-repeat;
+  background: var(--arrow) center / contain no-repeat;
   vertical-align: 0.02em;
 }
+.dark .to { background-image: var(--arrow-y); }
 
-/* ---------- 1 + 2. header and the problem ---------- */
-.top { background: var(--night); color: var(--cream); padding: 10mm var(--m) 9mm; }
-.top-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: center; }
-.title-col { grid-column: 1 / 8; }
-.brand { font-size: 50pt; font-weight: 700; line-height: 1; letter-spacing: -0.5pt; color: var(--accent-light); }
-.brand-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; }
-.course { font-size: 22pt; color: var(--mist); text-align: right; }
-h1 {
-  font-size: 90pt;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -3pt;
-  color: var(--cream);
-  margin: 3mm 0 0 -2mm;
-}
-.sub { font-size: 32pt; line-height: 1.2; color: var(--cream); margin-top: 3mm; }
-
-.age-card {
-  grid-column: 8 / 13;
-  background: var(--night-2);
-  border-radius: 6mm;
-  padding: 0.6mm 8mm 3mm;
-}
-.age { padding: 3.2mm 0; }
-.age + .age { border-top: 0.6mm solid #3A4856; }
-.age-label { font-weight: 700; color: var(--accent-light); margin-right: 1mm; }
-.persona-note { font-size: 17pt; line-height: 1.25; color: #C4CDD5; margin-top: 1.5mm; }
-.low-tag { display: inline-block; font-size: 15pt; font-weight: 700; background: var(--accent); color: #F1EDE4; padding: 0.3mm 2mm; border-radius: 3mm; margin: 0 1.5mm 0 1.5mm; vertical-align: 2pt; }
-.age-text { font-size: 24pt; line-height: 1.22; color: var(--cream); }
-/* 2. stat and survey */
-.row.pb { grid-template-columns: 192mm 1fr; }
-.stat { grid-column: 1; align-self: center; }
-.stat-kind, .survey-kind { font-size: 20pt; font-weight: 700; line-height: 1.2; color: var(--body); margin-bottom: 2mm; }
-.stat-num { font-size: 84pt; font-weight: 700; line-height: 0.95; letter-spacing: -2.5pt; color: var(--accent); }
-.stat-text { font-size: 24pt; line-height: 1.26; color: var(--ink); margin-top: 3mm; }
-.survey {
-  grid-column: 2;
-  align-self: stretch;
-  background: #FFFFFF;
-  border: 0.5mm solid var(--line);
-  border-left: 2.6mm solid var(--ink);
-  border-radius: 1.5mm;
-  padding: 3mm 6mm 3mm;
-}
-.survey-head { font-size: 24pt; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: 1.5mm; }
-.survey li { font-size: 24pt; line-height: 1.22; padding: 0.6mm 0 0.6mm 6mm; position: relative; }
-.survey li::before { content: ''; position: absolute; left: 0; top: 3.2mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--accent); }
-.survey q { quotes: '“' '”'; font-weight: 700; color: var(--accent); white-space: nowrap; }
-
-/* ---------- body rows ---------- */
-.main { flex: 1; padding: 2mm var(--m) 4mm; display: flex; flex-direction: column; justify-content: space-between; }
-.row { margin-top: var(--sec); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: start; }
+/* Section headings: bold condensed type with a thick rule, like the flyer's headline. */
 .h {
-  font-size: 32pt;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.4pt;
-  color: var(--ink);
-  border-top: 1mm solid var(--ink);
+  font-family: var(--cond);
+  font-size: 40pt;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.2pt;
   padding-top: 3mm;
+  border-top: 1.6mm solid var(--ink);
   margin-bottom: 3.5mm;
 }
-.label { font-size: 24pt; font-weight: 700; color: var(--accent); line-height: 1.2; margin-bottom: 1.5mm; }
+.dark .h { border-color: var(--yellow); color: var(--yellow); }
+.label { font-family: var(--cond); font-size: 28pt; font-weight: 800; line-height: 1; margin-bottom: 1.5mm; }
 
+/* ---------- 1. header (yellow) ---------- */
+.top { background: var(--yellow); padding-top: 9mm; padding-bottom: 8mm; position: relative; }
+.top-grid { display: grid; grid-template-columns: 1fr 236mm; column-gap: 6mm; align-items: end; }
+.brand-row { display: flex; align-items: baseline; gap: 6mm; }
+.brand {
+  font-family: var(--cond); font-size: 46pt; font-weight: 800; line-height: 1;
+  background: var(--purple); color: var(--yellow);
+  padding: 1.2mm 5mm 1.6mm; border-radius: 3mm; letter-spacing: 1pt;
+}
+.course { font-family: var(--cond); font-size: 25pt; font-weight: 700; line-height: 1.1; }
+h1 {
+  font-family: var(--cond);
+  font-size: 124pt;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -1pt;
+  margin: 5mm 0 0 -2mm;
+}
+.sub { font-family: var(--cond); font-size: 31pt; font-weight: 700; line-height: 1.05; margin-top: 4mm; }
+.hero img { width: 100%; height: auto; }
 
-/* 3. reframe, problem statement, how might we */
-.reframe-col { grid-column: 10 / 13; grid-row: 1; }
-.ps-col { grid-column: 1 / 10; grid-row: 1; }
-.reframe { font-size: 23pt; font-weight: 500; line-height: 1.22; color: var(--ink); }
-.ps { color: var(--ink); font-size: 23pt; }
-.insight-label { margin-top: 3mm; }
+.ages { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 7mm; margin-top: 4mm; }
+.age {
+  background: var(--white);
+  border: var(--bw) solid var(--ink);
+  border-radius: 4mm;
+  display: grid; grid-template-columns: 42mm 1fr; column-gap: 3mm; align-items: center;
+  padding: 2mm 5mm 2mm 2mm;
+}
+.age img { width: 42mm; height: auto; }
+.age-label { font-family: var(--cond); font-size: 30pt; font-weight: 800; line-height: 1; display: block; margin-bottom: 1mm; }
+.age-text { font-size: 20pt; line-height: 1.2; }
+.low-tag {
+  display: inline-block; font-family: var(--cond); font-size: 20pt; font-weight: 800; letter-spacing: 0.5pt;
+  background: var(--purple); color: var(--yellow); padding: 0.3mm 2.4mm 0.6mm; border-radius: 2mm;
+  margin-left: 2mm; vertical-align: 4pt;
+}
+.persona-note { font-size: 15pt; line-height: 1; position: absolute; right: var(--m); bottom: 2.2mm; }
+
+/* ---------- 2 + 3. the problem (purple) ---------- */
+.dark { background: var(--purple); color: var(--white); padding-top: 5mm; padding-bottom: 5mm; }
+.pb { display: grid; grid-template-columns: 200mm 1fr; column-gap: var(--g); align-items: stretch; }
+.stat-num { font-family: var(--cond); font-size: 92pt; font-weight: 800; line-height: 0.85; color: var(--yellow); letter-spacing: -1pt; }
+.stat-text { margin-top: 3mm; text-wrap: balance; }
+.survey {
+  background: var(--white); color: var(--ink);
+  border: var(--bw) solid var(--ink); border-radius: 4mm;
+  padding: 3mm 6mm 3mm;
+}
+.survey-head { font-family: var(--cond); font-size: 30pt; font-weight: 800; line-height: 1; margin-bottom: 2mm; }
+.survey li { padding: 0.8mm 0 0.8mm 7mm; position: relative; }
+.survey li::before { content: ''; position: absolute; left: 0; top: 3.4mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; background: var(--purple); }
+.survey q { quotes: '“' '”'; font-weight: 700; color: var(--purple); background: var(--yellow); padding: 0 1mm; white-space: nowrap; }
+
+.ps-row { display: grid; grid-template-columns: 1fr 140mm; column-gap: var(--g); margin-top: 4mm; }
+.dark .label { color: var(--yellow); }
+.ps b { color: var(--yellow); }
+.reframe { font-size: 24pt; font-weight: 500; line-height: 1.22; text-wrap: balance; }
 .hmw-box {
-  grid-column: 1 / 13;
-  margin-top: 2.5mm;
-  border-left: 2.6mm solid var(--accent);
-  padding: 0.5mm 0 1mm 8mm;
+  margin-top: 5mm;
+  background: var(--yellow); color: var(--ink);
+  border: var(--bw) solid var(--ink); border-radius: 5mm;
+  padding: 3mm 8mm 4mm;
 }
-.hmw-label { font-size: 28pt; font-weight: 700; color: var(--accent); line-height: 1.1; margin-bottom: 2mm; }
-.hmw { font-size: 38pt; font-weight: 700; line-height: 1.1; letter-spacing: -1pt; color: var(--ink); }
+.hmw-label { font-family: var(--cond); font-size: 28pt; font-weight: 800; line-height: 1; color: var(--purple); margin-bottom: 1mm; }
+.hmw { font-family: var(--cond); font-size: 46pt; font-weight: 800; line-height: 0.98; text-wrap: balance; }
 
-/* 4. Freeze */
-.shot { grid-column: 1; border-radius: 3mm; overflow: hidden; line-height: 0; background: var(--night); }
-.shot img { width: 100%; height: auto; display: block; }
-.freeze-text { grid-column: 2; }
-.games li { padding: 2.6mm 0; border-bottom: 0.4mm solid var(--line); }
-.games li:first-child { padding-top: 0; }
-.games b { color: var(--accent); }
-.then { font-weight: 700; font-size: 28pt; line-height: 1.15; margin-top: 4mm; padding: 1.5mm 0 1.5mm 5mm; border-left: 2.6mm solid var(--accent); }
-.facts { display: flex; flex-wrap: wrap; gap: 2.5mm; margin-top: 5mm; }
-.chip { background: var(--cream); border: 0.4mm solid var(--line); border-radius: 20mm; padding: 1mm 4mm; font-size: 20pt; line-height: 1.2; }
+/* ---------- 4 + 5. Freeze and the AI (white) ---------- */
+.light { padding-top: 4mm; padding-bottom: 4mm; }
+.fz { display: grid; grid-template-columns: 140mm 1fr; column-gap: var(--g); align-items: center; }
+.shot { border: var(--bw) solid var(--ink); border-radius: 4mm; overflow: hidden; background: var(--ink); }
+.shot img { width: 100%; height: auto; }
+.games { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 6mm; }
+.games li { padding: 1.5mm 0 2mm; border-top: 0.6mm solid var(--ink); border-bottom: 0.6mm solid var(--ink); }
+.games b { display: block; }
+.games b { font-family: var(--cond); font-size: 27pt; font-weight: 800; margin-right: 1mm; }
+.then {
+  margin-top: 3mm;
+  font-family: var(--cond); font-size: 32pt; font-weight: 800; line-height: 1;
+  background: var(--purple); color: var(--yellow);
+  border-radius: 4mm; padding: 2.2mm 5mm 2.6mm; text-wrap: balance;
+}
+.facts { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 3mm; }
+.chip { border: 0.8mm solid var(--ink); border-radius: 20mm; padding: 0.6mm 3.5mm; font-size: 18pt; line-height: 1.2; font-weight: 500; }
 
-/* 5. how the AI works */
-.ai { grid-column: 1 / 13; }
-.ai-cols { grid-template-columns: 1.05fr 9mm 0.85fr 9mm 1fr 9mm 1.3fr 9mm 0.95fr; }
-.brackets { display: grid; margin-bottom: 2mm; }
-.br { font-size: 20pt; font-weight: 700; line-height: 1.1; padding-bottom: 1.5mm; border-bottom: 1mm solid; }
-.br-ai { grid-column: 3 / 6; color: var(--accent); border-color: var(--accent); }
-.br-code { grid-column: 7 / 8; color: var(--ink); border-color: var(--ink); }
-.flow { display: grid; align-items: stretch; }
-.step { border-radius: 3mm; padding: 4mm 4.5mm 4.5mm; font-size: 20pt; line-height: 1.22; }
-.step-k { font-size: 22pt; font-weight: 700; line-height: 1.12; margin-bottom: 1.5mm; }
-.s-io { background: var(--cream); border: 0.5mm solid var(--line); }
-.s-ai { background: var(--accent); color: #FFF8F1; }
-.s-code { background: var(--night); color: var(--cream); }
-.s-code .step-k { color: var(--accent-light); }
-.arrow { display: flex; align-items: center; justify-content: center; }
-.arrow svg { width: 7mm; height: 7mm; }
-.not { margin-top: 3mm; display: flex; gap: 5mm; align-items: baseline; }
-.not .label { margin: 0; white-space: nowrap; }
-
-/* 6. redesign */
-.change li { padding: 2.2mm 0; border-bottom: 0.4mm solid var(--line); font-size: 22pt; line-height: 1.22; }
-.change li:first-child { border-top: 0.4mm solid var(--line); }
-.change b { color: var(--accent); margin-right: 1.5mm; }
-.change .new { font-weight: 500; color: var(--ink); }
-.change-head { font-size: 20pt; font-weight: 700; color: var(--ink); margin-bottom: 2mm; }
-
-/* 7. storyboard */
-.rs { grid-template-columns: 192mm 1fr; }
-.fz { grid-template-columns: 192mm 1fr; }
-.redesign { grid-column: 1; }
-.story { grid-column: 2; }
-.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm 7mm; }
-.panel img, .panel .ph { width: 100%; aspect-ratio: 480 / 300; display: block; border-radius: 2.5mm; background: var(--cream); }
-.panel img { border: 0.4mm solid var(--line); }
-.panel .ph { border: 0.8mm dashed var(--accent); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 20pt; font-weight: 700; color: var(--accent); padding: 3mm; }
-.cap { margin-top: 1.5mm; font-size: 20pt; line-height: 1.18; }
-.cap .num { color: var(--accent); font-weight: 700; margin-right: 1.5mm; }
-.cap .sh { font-weight: 700; }
-.cap em { color: var(--body); }
-
-/* 8. failed, 9. effects */
-.effects { grid-column: 1 / 13; }
-.eff-good { grid-column: 1 / 5; }
-.eff-bad { grid-column: 5 / 13; }
-.eff-row { margin-top: 0; }
-.fails li { display: grid; grid-template-columns: 6mm 1fr; padding: 1.8mm 0; border-bottom: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
-.fails li:first-child { border-top: 0.4mm solid var(--line); }
-.fails .n { color: var(--accent); font-weight: 700; }
-.fix { color: var(--body); }
-.good { display: flex; flex-wrap: wrap; gap: 2mm; }
-.bad li { padding: 1.8mm 0; border-bottom: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
-.bad li:first-child { border-top: 0.4mm solid var(--line); }
-.bad b { font-weight: 700; }
-
-/* 8. what failed, 9. risks */
-.failed { grid-column: 1 / 13; }
-.fail-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--g); }
-.fail-grid li { display: grid; grid-template-columns: 7mm 1fr; padding: 1.6mm 0 1.8mm; border-top: 0.4mm solid var(--line); font-size: 20pt; line-height: 1.22; }
-.fail-grid li:nth-child(n+4) { border-bottom: 0.4mm solid var(--line); }
-.fail-grid .n { color: var(--accent); font-weight: 700; }
-.fail-grid .new { font-weight: 700; color: var(--ink); }
-.fail-grid li > span:last-child, .stat-text, .cap, .then, .survey li, .reframe, .hmw { text-wrap: balance; }
+.ai { margin-top: 4mm; }
+.ai-cols { display: grid; grid-template-columns: 1.05fr 9mm 0.9fr 9mm 1fr 9mm 1.3fr 9mm 0.95fr; }
+.brackets { margin-bottom: 2mm; }
+.br { font-family: var(--cond); font-size: 24pt; font-weight: 800; line-height: 1; padding-bottom: 1.2mm; border-bottom: 1.2mm solid var(--ink); }
+.br-ai { grid-column: 3 / 6; }
+.br-code { grid-column: 7 / 8; color: var(--purple); border-color: var(--purple); }
+.flow { align-items: stretch; }
+.step { border: var(--bw) solid var(--ink); border-radius: 4mm; padding: 2.5mm 4mm 3mm; font-size: 18.5pt; line-height: 1.22; }
 .step p { text-wrap: pretty; }
-.risks { margin-top: 2.5mm; display: flex; gap: 5mm; align-items: baseline; font-size: 20pt; line-height: 1.22; }
-.risks .label { margin: 0; white-space: nowrap; }
-.risks .new { font-weight: 700; }
-.risks .sep { color: var(--accent); font-weight: 700; margin: 0 1.5mm; }
+.step-k { font-family: var(--cond); font-size: 26pt; font-weight: 800; line-height: 1; margin-bottom: 1.5mm; }
+.s-io { background: var(--white); }
+.s-ai { background: var(--yellow); }
+.s-code { background: var(--purple); color: var(--white); }
+.s-code .step-k { color: var(--yellow); }
+.arrow { display: flex; align-items: center; justify-content: center; }
+.arrow svg { width: 8mm; height: 8mm; }
+.not { margin-top: 3mm; display: flex; gap: 5mm; align-items: baseline; }
+.not .label { margin: 0; white-space: nowrap; font-size: 30pt; }
 
-/* ---------- 10. footer ---------- */
-.foot {
-  background: var(--night);
-  color: var(--cream);
-  padding: 5mm var(--m) 5.5mm;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+/* ---------- 6 + 7. redesign and storyboard (yellow) ---------- */
+.story-band { background: var(--yellow); padding-top: 4mm; padding-bottom: 4mm; }
+.rs { display: grid; grid-template-columns: 166mm 1fr; column-gap: var(--g); align-items: start; }
+.change-head { font-weight: 700; margin-bottom: 2mm; font-size: 21pt; }
+.change li { padding: 1.3mm 0; border-bottom: 0.6mm solid var(--ink); font-size: 19pt; line-height: 1.2; }
+.change li:first-child { border-top: 0.6mm solid var(--ink); }
+.change b { font-family: var(--cond); font-size: 25pt; font-weight: 800; margin-right: 1.5mm; }
+.change .new { font-weight: 700; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3mm 4mm; }
+.panel img { width: 100%; aspect-ratio: 480 / 300; border: var(--bw) solid var(--ink); border-radius: 3mm; background: var(--white); }
+.cap { margin-top: 1mm; font-size: 17pt; line-height: 1.16; text-wrap: balance; }
+.cap .num {
+  display: inline-block; min-width: 7mm; text-align: center;
+  font-family: var(--cond); font-weight: 800; font-size: 21pt; line-height: 1.2;
+  background: var(--ink); color: var(--yellow); border-radius: 50%; margin-right: 1.5mm;
 }
-.play { font-size: 42pt; font-weight: 700; line-height: 1.1; letter-spacing: -0.5pt; }
-.play span { color: var(--accent-light); }
-.req { font-size: 24pt; color: var(--mist); }
+.cap .sh { font-weight: 700; }
+
+/* ---------- 8 + 9. failed and risks (white) ---------- */
+.fail-band { padding-top: 4mm; padding-bottom: 4mm; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.rf { display: grid; grid-template-columns: 268mm 1fr; column-gap: 12mm; align-items: start; }
+.fail-grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-flow: column; grid-template-rows: repeat(3, auto); column-gap: 7mm; }
+.fail-grid li { display: grid; grid-template-columns: 9mm 1fr; padding: 1.2mm 0 1.4mm; border-top: 0.6mm solid var(--ink); font-size: 19pt; line-height: 1.2; }
+.fail-grid li:nth-child(3), .fail-grid li:nth-child(6) { border-bottom: 0.6mm solid var(--ink); }
+.fail-grid li > span:last-child { text-wrap: balance; }
+.fail-grid .n { font-family: var(--cond); font-size: 28pt; font-weight: 800; line-height: 0.9; }
+.fail-grid .new { font-weight: 700; }
+.risks { margin-top: 2.5mm; display: flex; gap: 4mm; align-items: baseline; font-size: 19pt; line-height: 1.22; }
+.risks .label { margin: 0; white-space: nowrap; font-size: 30pt; }
+.risks .new { font-weight: 700; }
+.risks .sep { font-weight: 700; margin: 0 1.5mm; }
+
+/* ---------- 10. footer (purple) ---------- */
+.foot {
+  background: var(--purple); color: var(--white);
+  padding-top: 4mm; padding-bottom: 5mm;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.play { font-family: var(--cond); font-size: 54pt; font-weight: 800; line-height: 1; }
+.play span { color: var(--yellow); }
+.req { font-size: 24pt; }
 </style>
 </head>
 <body>
 <div class="poster">
 
-  <!-- 1. Header and 2. The problem -->
-  <header class="top">
+  <!-- 1. Header: title, the four friends, and Mandy growing up -->
+  <header class="top band">
     <div class="top-grid">
       <div class="title-col">
-        <div class="brand-row"><p class="brand">Freeze</p><p class="course">ISDN 1001 · Leisure, Entertainment and Culture in 2030</p></div>
-        <h1>“We should play<br>sometime.”</h1>
+        <div class="brand-row"><p class="brand">FREEZE</p><p class="course">ISDN 1001 · Leisure, Entertainment and Culture in 2030</p></div>
+        <h1>“We should play sometime.”</h1>
         <p class="sub">A playground game, rebuilt for friends who stopped playing.</p>
       </div>
-      <div class="age-card">
-        <div class="age">
-          <p class="age-text"><span class="age-label">Mandy at 8</span> Plays red light, green light in the playground every break.</p>
-        </div>
-        <div class="age">
-          <p class="age-text"><span class="age-label">Mandy at 15</span> Plays basketball 3 times a week. School sets the time, team, court and coach.</p>
-        </div>
-        <div class="age">
-          <p class="age-text"><span class="age-label">Mandy at 20</span><span class="low-tag">Low point</span> Sits with her friends most evenings. Everyone is on their phone.</p>
-        </div>
-        <p class="persona-note">Mandy is a persona built from published research.</p>
+      <figure class="hero"><img src="assets/cartoon/hero.svg" alt="Mandy and three friends freeze in funny poses in front of a laptop that says Freeze. Mandy wobbles on one foot."></figure>
+    </div>
+    <div class="ages">
+      <div class="age">
+        <img src="assets/cartoon/age-8.svg" alt="Mandy at 8 runs in a game of red light, green light.">
+        <p class="age-text"><span class="age-label">Mandy at 8</span>Plays red light, green light in the playground every break.</p>
+      </div>
+      <div class="age">
+        <img src="assets/cartoon/age-15.svg" alt="Mandy at 15 dribbles a basketball at school.">
+        <p class="age-text"><span class="age-label">Mandy at 15</span>Plays basketball 3 times a week. School sets the time, team, court and coach.</p>
+      </div>
+      <div class="age">
+        <img src="assets/cartoon/age-20.svg" alt="Mandy at 20 sits on a sofa next to a friend, and both look at their phones.">
+        <p class="age-text"><span class="age-label">Mandy at 20<span class="low-tag">LOW POINT</span></span>Sits with her friends most evenings. Everyone is on their phone.</p>
       </div>
     </div>
+    <p class="persona-note">Mandy is a persona built from published research.</p>
   </header>
 
-  <main class="main">
-
-    <!-- 2. The problem: published stat and first survey answer -->
-    <section class="row pb">
+  <!-- 2 + 3. The problem -->
+  <section class="dark band">
+    <div class="pb">
       <div class="stat">
         <p class="stat-num">53.8%</p>
         <p class="stat-text">of Hong Kong adults don’t meet the WHO activity target. Lack of time is the top reason for adults (LCSD, 2023). My 5&nbsp;pilot answers had the time, but no game.</p>
@@ -275,26 +269,26 @@ h1 {
           <li>What stopped a game: <q>No equipment or space</q>, <q>Feels awkward</q>, <q>Nobody suggests it</q>.</li>
         </ul>
       </div>
-    </section>
-
-    <!-- 3. Reframe, problem statement and how might we -->
-    <section class="row">
-      <div class="reframe-col">
-        <p class="label">Reframe</p>
-        <p class="reframe">From “find a time when everyone’s free” to “start a game in the time friends already share.”</p>
-      </div>
+    </div>
+    <div class="ps-row">
       <div class="ps-col">
         <p class="label">Problem statement</p>
         <p class="ps">Year 2 students in hall sit with friends most evenings, and they miss playing together. At school, someone else set up every game. Now a game needs a plan, rules, and equipment or a court. Some games cause injuries. And nobody wants to look bad. So nobody suggests one, and they reach for their phones. <b>Insight:</b> They don’t lack time together. They lack a game that starts easily, where nobody is singled out.</p>
       </div>
-      <div class="hmw-box">
-        <p class="hmw-label">How might we</p>
-        <p class="hmw">make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?</p>
+      <div class="reframe-col">
+        <p class="label">Reframe</p>
+        <p class="reframe">From “find a time when everyone’s free” to “start a game in the time friends already share.”</p>
       </div>
-    </section>
+    </div>
+    <div class="hmw-box">
+      <p class="hmw-label">How might we</p>
+      <p class="hmw">make starting an in-person game as easy as reaching for a phone, for Year 2 friends in hall, in order to get everyone laughing and moving, sporty or not?</p>
+    </div>
+  </section>
 
-    <!-- 4. Freeze -->
-    <section class="row fz">
+  <!-- 4 + 5. Freeze and how the AI works -->
+  <section class="light band">
+    <div class="fz">
       <figure class="shot">
         <img src="assets/03-shapes-fill.png" alt="The Shapes game on a laptop screen. Four practice players stand in a line inside a yellow outline. The screen says Fill the shape, and the bar shows the outline is 75% filled.">
       </figure>
@@ -314,58 +308,74 @@ h1 {
           <li class="chip">Up to 6 players</li>
         </ul>
       </div>
-    </section>
+    </div>
 
-    <!-- 5. How the AI works -->
-    <section class="row">
-      <div class="ai">
-        <h2 class="h">The AI: what goes in and what comes out</h2>
-        <div class="brackets ai-cols" aria-hidden="true">
-          <p class="br br-ai">AI</p>
-          <p class="br br-code">Normal code</p>
+    <div class="ai">
+      <h2 class="h">The AI: what goes in and what comes out</h2>
+      <div class="brackets ai-cols" aria-hidden="true">
+        <p class="br br-ai">AI</p>
+        <p class="br br-code">Normal code</p>
+      </div>
+      <div class="flow ai-cols" role="img" aria-label="Flow from left to right. The camera picture goes into the AI model. The AI model gives body points. Normal code checks the rules. Players see and hear the result.">
+        <div class="step s-io">
+          <p class="step-k">In</p>
+          <p>The camera picture, 480&nbsp;×&nbsp;270 pixels, many times a second. It stays on the laptop.</p>
         </div>
-        <div class="flow ai-cols" role="img" aria-label="Flow from left to right. The camera picture goes into the AI model. The AI model gives body points. Normal code checks the rules. Players see and hear the result.">
-          <div class="step s-io">
-            <p class="step-k">In</p>
-            <p>The camera picture, 480&nbsp;×&nbsp;270 pixels, many times a second. It stays on the laptop.</p>
-          </div>
-          <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#16202A"/></svg></div>
-          <div class="step s-ai">
-            <p class="step-k">AI model</p>
-            <p>MediaPipe Pose Landmarker (lite), running in the browser.</p>
-          </div>
-          <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#B3470E"/></svg></div>
-          <div class="step s-ai">
-            <p class="step-k">AI out</p>
-            <p>Up to 6 people, each as 33 body points, plus a body outline in Shapes rounds.</p>
-          </div>
-          <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#16202A"/></svg></div>
-          <div class="step s-code">
-            <p class="step-k">Rules</p>
-            <ul>
-              <li>Is the outline filled?</li>
-              <li>Are hands above heads?</li>
-              <li>Does each pose match?</li>
-              <li>Who moved during the freeze?</li>
-              <li>Is anyone moving too fast?</li>
-            </ul>
-          </div>
-          <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#16202A"/></svg></div>
-          <div class="step s-io">
-            <p class="step-k">Players see and hear</p>
-            <p>Name tags, the team score, and a voice tip, such as “Someone moved.”</p>
-          </div>
+        <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#111111"/></svg></div>
+        <div class="step s-ai">
+          <p class="step-k">AI model</p>
+          <p>MediaPipe Pose Landmarker (lite), running in the browser.</p>
         </div>
-        <div class="not">
-          <p class="label">What it doesn’t do</p>
-          <p>It doesn’t record. It doesn’t recognise faces or names. It doesn’t send the picture anywhere.</p>
+        <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#111111"/></svg></div>
+        <div class="step s-ai">
+          <p class="step-k">AI out</p>
+          <p>Up to 6 people, each as 33 body points, plus a body outline in Shapes rounds.</p>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#111111"/></svg></div>
+        <div class="step s-code">
+          <p class="step-k">Rules</p>
+          <ul>
+            <li>Is the outline filled?</li>
+            <li>Are hands above heads?</li>
+            <li>Does each pose match?</li>
+            <li>Who moved during the freeze?</li>
+            <li>Is anyone moving too fast?</li>
+          </ul>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L8.5 5 L2 9 Z" fill="#111111"/></svg></div>
+        <div class="step s-io">
+          <p class="step-k">Players see and hear</p>
+          <p>Name tags, the team score, and a voice tip, such as “Someone moved.”</p>
         </div>
       </div>
-    </section>
+      <div class="not">
+        <p class="label">What it doesn’t do</p>
+        <p>It doesn’t record. It doesn’t recognise faces or names. It doesn’t send the picture anywhere.</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- 6. Redesign and 7. Storyboard -->
-    <section class="row rs">
-      <div class="redesign">
+  <!-- 7. Storyboard -->
+  <section class="story-band band">
+    <div class="story">
+        <h2 class="h">Hong Kong, 2030: how a Tuesday night in hall could look</h2>
+        <div class="board">
+          <figure class="panel"><img src="assets/cartoon/storyboard-1.svg" alt="Four friends sit on a sofa in the common room at 9 pm, each looking at a phone."><figcaption class="cap"><span class="num">1</span><span class="sh">Wide shot, common room, 9&nbsp;pm.</span> Nobody talks.</figcaption></figure>
+          <figure class="panel"><img src="assets/cartoon/storyboard-2.svg" alt="Kai starts Freeze on the common-room screen."><figcaption class="cap"><span class="num">2</span><span class="sh">Close-up.</span> <em>“One round?”</em></figcaption></figure>
+          <figure class="panel"><img src="assets/cartoon/storyboard-3.svg" alt="Name tags appear over every head, Mandy’s too."><figcaption class="cap"><span class="num">3</span><span class="sh">Medium shot.</span> <em>“It sees me.”</em></figcaption></figure>
+          <figure class="panel"><img src="assets/cartoon/storyboard-4.svg" alt="A wall shape appears on the screen, and everyone steps in to fill it."><figcaption class="cap"><span class="num">4</span><span class="sh">Wide shot.</span> <em>“Fill the shape!”</em></figcaption></figure>
+          <figure class="panel"><img src="assets/cartoon/storyboard-5.svg" alt="Mandy wobbles on one foot during the freeze, and her friends laugh."><figcaption class="cap"><span class="num">5</span><span class="sh">Close-up.</span> <em>“Freeze!”</em> Mandy wobbles on one foot. She laughs hardest.</figcaption></figure>
+          <figure class="panel"><img src="assets/cartoon/storyboard-6.svg" alt="The screen shows a team score of 82, and the voice says someone moved."><figcaption class="cap"><span class="num">6</span><span class="sh">Screen.</span> <em>“Someone moved.”</em> Mandy: <em>“Again!”</em></figcaption></figure>
+          <figure class="panel"><img src="assets/cartoon/storyboard-7.svg" alt="Neighbours join halfway, and the phones lie on the sofa."><figcaption class="cap"><span class="num">7</span><span class="sh">Wide shot.</span> Neighbours join halfway. Phones lie on the sofa.</figcaption></figure>
+          <figure class="panel"><img src="assets/cartoon/storyboard-8.svg" alt="Three small scenes of friends who could play Freeze on screens in a hall, a library and a canteen."><figcaption class="cap"><span class="num">8</span><span class="sh">Montage.</span> Next Tuesday, Mandy asks first. By 2030, any screen with a camera could run it.</figcaption></figure>
+        </div>
+    </div>
+  </section>
+
+  <!-- 6. Redesign, 8. what failed, and 9. risks -->
+  <section class="fail-band band">
+    <div class="rf">
+        <div class="redesign">
         <h2 class="h">Adaptive redesign</h2>
         <p class="change-head">From red light, green light and console games:</p>
         <ul class="change">
@@ -376,42 +386,23 @@ h1 {
           <li><b>The place</b>a playground or a living room <span class="to"></span><span class="new">any room with 2 to 4 metres of floor.</span></li>
         </ul>
       </div>
-      <div class="story">
-        <h2 class="h">Hong Kong, 2030: how a Tuesday night in hall could look</h2>
-        <div class="board">
-          <figure class="panel"><img src="assets/storyboard-1.svg" alt="Four friends sit on a sofa in the common room at 9 pm, each looking at a phone."><figcaption class="cap"><span class="num">1</span><span class="sh">Wide shot, common room, 9&nbsp;pm.</span> Nobody talks.</figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-2.svg" alt="Kai starts Freeze on the common-room screen."><figcaption class="cap"><span class="num">2</span><span class="sh">Close-up.</span> <em>“One round?”</em></figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-3.svg" alt="Name tags appear over every head, Mandy’s too."><figcaption class="cap"><span class="num">3</span><span class="sh">Medium shot.</span> <em>“It sees me.”</em></figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-4.svg" alt="A wall shape appears on the screen, and everyone steps in to fill it."><figcaption class="cap"><span class="num">4</span><span class="sh">Wide shot.</span> <em>“Fill the shape!”</em></figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-5.svg" alt="Mandy wobbles on one foot during the freeze, and her friends laugh."><figcaption class="cap"><span class="num">5</span><span class="sh">Close-up.</span> <em>“Freeze!”</em> Mandy wobbles on one foot. She laughs hardest.</figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-6.svg" alt="The screen shows a team score of 82, and the voice says someone moved."><figcaption class="cap"><span class="num">6</span><span class="sh">Screen.</span> <em>“Someone moved.”</em> Mandy: <em>“Again!”</em></figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-7.svg" alt="Neighbours join halfway, and the phones lie on the sofa."><figcaption class="cap"><span class="num">7</span><span class="sh">Wide shot.</span> Neighbours join halfway. Phones lie on the sofa.</figcaption></figure>
-          <figure class="panel"><img src="assets/storyboard-8.svg" alt="Three small scenes of friends who could play Freeze on screens in a hall, a library and a canteen."><figcaption class="cap"><span class="num">8</span><span class="sh">Montage.</span> Next Tuesday, Mandy asks first. By 2030, any screen with a camera could run it.</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 8. What failed, and what changed, and 9. risks -->
-    <section class="row">
       <div class="failed">
-        <h2 class="h">What failed, and what changed</h2>
-        <ol class="fail-grid">
-          <li><span class="n">1</span><span>My first topic, Minibus, planned games but didn’t start them <span class="to"></span><span class="new">a new topic</span></span></li>
-          <li><span class="n">2</span><span>Version 1 compared each picture with an empty-room photo and kept pausing <span class="to"></span><span class="new">an AI pose model</span></span></li>
-          <li><span class="n">3</span><span>Version 1 had only one game <span class="to"></span><span class="new">three games and a mix</span></span></li>
-          <li><span class="n">4</span><span>Name tags swapped when players passed each other <span class="to"></span><span class="new">Freeze predicts where each player goes</span></span></li>
-          <li><span class="n">5</span><span>Two poses failed <span class="to"></span><span class="new">5 poses the camera reads well</span></span></li>
-          <li><span class="n">6</span><span>Raised hands restarted the game by accident <span class="to"></span><span class="new">hands down, then up again for 2 seconds</span></span></li>
-        </ol>
-        <p class="risks"><span class="label">Risks</span><span>a camera in a shared room <span class="to"></span><span class="new">the picture stays on the laptop and nothing is recorded</span><span class="sep">·</span>shy players <span class="to"></span><span class="new">one team score, and nobody is ranked.</span></span></p>
+    <h2 class="h">What failed, and what changed</h2>
+    <ol class="fail-grid">
+      <li><span class="n">1</span><span>My first topic, Minibus, planned games but didn’t start them <span class="to"></span><span class="new">a new topic</span></span></li>
+      <li><span class="n">2</span><span>Version 1 compared each picture with an empty-room photo and kept pausing <span class="to"></span><span class="new">an AI pose model</span></span></li>
+      <li><span class="n">3</span><span>Version 1 had only one game <span class="to"></span><span class="new">three games and a mix</span></span></li>
+      <li><span class="n">4</span><span>Name tags swapped when players passed each other <span class="to"></span><span class="new">Freeze predicts where each player goes</span></span></li>
+      <li><span class="n">5</span><span>Two poses failed <span class="to"></span><span class="new">5 poses the camera reads well</span></span></li>
+      <li><span class="n">6</span><span>Raised hands restarted the game by accident <span class="to"></span><span class="new">hands down, then up again for 2 seconds</span></span></li>
+    </ol>
+    <p class="risks"><span class="label">Risks</span><span>a camera in a shared room <span class="to"></span><span class="new">the picture stays on the laptop and nothing is recorded</span><span class="sep">·</span>shy players <span class="to"></span><span class="new">one team score, and nobody is ranked.</span></span></p>
       </div>
-    </section>
-
-  </main>
+    </div>
+  </section>
 
   <!-- 10. Footer -->
-  <footer class="foot">
+  <footer class="foot band">
     <p class="play">Play it now: <span>isdn1001.lbzeng.com/freeze</span></p>
     <p class="req">Chrome or Edge, on a laptop with a camera.</p>
   </footer>
